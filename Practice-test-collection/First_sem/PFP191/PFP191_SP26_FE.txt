@@ -1,0 +1,530 @@
+[SUBJECT: PFP191]
+
+Q1. What will be the output of the following code?
+
+arr = [1, 2, 3]
+arr.append([4, 5])
+print(arr)
+A. [1, 2, 3, [4, 5]]
+B. [1, 2, 3, 4, 5]
+C. [1, 2, 3, (4, 5)]
+D. t[1:3]
+ANSWER: A
+EXPLAIN: list.append() always inserts its argument as a single element, never flattening it, so the list [4, 5] is added whole as the fourth element (A); B describes what extend() would do instead.
+
+Q2. What will be the output of the following Python code?
+
+print('abcdefcdghcd'.split('cd', 2))
+A. ['ab', 'ef', 'ghcd']
+B. ['ab', 'efcdghcd']
+C. ['abcdef', 'ghcd']
+D. Error
+ANSWER: A
+EXPLAIN: maxsplit=2 allows only the first two occurrences of "cd" to act as separators, splitting into "ab", "ef", and leaving the third "cd" (in "ghcd") untouched — ['ab', 'ef', 'ghcd'] (A).
+
+Q3. Which of the following keywords is used to open a text file?
+A. open
+B. open_file
+C. file_open
+D. FILE
+ANSWER: A
+EXPLAIN: Python's built-in function for this is open() (A); the other names aren't real Python identifiers.
+
+Q4. Why can the 'in' operator be used directly within an 'if' statement in Python?
+A. Because the 'in' expression evaluates to a Boolean value of either 'True' or 'False'.
+B. Because 'in' is a special Python keyword that is exempt from normal rules.
+C. Because it is designed specifically to work only with strings and lists.
+D. Because all comparison operators can be used in an 'if' statement.
+ANSWER: A
+EXPLAIN: An if statement just needs an expression that evaluates to a truthy/falsy value, and x in y always evaluates to True or False (A); it isn't exempt from any rule, and it works on any iterable/container, not just strings and lists.
+
+Q5. What is output for:
+
+b = [11, 13, 15, 17, 19, 21]
+print(b[::2])
+A. [11, 15, 19]
+B. [19, 21]
+C. [11, 15]
+D. [13, 17, 21]
+ANSWER: A
+EXPLAIN: A step of 2 keeps every other element starting from index 0: indices 0, 2, 4 give 11, 15, 19 (A).
+
+Q6. What is the correct way to test if a string s contains the substring "abc"?
+A. "abc" in s
+B. "abc" == s
+C. "abc" contains s
+D. s contains "abc"
+ANSWER: A
+EXPLAIN: The in operator tests membership/substring containment directly, "abc" in s (A); == tests full equality, and "contains" isn't Python syntax.
+
+Q7. Which of the following is NOT a Python keyword?
+A. loop
+B. for
+C. while
+D. if
+ANSWER: A
+EXPLAIN: Python has no "loop" keyword — iteration uses for and while (A); if is also a reserved keyword.
+
+Q8. Which term best describes this operation: x, y = y, x?
+A. Tuple unpacking
+B. Tuple slicing
+C. Dictionary merging
+D. Value hashing
+ANSWER: A
+EXPLAIN: The right-hand side builds a temporary tuple (y, x) which is then unpacked into x, y, swapping their values — tuple unpacking (A).
+
+Q9. What does the following program print out?
+
+class UFO:
+  def __init__(self, name="SP24"):
+    self.name = name
+    print(self.name, "was just born.")
+  def say_hi(self):
+    print("Hello world! I am", self.name)
+  def __del__(self):
+    print("My mission is completed.")
+
+ufo = UFO("SP25")
+ufo.say_hi()
+A. SP25 was just born. / Hello world! I am SP25 / My mission is completed.
+B. SP24 was just born. / Hello world! I am SP24 / My mission is completed.
+C. SP24 was just born. / Hello world! I am SP25 / My mission is completed.
+D. SP25 was just born. / Hello world! I am SP25
+ANSWER: A
+EXPLAIN: The explicit argument "SP25" overrides the default, so __init__ prints "SP25 was just born.", say_hi() prints "Hello world! I am SP25", and __del__ fires when the object is garbage-collected at program end, printing "My mission is completed." (A).
+
+Q10. What is the output of the following program?
+
+my_sentence = "My gosh, what a beautiful Monday morning this is."
+def m_word_count(string):
+  count = 0
+  for word in string:
+    if word[0] == "M":
+      count += 1
+  return count
+print(m_word_count(my_sentence))
+A. 2
+B. 4
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: "for word in string" iterates over individual characters, not words, so word[0] is just that character itself; counting characters equal to capital "M" finds exactly two, from "My" and "Monday" (lowercase "morning" doesn't count) — 2 (A).
+
+Q11. Object and class attributes are accessed using ___ notation in Python.
+A. Dot notation
+B. Arrow notation
+C. Plus notation
+D. And notation
+ANSWER: A
+EXPLAIN: Python uses obj.attribute dot notation for attribute access (A); arrow notation (->) is used in languages like C++ for pointers, not Python.
+
+Q12. What are list methods?
+A. Built in functions that operate on list objects
+B. Symbols that represent simple computations
+C. Something that can be assigned to a variable
+D. A section of code that represents a command or action
+ANSWER: A
+EXPLAIN: Methods like append(), sort(), and pop() are built-in functions bound to list objects (A).
+
+Q13. What will be the output of the following code?
+
+class MyClass:
+  def __init__(self, value):
+    self.value = value
+  def __eq__(self, other):
+    return self.value != other.value
+
+obj1 = MyClass(10)
+obj2 = MyClass(10)
+print(obj1 == obj2)
+A. False
+B. True
+C. None
+D. Error
+ANSWER: A
+EXPLAIN: obj1 == obj2 calls the overridden __eq__, which returns self.value != other.value; since both values are 10, 10 != 10 is False (A) — the method is deliberately written backwards from what "==" normally means.
+
+Q14. Which operation is invalid for a tuple?
+A. t[1] = 10
+B. t = (1, 2) + (3, 4)
+C. t = tuple([1, 2, 3])
+D. t = (1, 2) * 2
+ANSWER: A
+EXPLAIN: Tuples are immutable, so item assignment like t[1] = 10 raises a TypeError (A); concatenation, construction from a list, and repetition all just build new tuples and are perfectly valid.
+
+Q15. What will be the output of the following code if the file test.txt does not exist?
+
+try:
+  with open('test.txt', 'r') as file:
+    content = file.read()
+except FileNotFoundError:
+  content = 'File not found'
+print(content)
+A. File not found
+B. An error message
+C. An empty string
+D. None
+ANSWER: A
+EXPLAIN: open() raises FileNotFoundError when the file doesn't exist, which is caught, setting content to 'File not found' before it's printed (A).
+
+Q16. What does the super() function do in Python?
+A. Calls a method from the parent class
+B. Prevents method overriding
+C. Converts private variables to public
+D. Creates a new class
+ANSWER: A
+EXPLAIN: super() gives access to the parent class's methods, most commonly to call its __init__ or an overridden method (A).
+
+Q17. In Python, which command retrieves the character at index 3 from the string mystr = "codescracker"?
+A. mystr[3]
+B. mystr.getItem(3)
+C. Both the above
+D. None of the above
+ANSWER: A
+EXPLAIN: Strings are indexed with square brackets, mystr[3] (A); getItem() isn't a real Python string method, so C and D are wrong.
+
+Q18. If a class is derived from two different classes, it's called ______.
+A. Multiple Inheritance
+B. Multilevel Inheritance
+C. Hierarchical Inheritance
+D. Python Inheritance
+ANSWER: A
+EXPLAIN: Deriving one class from two or more base classes at once is multiple inheritance (A); multilevel inheritance is a chain (grandparent→parent→child), and hierarchical inheritance is one parent with several children.
+
+Q19. Which function can be used to prompt the user to enter a file name?
+A. input()
+B. getFilename()
+C. fileDialog()
+D. chooseFile()
+ANSWER: A
+EXPLAIN: input() reads a line of text typed by the user, which can then be used as a filename (A); the other names aren't built-in Python functions.
+
+Q20. Which of the following statements is not true about object-oriented programming?
+A. Constructor methods are required to initialize an object and destructor methods are required to destroy the object when no longer required.
+B. One of the benefits of object-oriented programming is that it can hide complexity.
+C. A powerful feature of object-oriented programming is the ability to create a new class by extending an existing class.
+D. A class contains functions as well as the data that is used by those functions.
+ANSWER: A
+EXPLAIN: Destructor methods are not required in Python — objects are automatically garbage-collected without needing an explicit __del__ (A); the other three statements are standard, accurate descriptions of OOP.
+
+Q21. (Choose 2 answers) Which of the following can produce a sequence of integers from 0 to n-1?
+
+(i) list(range(n))
+(ii) range(n)
+(iii) range(n, 0)
+(iv) repeat(n)
+(v) generate(n)
+A. (i) and (ii)
+B. Only (i)
+C. Only (ii)
+D. (iii) and (iv)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: range(n) is a lazy sequence of 0..n-1, and wrapping it as list(range(n)) turns that into an actual list of the same integers — both (i) and (ii) work (A); range(n, 0) is empty (its start is already at the stop value going the wrong direction), and repeat()/generate() aren't built-in functions.
+
+Q22. Which of these is a correct use of tuple assignment?
+A. x, y = (1, 2)
+B. x + y = tuple
+C. a = (b, c)
+D. tuple = [x, y]
+ANSWER: A
+EXPLAIN: x, y = (1, 2) unpacks the tuple's elements directly into x and y (A); the other options are invalid or nonsensical assignment targets.
+
+Q23. Which of the following best describes the fundamental difference between how a user and a programmer interact with a computer?
+A. A user is a consumer of existing tools, while a programmer can both consume and create new tools.
+B. A user and a programmer both see the computer as a set of tools, but programmers are more skilled.
+C. A user works with physical hardware, while a programmer works with abstract software.
+D. A user only uses word processors, while a programmer uses spreadsheets.
+ANSWER: A
+EXPLAIN: Programmers can build new software tools rather than only using the ones already available, which is the key distinction from an ordinary user (A).
+
+Q24. What will be the output of the following Python code?
+
+print("Hello {0} and {0}".format('foo', 'bin'))
+A. Hello foo and foo
+B. Hello 'foo' and foo
+C. Hello foo and 'bin'
+D. Error
+ANSWER: A
+EXPLAIN: Both {0} placeholders refer to the first positional argument, 'foo', regardless of what other arguments follow — "Hello foo and foo" (A).
+
+Q25. What keyword is used to indicate the start of a method in a Python class?
+A. def
+B. break
+C. function
+D. continue
+ANSWER: A
+EXPLAIN: Methods, like any function, are defined with def (A); function isn't a Python keyword, and break/continue control loops.
+
+Q26. What will happen if you try to concatenate a number with a string in Python?
+A. Python will throw a TypeError.
+B. The operation will automatically convert the number to a string and concatenate.
+C. The operation will sum the number and the string.
+D. The code will fail silently without an error.
+ANSWER: A
+EXPLAIN: Python's + operator doesn't implicitly convert types, so e.g. "x" + 5 raises a TypeError (A); the number would need str() applied first.
+
+Q27. The correct file extension for Python source code files is ______.
+A. .py
+B. .pt
+C. .pth
+D. .ipynb
+ANSWER: A
+EXPLAIN: Python source files use .py (A); .ipynb is a Jupyter notebook, not plain source code, and .pt/.pth aren't Python source extensions.
+
+Q28. What will be shown in file "sample.txt" after running this script?
+
+sample = "Python is a high-level, general-purpose programming language."
+sample1 = " Process finished with exit code 0."
+with open("sample.txt", "a") as txt_file:
+  txt_file.write(sample)
+with open("sample.txt", "w") as txt_file:
+  txt_file.write(sample1)
+A. Process finished with exit code 0.
+B. Error.
+C. Python is a high-level, general-purpose programming language.
+D. Python is a high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation.
+ANSWER: A
+EXPLAIN: The second open() uses "w" mode, which truncates the file before writing, erasing whatever the first block appended — only sample1's text survives, "Process finished with exit code 0." (A).
+
+Q29. What is the syntax to look up the fullname attribute in an object stored in the variable colleen?
+A. colleen.fullname
+B. colleen->fullname
+C. colleen::fullname
+D. colleen['fullname']
+ANSWER: A
+EXPLAIN: Python attribute access always uses dot notation, colleen.fullname (A); -> and :: are C++/other-language syntax, not Python.
+
+Q30. Which of these collections defines a LIST?
+A. ["apple", "banana", "cherry"]
+B. {"name": "apple", "color": "green"}
+C. {"apple", "banana", "cherry"}
+D. ("apple", "banana", "cherry")
+ANSWER: A
+EXPLAIN: Square brackets define a list (A); curly braces with key:value pairs define a dict, bare curly braces define a set, and parentheses define a tuple.
+
+Q31. What will be the output of the following code?
+
+class Animal:
+  def sound(self):
+    return "Some sound"
+class Dog(Animal):
+  def sound(self):
+    return "Bark"
+a = Animal()
+d = Dog()
+print(a.sound(), d.sound())
+A. "Some sound Bark"
+B. "Some sound Some sound"
+C. "Bark Some sound"
+D. "Bark Bark"
+ANSWER: A
+EXPLAIN: a is a plain Animal, so a.sound() uses the base method ("Some sound"); d is a Dog whose overridden sound() returns "Bark" — printed together as "Some sound Bark" (A).
+
+Q32. What will the following program print out?
+
+s = 0
+for i in [1, 2, 3]:
+  s += i
+  print(s)
+A. 1 3 6 (on separate lines)
+B. 136
+C. 6
+D. An error will be raised.
+ANSWER: A
+EXPLAIN: print(s) runs inside the loop, so it fires after each addition, printing the running total 1, then 3, then 6, each on its own line (A).
+
+Q33. What will the below script print out?
+
+s1 = "retake"
+s2 = "the exam"
+s1[0] = 'R'
+print(s1 + s2)
+A. The TypeError will be raised.
+B. Retake the exam
+C. Retakethe exam
+D. retakethe exam
+ANSWER: A
+EXPLAIN: Strings are immutable in Python, so assigning to s1[0] raises a TypeError before the print statement ever runs (A).
+
+Q34. What will be the output of the following code?
+
+def fun():
+  pass
+print(fun())
+A. None
+B. Error
+C. Pass
+D. Function name
+ANSWER: A
+EXPLAIN: fun() has no return statement, so it implicitly returns None, which is what gets printed (A).
+
+Q35. What is the difference between the "+" and "*" character in regular expressions?
+A. The "+" matches at least one character and the "*" matches zero or more characters
+B. The "+" matches upper case characters and the "*" matches lowercase characters
+C. The "+" matches the beginning of a line and the "*" matches the end of a line
+D. The "+" matches the actual plus character and the "*" matches any character
+ANSWER: A
+EXPLAIN: In regex quantifiers, + means "one or more" of the preceding element and * means "zero or more" (A).
+
+Q36. Which of the following is the correct way to declare a variable in Python?
+A. variableName = 10
+B. 10 = variableName
+C. variableName := 10
+D. variableName == 10
+ANSWER: A
+EXPLAIN: Standard assignment is name = value (A); B has the target and value reversed, C is the walrus operator (used inline in expressions, not for plain declaration), and D is an equality test, not an assignment.
+
+Q37. Which of the following string methods removes whitespace from both the beginning and end of a string?
+A. strip()
+B. wrenm()
+C. rlstrim()
+D. strunc()
+ANSWER: A
+EXPLAIN: str.strip() trims leading and trailing whitespace (A); the other names aren't real Python string methods.
+
+Q38. What is the output of the following code?
+
+class Foo:
+  def printLine(self, line='Python'):
+    print(line)
+o1 = Foo()
+o1.printLine('Java')
+A. Java
+B. Python
+C. Line
+D. Java Python
+ANSWER: A
+EXPLAIN: Passing 'Java' explicitly overrides the default value of line, so printLine prints "Java" (A).
+
+Q39. What will the following program print out?
+
+def fun(a, b):
+  if a > b:
+    return a - b
+  return b - a
+print(fun(fun(3, 2), fun(2, 3)))
+A. 0
+B. 2
+C. 1 1 0
+D. 1 -1 2
+ANSWER: A
+EXPLAIN: fun(3,2) returns 3-2=1, and fun(2,3) returns 3-2=1 (the function always returns a non-negative difference, like abs); then fun(1,1) falls to the second return, 1-1=0 (A).
+
+Q40. What will be the output of the following code?
+
+stuff = 'X\nY'
+print(stuff)
+print(len(stuff))
+A. X / Y / 3 (on separate lines)
+B. XY / 2
+C. X / Y / 2
+D. XY / 3
+ANSWER: A
+EXPLAIN: The embedded \n makes the first print display as two lines, "X" then "Y"; the string itself has 3 characters ('X', '\n', 'Y'), so the second print shows 3 — three lines of output total (A).
+
+Q41. What is the best way to iterate over the keys and values in a dictionary?
+A. for k, v in d.items():
+B. for k in d:
+C. for k in d.values():
+D. for k in d.keys():
+ANSWER: A
+EXPLAIN: d.items() yields (key, value) pairs directly, letting both be unpacked in the loop header (A); the other options only give keys or only values.
+
+Q42. What will be the output of the following Python code?
+
+i = 1
+while True:
+  if i % 3 == 0:
+    break
+  print(i)
+  i += 1
+A. Prints 1 2 then stops
+B. The code raises an exception
+C. Prints 1 2 3 then stops
+D. Loops without termination
+ANSWER: A
+EXPLAIN: i=1 and i=2 both print before incrementing; at i=3, 3%3==0 triggers break before print(i) runs, so only 1 and 2 are printed (A).
+
+Q43. Is the Python programming language case sensitive when dealing with identifiers?
+A. Identifiers are case sensitive
+B. Identifiers are not case sensitive
+C. Behavior depends on the operating system
+D. Only keywords are treated case sensitively
+ANSWER: A
+EXPLAIN: myVar and myvar are distinct names in Python — identifiers are case sensitive (A).
+
+Q44. Which operator is used for exponentiation in Python?
+A. **
+B. +
+C. /
+D. *
+ANSWER: A
+EXPLAIN: ** raises a number to a power, e.g. 2**3 == 8 (A); the others are addition, division, and multiplication.
+
+Q45. Given the expression x = 3 + 4 * 5 / 2, what is the value of x?
+A. 13.0
+B. 20.0
+C. 23.0
+D. 15.0
+ANSWER: A
+EXPLAIN: Following operator precedence: 4*5=20, then 20/2=10.0 (true division gives a float), then 3+10.0=13.0 (A).
+
+Q46. What will be the output of the following code?
+
+with open('test.txt', 'w') as file:
+  file.write('Hello')
+  file.write('World')
+A. HelloWorld
+B. World
+C. Hello
+D. Hello World
+ANSWER: A
+EXPLAIN: Both writes happen within the same open file handle with no truncation in between, and write() adds no separator, so the two strings land back-to-back — "HelloWorld" (A).
+
+Q47. Which of the following commands is used to open a file "c:\temp.txt" in write-mode only?
+A. outfile = open("c:\\temp.txt", "w")
+B. outfile = open("c:\temp.txt", "w")
+C. outfile = open(file = "c:\temp.txt", "w+")
+D. outfile = open(file = "c:\\temp.txt", "w+")
+ANSWER: A
+EXPLAIN: A plain "c:\temp.txt" string has \t read as a tab escape, corrupting the path — it must be double-escaped as "c:\\temp.txt" (A); that also rules out C. Mode "w+" (options C and D) opens for both reading and writing, not write-only, so only A satisfies both the correct escaping and "write-mode only".
+
+Q48. (Choose 2 answers) Given
+
+student = {
+  "name": "Emma",
+  "class": 9,
+  "marks": 75
+}
+
+Which of the following correctly remove the key "marks" from the dictionary?
+
+(i) student.pop("marks")
+(ii) del student["marks"]
+(iii) student.remove("marks")
+(iv) student.popitem("marks")
+A. (i) and (ii)
+B. Only (i)
+C. Only (ii)
+D. (iii) and (iv)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Both pop("marks") and del student["marks"] remove that specific key — (i) and (ii) (A); dicts have no remove() method, and popitem() takes no arguments and removes an arbitrary (last-inserted) item rather than a chosen key.
+
+Q49. Which of these operators is not a comparison / logical operator?
+A. =
+B. ==
+C. >=
+D. <=
+E. !=
+ANSWER: A
+EXPLAIN: A single = is the assignment operator, not a comparison (A); == and != test equality, and >=/<= compare ordering.
+
+Q50. Python scripts (files) have names that end with:
+A. .py
+B. .png
+C. .doc
+D. .exe
+ANSWER: A
+EXPLAIN: Python source files end in .py (A); the others are an image, a document, and an executable.

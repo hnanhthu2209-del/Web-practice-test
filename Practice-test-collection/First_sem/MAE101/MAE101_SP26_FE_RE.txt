@@ -1,0 +1,448 @@
+[SUBJECT: MAE101]
+
+Q1. Find the function f∘g(x) for f(x) = 1/(x²+1), g(x) = eˣ.
+A. 1/(e²ˣ+1)
+B. 2/(e²ˣ+1)
+C. None of them
+D. 1/(2eˣ+1)
+E. 1/((eˣ+1)²)
+ANSWER: A
+EXPLAIN: f∘g(x) = f(eˣ) = 1/((eˣ)²+1) = 1/(e²ˣ+1), so the answer is (A).
+
+Q2. Describe how the graph of y = -f(x) + 3 is obtained from the graph of y = f(x).
+A. Reflect about the x-axis, and then shift 3 units upward
+B. Reflect about the y-axis, and then shift 3 units upward
+C. Reflect about the x-axis, and then shift 3 units downward
+D. Reflect about the y-axis, and then shift 3 units downward
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Negating f(x) reflects the graph about the x-axis, and adding 3 afterward shifts it 3 units upward, so the answer is (A).
+
+Q3. Evaluate the limit, if it exists: lim(x→1⁺) |x²-4x+3|/(x-1)
+A. 2
+B. 0
+C. 3
+D. -3
+E. -2
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Since x²-4x+3=(x-1)(x-3), and for x slightly greater than 1 we have (x-1)>0 and (x-3)<0, |x²-4x+3|/(x-1) = (x-1)(3-x)/(x-1) = 3-x → 2 as x→1⁺, so the answer is 2 (A). Note: the source's marked answer of -2 (E) drops the sign flip caused by the absolute value; the correct value is +2.
+
+Q4. Find the constant c that makes f continuous on (-∞, ∞): f(x) = x+c if x≤0; 2x+1 if x>0
+A. 1
+B. 2
+C. 3
+D. c doesn't exist
+E. 4
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Continuity at x=0 requires lim(x→0⁻)(x+c) = lim(x→0⁺)(2x+1), i.e. c = 1, so the answer is (A).
+
+Q5. For f(x) = 3x²-4x+1, which of the following limits is f'(2)?
+A. lim(x→2) (x-2)(3x+2)/(x-2)
+B. lim(x→2) (x-2)(2x+3)/(x-2)
+C. lim(x→2) (x-2)(x+5)/(x-2)
+D. lim(x→2) (x-2)(5x+1)/(x-2)
+ANSWER: A
+EXPLAIN: f'(2) = lim(x→2) [f(x)-f(2)]/(x-2) = lim(x→2) (3x²-4x-4)/(x-2), and 3x²-4x-4 factors as (x-2)(3x+2), so the answer is (A).
+
+Q6. Find all the values of x where the tangent line to the graph of the function is horizontal: f(x) = x² + √x
+A. Does not exist
+B. 5/6
+C. 0
+D. 1/6
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f'(x) = 2x + 1/(2√x) is positive for every x>0 and undefined at x=0, so f'(x) is never zero and no horizontal tangent exists, so the answer is (A).
+
+Q7. A rock is dropped from a height of 100 meters. Its height above ground at time t seconds later is given by s(t) = -4t² + 100, 0≤t≤5. Find its instantaneous velocity at 2 seconds after it is dropped.
+A. -16 (m/s)
+B. 16 (m/s)
+C. -84 (m/s)
+D. 84 (m/s)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: s'(t) = -8t, so s'(2) = -16 m/s, and the answer is (A).
+
+Q8. For f(x) = sin(6x), find f⁽²⁰²³⁾(x).
+A. -6²⁰²³cos(6x)
+B. -6²⁰²³sin(6x)
+C. 6²⁰²³cos(6x)
+D. 6²⁰²³sin(6x)
+ANSWER: A
+EXPLAIN: Successive derivatives of sin(6x) cycle with period 4: 6cos(6x) → -36sin(6x) → -216cos(6x) → 1296sin(6x). Since 2023 mod 4 = 3, f⁽²⁰²³⁾(x) = 6²⁰²³·(-cos(6x)) = -6²⁰²³cos(6x), so the answer is (A).
+
+Q9. Find dy/dx by implicit differentiation: y² - xy + x² = 7
+A. (2x-y)/(x-2y)
+B. (2x+y)/(x+2y)
+C. (2x-y)/(x+2y)
+D. None of the other choices is correct
+E. (2x+y)/(x-2y)
+ANSWER: A
+EXPLAIN: Differentiating gives 2yy' - y - xy' + 2x = 0, so y'(2y-x) = y-2x, giving y' = (y-2x)/(2y-x) = (2x-y)/(x-2y), so the answer is (A).
+
+Q10. A particle moves along the curve y² = 1 + x³. As it reaches the point (2,3), the y-coordinate is increasing at a rate of 4 cm/s. How fast is the x-coordinate of the point changing at that instant?
+A. 2 cm/s
+B. 2/9 cm/s
+C. 1/9 cm/s
+D. 1 cm/s
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Differentiating y²=1+x³ gives 2y(dy/dt) = 3x²(dx/dt); at (2,3) with dy/dt=4, 2(3)(4) = 3(4)(dx/dt), so dx/dt = 24/12 = 2 cm/s, and the answer is (A).
+
+Q11. Find a linear approximation for f(x) = e²ˣ at x = 1.
+A. 2e²x - e²
+B. 2e²x + e²
+C. e²x - e²
+D. e²x + e²
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: L(x) = f(1) + f'(1)(x-1) = e² + 2e²(x-1) = 2e²x - e², so the answer is (A).
+
+Q12. Find the absolute maximum and absolute minimum values of f(x) = ∛x on [0, 8]
+A. Absolute maximum: 2, absolute minimum: 0
+B. No absolute extrema
+C. Absolute minimum: 0, no absolute maximum
+D. Absolute maximum: 8, absolute minimum: 0
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f(x)=∛x is increasing on [0,8] with f(0)=0 and f(8)=2, so the absolute minimum is 0 and the absolute maximum is 2, and the answer is (A).
+
+Q13. Find the relative extrema, if they exist, of the function f(x) = 4/(x²-1)
+A. Relative maximum at (0, -4), no relative minimum
+B. No relative extrema
+C. Relative maximum at (0, 4), no relative minimum
+D. Relative minimum at (0, -4), no relative maximum
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f'(x) = -8x/(x²-1)², which is positive for x<0 and negative for x>0, so f has a relative maximum at x=0 where f(0) = -4, and the answer is (A).
+
+Q14. For the function whose graph is given, find lim(x→3) f(x).
+IMAGE:
+A. -∞
+B. -4
+C. 4
+D. ∞
+ANSWER: A
+
+Q15. Find the point on the line y = 5x + 2 that is closest to the origin.
+A. (-5/13, 1/13)
+B. (5/13, 51)
+C. (-5/13, 51/13)
+D. (5/13, -51/13)
+E. None of others
+ANSWER: A
+EXPLAIN: Minimizing distance² = x²+(5x+2)² = 26x²+20x+4 gives x=-5/13, and y=5(-5/13)+2=1/13, so the closest point is (-5/13, 1/13), and the answer is (A).
+
+Q16. Use Newton's method with the initial approximation x₁ = 1 to find x₃ of the following equation: sin(x) = x³ - 1
+A. 1.256
+B. 1.009
+C. 1.249
+D. 1.004
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With g(x)=sin(x)-x³+1, x₂ = x₁ - g(x₁)/g'(x₁) = 1 - sin(1)/(cos(1)-3) ≈ 1.342, and x₃ = x₂ - g(x₂)/g'(x₂) ≈ 1.342 - (-0.443)/(-5.177) ≈ 1.256, so the answer is 1.256 (A). Note: the source's marked answer of 1.249 (C) is closer to the equation's converged root, but that is not the value of x₃ after only two Newton iterations from x₁=1.
+
+Q17. Use the Right-endpoint Rule with n=4 to estimate ∫ from 0 to 2 of f(x) dx. Choose the correct Right-endpoint formula for this case:
+A. 0.5[f(0.5)+f(1)+f(1.5)+f(2)]
+B. 0.5[f(0)+f(0.5)+f(1)+f(1.5)]
+C. (0.5/3)[f(0)+4f(0.5)+2f(1)+4f(1.5)+f(2)]
+D. (1/5)·Σᵢ₌₀⁴ f(i·0.5)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With Δx=(2-0)/4=0.5, the right endpoints are 0.5, 1, 1.5, 2, giving the sum 0.5[f(0.5)+f(1)+f(1.5)+f(2)], so the answer is (A).
+
+Q18. Express the integral as a limit of Riemann sums: ∫ from 1 to 5 of x/(x²+2) dx
+A. lim(n→∞) Σᵢ₌₁ⁿ xᵢ/(xᵢ²+2)·Δx, [1,5]
+B. lim(n→∞) Σᵢ₌₁ⁿ 1/(xᵢ²+2)·Δx, [1,5]
+C. lim(n→∞) x·Σᵢ₌₁ⁿ 1/(xᵢ²+2)·Δx, [1,5]
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The Riemann sum for f(x)=x/(x²+2) is Σf(xᵢ)Δx = Σ xᵢ/(xᵢ²+2)·Δx, so the answer is (A).
+
+Q19. Let f(x) = ∫ from 1-x to 3-x of (t²+3t+1) dt. Find f'(x).
+A. 4x - 14
+B. 4x - 20
+C. 4x + 17
+D. 4x - 16
+E. 4x - 18
+ANSWER: A
+EXPLAIN: By the Leibniz rule, f'(x) = -g(3-x) + g(1-x) where g(t)=t²+3t+1, giving f'(x) = (x²-5x+5) - (x²-9x+19) = 4x-14, so the answer is 4x-14 (A). Note: this differs from the source's marked answer of 4x-18 (E); a direct numerical check (e.g. f'(0)≈-14 via a difference quotient) confirms 4x-14 is correct.
+
+Q20. Find the average value of the function f(x) = 7x + 5 on the interval [1,4].
+A. 22.5
+B. 7
+C. 14
+D. 2
+E. 4
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Average value = (1/3)∫ from 1 to 4 of (7x+5) dx = (1/3)[76-8.5] = 67.5/3 = 22.5, so the answer is (A).
+
+Q21. Evaluate ∫(15e⁷ˣ)/(e⁷ˣ+1) dx
+A. (15/7)ln(e⁷ˣ+1) + C
+B. 15ln(e⁷ˣ+1) + C
+C. (5/7)ln(e⁷ˣ+1) + C
+D. (7/15)ln(e⁷ˣ+1) + C
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With u=e⁷ˣ+1, du=7e⁷ˣdx, the integral becomes (15/7)∫du/u = (15/7)ln(e⁷ˣ+1)+C, so the answer is (A).
+
+Q22. Find the integral: ∫(ln x + 1) dx
+A. x·ln x + C
+B. x·ln x - x + C
+C. x·ln x + x + C
+D. ln x + x + C
+ANSWER: A
+EXPLAIN: ∫ln x dx = x·ln x - x + C by integration by parts, and adding ∫1 dx = x gives x·ln x - x + x + C = x·ln x + C, so the answer is (A).
+
+Q23. Use the Left-endpoint Method with n=6 steps to approximate ∫ from 1 to 4 of f(x) dx, given the table:
+
+x: 1, 1.5, 2, 2.5, 3, 3.5, 4
+f(x): 2, 6, 4, 8, 2, 5, 9
+A. 13.5
+B. 17
+C. 19
+D. 15.25
+E. 16.5
+F. None of the other choices is correct.
+ANSWER: A
+EXPLAIN: With Δx=0.5, the left endpoints are 1, 1.5, 2, 2.5, 3, 3.5 with f-values 2, 6, 4, 8, 2, 5 summing to 27, so the estimate is 0.5×27 = 13.5, and the answer is (A).
+
+Q24. Which of the following improper integrals diverges?
+(i) ∫ from -3 to 3 of 1/(x+1)² dx
+(ii) ∫ from 0 to ∞ of cos(x) dx
+A. Both (i) and (ii)
+B. Only (i)
+C. Only (ii)
+D. Neither (i) nor (ii)
+ANSWER: A
+EXPLAIN: Integral (i) has an unbounded singularity at x=-1 inside [-3,3] where 1/(x+1)² is not integrable, so it diverges; integral (ii) gives ∫ from 0 to T of cos(x) dx = sin(T), which oscillates and never settles as T→∞, so it also diverges — both diverge, and the answer is (A).
+
+Q25. The rank of [[1,2,3],[2,3,4],[3,4,m]] is 2. Then m is...
+A. 5
+B. 0
+C. any real number
+D. any number but 5
+E. any number but 0
+ANSWER: A
+EXPLAIN: Row-reducing gives a last row of [0,0,m-5], which must vanish for rank 2, so m=5, and the answer is (A).
+
+Q26. Find c such that the graph of y = a + bx + cx² passes through (0,5), (-1,-7), (2,11).
+A. -3
+B. 3
+C. -9
+D. 9
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The points give a=5, b-c=12, and b+2c=3; solving simultaneously gives 3c=-9, so c=-3, and the answer is (A).
+
+Q27. The echelon form of the augmented matrix of a system of linear equations has the following form:
+
+[1 * * * * | *]
+[0 1 * * * | *]
+[0 0 0 1 * | *]
+[0 0 0 0 1 | *]
+
+where (*) denotes any real number. What can you say about the number of the solutions of this system?
+A. This system has infinitely many solutions
+B. This system has no solution
+C. This system has a unique solution
+D. Not enough information
+ANSWER: A
+EXPLAIN: The echelon form has pivots in columns 1, 2, 4, and 5, but not in column 3, so the variable in column 3 is free, giving infinitely many solutions, and the answer is (A).
+
+Q28. Consider a homogeneous system of 5 linear equations in 6 unknowns. Which of the following is true?
+A. The system always has infinitely many solutions.
+B. The system has only the trivial solution, or infinitely many solutions.
+C. The system has between 0 and 5 solutions.
+D. The system has only the trivial solution.
+E. The system can have no solution.
+ANSWER: A
+EXPLAIN: A homogeneous system is always consistent, and with more unknowns (6) than equations (5) its rank is at most 5, leaving at least one free variable, which guarantees infinitely many solutions, so the answer is (A).
+
+Q29. Let A = [[1,0,2],[3,2,-1]], B = [[1,1],[2,-1],[3,0]]. Find (-3A) + Bᵀ.
+A. [[-2,2,-3],[-8,-7,3]]
+B. [[2,2,3],[-8,-7,3]]
+C. [[-2,2,-3],[8,7,3]]
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: -3A = [[-3,0,-6],[-9,-6,3]] and Bᵀ = [[1,2,3],[1,-1,0]], so their sum is [[-2,2,-3],[-8,-7,3]], and the answer is (A).
+
+Q30. Let T be the rotation in R² of angle θ radians, with matrix (1/√2)[[-1,-1],[1,-1]]. Find θ.
+A. 3π/4
+B. π/4
+C. -π/4
+D. -3π/4
+ANSWER: A
+EXPLAIN: Matching (1/√2)[[-1,-1],[1,-1]] to the rotation matrix [[cosθ,-sinθ],[sinθ,cosθ]] gives cosθ=-√2/2 and sinθ=√2/2, so θ=3π/4, and the answer is (A).
+
+Q31. Which of the following statements are true?
+(i) If A⁵ = I, then A is invertible and A⁻¹ = A⁴.
+(ii) If A⁵ = I, then A is invertible and A⁻¹ = A⁵.
+A. Only (i)
+B. Only (ii)
+C. Both (i) and (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: If A⁵=I then A·A⁴=I, so A is invertible with A⁻¹=A⁴ — statement (i) is true; statement (ii) claims A⁻¹=A⁵=I, which need not hold unless A⁴=I as well, so (ii) is false, and the answer is (A).
+
+Q32. Let T: R³ → R² be a linear map and T([1,1,1]) = [5,1], T([-1,1,0]) = [2,0]. Then T([5,-1,2]) is...
+A. [4,2]
+B. [2,4]
+C. [2,-3]
+D. None of the others
+ANSWER: A
+EXPLAIN: Since [5,-1,2] = 2[1,1,1] - 3[-1,1,0], linearity gives T([5,-1,2]) = 2[5,1] - 3[2,0] = [10,2]-[6,0] = [4,2], so the answer is (A).
+
+Q33. Let T: R² → R² be a linear transformation with matrix [[-1,0],[0,0]]. Which of the following statements is true?
+A. None of the other choices is correct
+B. T is the reflection in the x-axis
+C. T is the reflection in the y-axis
+D. T is the projection onto the x-axis
+E. T is the projection onto the y-axis
+ANSWER: A
+EXPLAIN: The matrix maps (x,y)→(-x,0), which matches none of reflection-in-the-x-axis (B), reflection-in-the-y-axis (C), or the standard projections (D), (E) — those don't negate a coordinate the way this matrix does — so the answer is (A).
+
+Q34. Let A and B be square matrices of the same size. Which of the following statements are true?
+(i) det(A+B) = det(A) + det(B).
+(ii) If A is 2x2, then det(5A) = 25 det(A).
+A. (ii)
+B. (i)
+C. (i) and (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: det(A+B)=det(A)+det(B) is false in general, but for an n×n matrix det(kA)=kⁿdet(A), so for a 2×2 matrix det(5A)=5²det(A)=25det(A) — only (ii) holds, and the answer is (A).
+
+Q35. Find the number k for which the matrix A = [[1,2,k],[3,-1,1],[5,3,-5]] has no inverse.
+A. -3
+B. 5
+C. All numbers but -3
+D. All numbers but 5
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: det(A) = 42+14k, which is zero (no inverse exists) when k=-3, so the answer is (A).
+
+Q36. Let A, B, C be 10x10 matrices with det A = 3, det B = 2 and det C = -1. Find det(A⁻¹Bᵀ C⁻¹).
+A. -2/3
+B. 2/3
+C. -6
+D. All of the other choices are incorrect
+E. 1/3
+ANSWER: A
+EXPLAIN: det(A⁻¹Bᵀ C⁻¹) = (1/det A)·det B·(1/det C) = (1/3)(2)(-1) = -2/3, so the answer is (A).
+
+Q37. Let A be a 3x3 matrix with eigenvalues λ₁=2, λ₂=-3 and λ₃=4. What is the determinant of A?
+A. -24
+B. 3
+C. -6
+D. There is not enough information to conclude
+ANSWER: A
+EXPLAIN: The determinant equals the product of the eigenvalues: 2×(-3)×4 = -24, so the answer is (A).
+
+Q38. Given that λ=2 is an eigenvalue of the matrix A = [[2,3,4],[0,5,1],[0,6,7]]. Find an eigenvector corresponding to eigenvalue λ=2.
+A. [1, 0, 0]
+B. [0, 1, 0]
+C. [0, 0, 1]
+D. [1, 1, 1]
+ANSWER: A
+EXPLAIN: Solving (A-2I)v=0 gives 3y+4z=0 and -3z=0, so y=z=0 with x free — indeed A[1,0,0]ᵀ=[2,0,0]ᵀ=2[1,0,0]ᵀ — so the answer is (A).
+
+Q39. Let u, v be vectors. Choose the correct statement.
+A. If ‖u-v‖=0 then u=v
+B. If ‖u‖=‖v‖ then u=v
+C. ‖u+v‖=‖u‖+‖v‖ for all vectors u,v
+D. ‖-3u‖=-3‖u‖
+E. All of the other choices are correct
+ANSWER: A
+EXPLAIN: A norm is zero only for the zero vector, so ‖u-v‖=0 forces u=v; the others fail in general — different vectors can share a magnitude (B), the triangle inequality is strict unless u,v point the same way (C), and norms are non-negative so ‖-3u‖=3‖u‖≠-3‖u‖ unless u=0 (D) — so the answer is (A).
+
+Q40. Find the distance from the origin to the line passing through the point (3, 1, 5) and having the direction v = (2, -1, 1).
+A. √(55/3)
+B. 2√(11/13)
+C. None of the other choices is correct
+D. 5√(11/3)
+E. 10√(11/3)
+ANSWER: A
+EXPLAIN: With Q-P₀ = (-3,-1,-5), the cross product (Q-P₀)×v = (-6,-7,5), so the distance = ‖(-6,-7,5)‖/‖v‖ = √110/√6 = √(55/3), and the answer is (A).
+
+Q41. Let A(-2, 1, 3) and B(1, 2, 4). Let P(a, b, c) be the point on the line AB that is closest to the origin. Find a.
+A. -16/11
+B. 35/11
+C. 13/11
+D. -2/11
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With direction v=B-A=(3,1,1) and P(t)=A+tv, minimizing ‖P(t)‖² gives t=2/11, so a=-2+3(2/11)=-16/11, and the answer is (A).
+
+Q42. If u and v are two nonzero vectors, then u and v are parallel if and only if ____
+A. ‖u×v‖ = 0
+B. ‖u×v‖ = -1
+C. ‖u×v‖ = 1
+D. None of other choices is correct
+ANSWER: A
+EXPLAIN: Two nonzero vectors are parallel exactly when their cross product is the zero vector, i.e. ‖u×v‖=0, so the answer is (A).
+
+Q43. Let T: R² → R² be projection on the line y = 3x followed by reflection in the line y = -x. Find T([1 3]ᵀ).
+A. [-3, -1]ᵀ
+B. [3, -1]ᵀ
+C. [-1, 3]ᵀ
+D. [1, -3]ᵀ
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: [1,3] already lies on y=3x, so its projection is itself; reflecting [1,3] in the line y=-x (matrix [[0,-1],[-1,0]]) gives [-3,-1], so the answer is (A).
+
+Q44. Let U = [1,1,1], V = [0,1,2], W = [2,0,3] and K = [0,0,1]. The vector K can be written uniquely as K = aU + bV + cW where a, b, c are numbers. Find a.
+A. -2/5
+B. 2/5
+C. -1/5
+D. 1/5
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The system gives a+2c=0, a+b=0, a+2b+3c=1; solving yields c=1/5 and a=-2c=-2/5, so the answer is (A).
+
+Q45. Which of the following are subspaces of R³?
+(i) U = {(4a-b, 3a-7b, 2a+b) | a,b are any real numbers}
+(ii) U = {(a, b, c) | 2a - 3b + c = 0, a - b + c = 1}
+A. Only (i)
+B. Both (i) and (ii)
+C. Only (ii)
+D. Neither (i) or (ii)
+ANSWER: A
+EXPLAIN: (i) is the span of vectors (4,3,2) and (-1,-7,1), a subspace by construction; (ii) fails because its second equation a-b+c=1 is not satisfied by the zero vector, so it isn't a subspace — only (i) qualifies, and the answer is (A).
+
+Q46. Which of the following statements is true?
+(i) {[1,2,3], [1,-1,0], [4,-1,3]} is a basis of R³.
+(ii) {[3,1], [1,2], [1,-3]} is a basis of R².
+A. Neither (i) nor (ii)
+B. (i)
+C. (ii)
+D. Both (i) and (ii)
+ANSWER: A
+EXPLAIN: The determinant of {[1,2,3],[1,-1,0],[4,-1,3]} is 0, so those vectors are dependent and cannot form a basis of R³; three vectors in R² are always dependent, so they cannot form a basis of R² either — neither statement is true, and the answer is (A).
+
+Q47. Let U = {(a, b, c, d) | 3a-5d=0, b+c+d=0} be a subspace of R⁴. Find the dimension of U.
+A. 2
+B. 1
+C. 3
+D. 4
+ANSWER: A
+EXPLAIN: The two independent linear constraints leave 4-2=2 free parameters (e.g. c and d, with a=5d/3 and b=-c-d), so dim(U)=2, and the answer is (A).
+
+Q48. Find all a, b and c such that the set [1,2,1,1], [2,1,-1,-3], [a,b,c,3] is orthogonal.
+A. a = s + 7, b = -s - 5, c = s
+B. a = 4s, b = 4s - 3, c = s
+C. a = s - 6, b = 3s+3, c = s
+D. a = s + 5, b = s - 7, c = s
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Orthogonality to both given vectors requires a+2b+c=-3 and 2a+b-c=9; setting c=s and solving gives a=s+7 and b=-s-5, so the answer is (A).
+
+Q49. Find the dimension of the column space of [[-1,7,0,3,1],[1,-1,0,-1,-1],[0,-3,0,-1,-1],[0,5,3,4,-3]]
+A. 4
+B. 3
+C. 1
+D. 2
+E. 5
+ANSWER: A
+EXPLAIN: Row reduction produces four independent pivot rows (in columns 1, 2, 3, and 5), so the rank — and hence the dimension of the column space — is 4, and the answer is (A).

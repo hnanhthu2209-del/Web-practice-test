@@ -1,0 +1,604 @@
+[SUBJECT: MAD101]
+
+Q1. Find a proposition with the given truth table:
+
+p  q  ?
+T  T  T
+T  F  F
+F  T  T
+F  F  F
+
+(i) ¬p ∧ q
+(ii) q ∨ (¬p ∧ q)
+A. Only (i)
+B. Only (ii)
+C. Both (i) and (ii)
+D. None of the other choices is correct
+ANSWER: B
+EXPLAIN: Checking row by row, q ∨ (¬p ∧ q) reproduces the table exactly (B); ¬p ∧ q alone gives false on the first row, where the table says true.
+
+Q2. Find the value of the expression
+
+(101101 ∨ 110001) ⊕ 001101
+A. 101100
+B. 110000
+C. 001101
+D. 111101
+E. None of the other choices is correct
+ANSWER: B
+EXPLAIN: 101101 ∨ 110001 gives 111101, and 111101 ⊕ 001101 gives 110000 (B).
+
+Q3. Find a proposition that is logically equivalent to
+
+(p → q) ∨ (¬p → q)
+A. q
+B. F
+C. p
+D. T
+ANSWER: D
+EXPLAIN: If p is false, p → q is automatically true; if p is true, ¬p → q is automatically true — one side always holds, so the disjunction is a tautology, T (D).
+
+Q4. Let C(x) be the statement "x is a student in your school",
+     P(x) the statement "x plays badminton"
+     J(x) the statement "x knows the computer language Java."
+The domain for quantifiers consists of all people.
+
+Express the sentence
+"All students at your school either play badminton or know Java, but not both."
+in terms of C(x), P(x), J(x), quantifiers, and logical connectives.
+
+(i) ∀x (C(x) ∧ (P(x) ∨ J(x)))
+(ii) ∀x (C(x) → (P(x) ∨ J(x)))
+(iii) ∀x (C(x) → (P(x)⊕J(x)))
+(iv) ∀x (C(x) ∧ (P(x)⊕J(x)))
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: C
+EXPLAIN: "Either...but not both" is exclusive-or, and the sentence only constrains students via an implication rather than claiming everyone is a student, matching (iii) (C).
+
+Q5. Consider two following propositional functions with a domain containing all people in Vietnam.
+
+P(x) = "x was born in Hanoi"
+Q(x) = "x has visited the Temple of Literature".
+
+Which of the following statements means
+"Every people in Hanoi has visited the Temple of Literature"?
+
+(i) ∃x(P(x) ∧ Q(x))
+(ii) ∀x (P(x) → Q(x))
+(iii) ∃x (P(x) → Q(x))
+A. (i)
+B. (ii)
+C. (iii)
+D. None of the other choices is correct
+ANSWER: B
+EXPLAIN: "Every person in Hanoi visited..." is a universal implication, ∀x (P(x) → Q(x)) (B); (i) only claims some overlap exists, and (iii) is trivially satisfied by anyone not born in Hanoi.
+
+Q6. Let P(x,y) = "x and y are integer numbers such that x + 2y = 5".
+Which of the following propositions is true?
+
+(i) ∃y P(2, y)
+(ii) ∀x ∃y P(x, y)
+(iii) ∀y ∃x P(x, y)
+(iv) ∀x ∀y P(x, y)
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: C
+EXPLAIN: For any y, x = 5 - 2y is always an integer, so ∀y ∃x P(x,y) holds (C); (i) fails since 2 + 2y = 5 has no integer solution, and (ii) fails whenever x is even.
+
+Q7. Which statement is the negation of
+
+∃x∃y (F(x,y) ∧ ∀z L(y,z))?
+(i) ∃x∃y (¬F(x,y) ∨ ¬∀z L(y,z))
+(ii) ∀x∀y (¬F(x,y) ∧ ∃z ¬L(y,z))
+(iii) ∀x∀y (¬F(x,y) ∨ ∃z ¬L(y,z))
+A. (i)
+B. (ii)
+C. (iii)
+D. None of the other choices is correct
+ANSWER: C
+EXPLAIN: Negating flips both existential quantifiers to universal and turns the inner ∧ into an ∨ of negations, matching (iii); (i) keeps the wrong quantifiers and (ii) wrongly keeps ∧.
+
+Q8. Which arguments are valid?
+(i) If Andy gets sick, she will not go to the class. She didn't go to the class yesterday. Therefore, she got sick yesterday.
+(ii) If Andy gets sick, she will not go to the class. She do not get sick today. Therefore, she will go to the class today.
+(iii) If Andy gets sick, she will not go to the class. She went to the class yesterday. Therefore, she did not get sick yesterday.
+A. Only (i)
+B. Only (ii)
+C. Only (iii)
+D. None of the other answers are correct
+E. All of (i), (ii), (iii)
+ANSWER: C
+EXPLAIN: (iii) is modus tollens on "sick → ¬class" (valid); (i) affirms the consequent and (ii) denies the antecedent, both classic fallacies.
+
+Q9. Which of the following sets is the power set of A = {∅, a}?
+(i) {∅,{a},{∅,a}}
+(ii) {∅,{a},{∅},{a,∅}}
+(iii) {∅,{a},{∅},{a,{∅}}}
+(iv) {∅,{a,∅}}
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: B
+EXPLAIN: A has 2 elements, so its power set needs exactly 4 subsets: ∅, {a}, {∅}, and {a, ∅} — that's exactly (ii); (i) is missing {∅} as a subset in its own right.
+
+Q10. Let U = {a, b, c, d, e, f, g, h, i, j}.
+The bit string representing the subset {a, c, d, g, h, i} is ____
+A. 10 1110 1110
+B. 10 1101 1110
+C. 10 1100 1011
+D. 10 1100 1110
+E. None of the other choices
+ANSWER: D
+EXPLAIN: Marking 1 for a, c, d, g, h, i and 0 for b, e, f, j in order gives 1011001110, grouped as 10 1100 1110 (D).
+
+Q11. Let X = {1, 2, 3, 4, 5}, Y = {0, 3, 6, 9}.
+Which of the following sets has the minimal cardinality?
+(i) X ∩ Y
+(ii) X − Y
+(iii) Y − X
+A. (i)
+B. (ii)
+C. (iii)
+ANSWER: A
+EXPLAIN: X ∩ Y = {3}, size 1; X − Y = {1,2,4,5}, size 4; Y − X = {0,6,9}, size 3 — the intersection is smallest (A).
+
+Q12. Which of the following rules defines a function from the set of real numbers to the set of integers?
+
+f(x)= 1 / ⌊x⌋
+g(x)= ⌈x + π⌉
+h(x)= √(x² + 1)
+A. g
+B. f
+C. h
+D. f, g and h
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: ⌈x+π⌉ always returns an integer for every real input, so g is a valid function into Z (A); f is undefined when ⌊x⌋=0, and h generally isn't an integer.
+
+Q13. Which proposition is FALSE for any real number x?
+(i) ⌊⌈x⌉⌋ = ⌈x⌉
+(ii) ⌈⌊x⌋⌉ = ⌊x⌋
+(iii) ⌊xy⌋ = ⌊x⌋⌊y⌋
+A. None of the other choices is correct
+B. (i)
+C. (ii)
+D. (iii)
+ANSWER: D
+EXPLAIN: (i) and (ii) hold because ⌈x⌉ and ⌊x⌋ are already integers, so the outer function does nothing; (iii) fails in general, e.g. x=y=1.5 gives ⌊2.25⌋=2 but ⌊1.5⌋⌊1.5⌋=1 (D).
+
+Q14. List the first 5 terms of the sequence whose nᵗʰ term is 2ⁿ - n! for n = 0, 1, 2, ...
+A. 0, 1, 2, 2, -18
+B. 0, 1, 2, 3, -8
+C. 1, 1, 2, 2, -8
+D. 0, 1, 2, 2, -8
+E. None of the other choices is correct
+ANSWER: D
+EXPLAIN: 2⁰-0!=0, 2¹-1!=1, 2²-2!=2, 2³-3!=2, 2⁴-4!=-8, giving 0, 1, 2, 2, -8 (D).
+
+Q15. Which of the following procedures is algorithm?
+
+procedure TT1(n: integer)
+x:= 0
+while n > 0 do (n:= n+1, x:=nx)
+
+procedure TT2(n: integer)
+x:= 0
+while n>0 do (n:= n-1, x:=x/n)
+
+procedure TT3(n: integer)
+x:= 0
+while n>0 do (x:=nx, n:= n+1)
+
+procedure TT4(n: integer)
+x:= 0
+while n > 0 do (x:=x/n, n:= n-1)
+A. TT1
+B. TT4
+C. TT2
+D. TT3
+E. None of the other choices is correct
+ANSWER: B
+EXPLAIN: An algorithm must halt: TT4 decreases n each pass so its loop terminates (B); TT1 and TT3 increase n forever, and TT2 keeps dividing by a shrinking n, hitting a division by zero before it could stop.
+
+Q16. Given the Insertion sort algorithm (See picture)
+
+Procedure Insertionsort(a₁,a₂,...,aₙ: integer)
+
+for i = 2 to n do
+    j := 1
+    while aⱼ < aᵢ
+        j := j+1
+    temp := aᵢ
+    for k := i down to j+1
+        aₖ := aₖ₋₁
+    aᵢ := temp
+
+If input = 7, 2, 4, 3, 1, 6, 5, after running the outer loop with i = 4, the order of the elements in the list is ____
+A. 2, 3, 4, 7, 1, 6, 5
+B. 2, 4, 7, 3, 1, 6, 5
+C. 2, 4, 7, 1, 3, 6, 5
+D. 1, 2, 3, 4, 7, 6, 5
+ANSWER: A
+EXPLAIN: Each pass inserts aᵢ into its sorted position among the first i elements; after i=2,3,4 the first four elements settle into sorted order 2,3,4,7 while the rest stay untouched, giving 2, 3, 4, 7, 1, 6, 5 (A).
+
+Q17. Suppose that f(n) is O(log n), g(n) is O(1) and h(n) is O(n). Find the best big-O estimate of
+
+(f(n))³ + (g(n) + 2) * h(n)
+(i) O(log n)
+(ii) O(n)
+(iii) O(n log n)
+(iv) O(n²)
+(v) O(n² log n)
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+E. (v)
+ANSWER: B
+EXPLAIN: (f(n))³ is O((log n)³), which grows slower than n, and (g(n)+2)*h(n) is O(n); the sum is dominated by the O(n) term (B).
+
+Q18. What is the largest n for which one can solve within one second using an algorithm that requires f(n) = 2ⁿ² bit operations, where each bit operation is carried out in 10⁻¹² seconds?
+A. 6
+B. 7
+C. 39
+D. 40
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Solvable in one second means 2ⁿ²·10⁻¹² ≤ 1, i.e. n² ≤ log₂(10¹²), about 39.9, so n ≤ 6.3 — the largest integer n is 6 (A).
+
+Q19. A sequence of pseudorandom numbers is generated as follows
+
+x₀ = 3
+xₙ = 5xₙ₋₁ + 4 mod 7, for n > 0
+Find x₄.
+A. 6
+B. 4
+C. 2
+D. 0
+E. None of the other choices is correct
+ANSWER: D
+EXPLAIN: Stepping through gives x₁=5, x₂=1, x₃=2, x₄=(5·2+4) mod 7 = 14 mod 7 = 0 (D).
+
+Q20. A sequence of pseudo-random numbers are generated using the Linear congruential method
+x0 = 1
+xn+1 = (3xn + 4) mod 7.
+Find x3.
+A. 2
+B. 7
+C. 4
+D. 16
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Stepping through: x₁ = (3·1+4) mod 7 = 0, x₂ = (3·0+4) mod 7 = 4, x₃ = (3·4+4) mod 7 = 16 mod 7 = 2 (A) — the final mod-7 reduction is easy to forget, which is what makes 16 a tempting but wrong answer.
+
+Q21. The prime factorization of 1025 is p²q. Find q − p.
+A. 36
+B. 46
+C. 11
+D. 66
+ANSWER: A
+EXPLAIN: 1025 = 5²·41, so p=5 and q=41, giving q − p = 36 (A).
+
+Q22. Find the greatest common divisor of 2³·3²·5·7 and 2⁴·5²·11³
+A. 2310
+B. 40
+C. 120
+D. 360
+ANSWER: B
+EXPLAIN: The gcd takes the lowest power of each shared prime: 2³ (lower than 2⁴) and 5¹ (lower than 5²); 3, 7, and 11 aren't shared, so gcd = 2³·5 = 40 (B).
+
+Q23. Convert (2BE0)₁₆ into binary expansion.
+(i) 0011101111100000
+(ii) 0010101011100000
+(iii) 0010101111100000
+A. (iii)
+B. None of the other choices is correct
+C. (i)
+D. (ii)
+ANSWER: A
+EXPLAIN: Each hex digit expands to 4 bits: 2=0010, B=1011, E=1110, 0=0000; concatenating gives 0010 1011 1110 0000, matching (iii) (A).
+
+Q24. Find gcd(899, 941).
+A. 13
+B. 17
+C. 29
+D. 31
+E. None of the other choices is correct
+ANSWER: E
+EXPLAIN: The Euclidean algorithm gives 941=899·1+42, 899=42·21+17, 42=17·2+8, 17=8·2+1, so gcd(899,941)=1, matching none of the listed numbers (E).
+
+Q25. A formula for the sum of the first n even positive integers is ____
+(i) n(n+1)
+(ii) (n+1)²
+(iii) (n-1)²
+(iv) 2n²
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: A
+EXPLAIN: 2+4+...+2n = 2·(1+2+...+n) = 2·n(n+1)/2 = n(n+1) (A).
+
+Q26. Suppose that f is defined recursively by f(0) = 2 and
+
+f(n+1) = f(n)² + 2f(n) − 3 for n ≥ 0.
+Find f(3).
+A. 32
+B. 15
+C. 1085
+D. 93
+E. None of the other choices is correct
+ANSWER: C
+EXPLAIN: f(1) = 4+4-3 = 5, f(2) = 25+10-3 = 32, f(3) = 1024+64-3 = 1085 (C).
+
+Q27. Let S be the subset of the set of ordered pairs of integers defined recursively by
+
+Basis step: (0, 0) ∈ S.
+Recursive step: If (a, b) ∈ S, then (a+2, b+3) ∈ S and
+                                  (a+3, b+2) ∈ S.
+
+Which element is in S?
+A. (7, 8)
+B. (6, 7)
+C. (8, 9)
+D. (5, 10)
+ANSWER: A
+EXPLAIN: Taking two (a+2,b+3) steps and one (a+3,b+2) step from (0,0) reaches exactly (7,8) (A); the other options either break the coordinate-sum-of-5-per-step pattern or can't be reached with a whole number of each step type.
+
+Q28. Given the recursive algorithm
+
+procedure T(n: integer)
+if n < 3 then
+    return 3
+else if (n mod 2 = 0) then
+    return n
+else
+    return 3*T(n-1) - 2
+
+Find output if n = 9.
+A. 22
+B. 25
+C. 27
+D. 9
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: T(3)=3T(2)-2=3·3-2=7, T(4)=4, T(5)=3·4-2=10, T(6)=6, T(7)=3·6-2=16, T(8)=8, T(9)=3·8-2=22 (A).
+
+Q29. Find the output of the recursive algorithm if input n = 5.
+
+procedure TT(n: integer);
+If n=1 then f(1):=4
+else f(n):=f(n-1)*n;
+A. 120
+B. 240
+C. 360
+D. 480
+E. None of the other choices is correct
+ANSWER: D
+EXPLAIN: f(1)=4, f(2)=8, f(3)=24, f(4)=96, f(5)=480 (D).
+
+Q30. How many one-to-one functions from a set of 5 elements to a set of 4 elements?
+A. 0
+B. 24
+C. 120
+D. 20
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: An injective function can't exist when the domain is larger than the codomain, so there are 0 (A).
+
+Q31. How many positive integers not exceeding 200 and divisible by 5 or 7?
+A. 65
+B. 64
+C. 66
+D. 63
+E. None of the other choices is correct
+ANSWER: D
+EXPLAIN: There are ⌊200/5⌋=40 multiples of 5, ⌊200/7⌋=28 multiples of 7, and ⌊200/35⌋=5 multiples of both; by inclusion-exclusion, 40+28-5=63 (D).
+
+Q32. Suppose that a person deposits $16,000 in a savings account at a bank yielding 12% per year with interest compounded annually. How much will be in the account after 20 years? Round to the nearest dollar.
+A. $154,341
+B. $160,001
+C. $179,200
+D. $192,000
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Compounding gives 16000 · 1.12²⁰, which rounds to $154,341 (A).
+
+Q33. What of the following is a form of a divide-and-conquer recurrence relation?
+(i) f(n) = 2f(n − 1) + 1;
+(ii) f(n) = f(n − 1) + n;
+(iii) f(n) = f(n − 1) + f(n − 2);
+(iv) f(n) = af(n/b) + g(n).
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: D
+EXPLAIN: Divide-and-conquer recurrences shrink the problem by a factor n/b, which only (iv) does — the others all recurse on n-1 or n-2, one step smaller at a time (D).
+
+Q34. A directed graph has vertices a,b,c,d,e,f and directed edges: a→a (loop), a→c, a→b, c→b, c→c (loop), b→d, d→c, e→a, a→e, e→e (loop), d→e, e→d. Vertex f has no edges. Find the in-degree and out-degree of vertex e.
+A. 3; 3
+B. 2; 2
+C. 3; 2
+D. 2; 3
+ANSWER: A
+EXPLAIN: Vertex e has outgoing edges e→a, e→d, and its own loop e→e (out-degree 3), and incoming edges a→e, d→e, and the same loop e→e (in-degree 3) — a self-loop counts once toward both in-degree and out-degree (A).
+
+Q35. Does there exist a simple graph with 5 vertices whose degrees are
+(i) 3, 3, 3, 3, 2
+(ii) 1, 2, 3, 4, 4
+A. (i)
+B. (ii)
+C. (i) and (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: (i) has an even degree sum (14) and can be realized; (ii) forces both degree-4 vertices to connect to everyone else including each other and the lone degree-1 vertex, which no 5-vertex graph can satisfy consistently, so only (i) works (A).
+
+Q36. How many rows are there in the adjacency matrix of W₅?
+A. 6
+B. 7
+C. 8
+D. 9
+E. 10
+ANSWER: A
+EXPLAIN: The wheel graph W₅ has 5 outer vertices plus 1 hub, 6 vertices total, so its adjacency matrix has 6 rows (A).
+
+Q37. Let G be an undirected graph of four vertices A, B, C, D with the incidence matrix
+
+[1 0 1 1 0 0 0]
+[1 1 1 0 0 1 0]
+[0 1 0 1 0 0 1]
+[0 0 0 0 1 0 1]
+
+Which of the following statements is true?
+A. G is a simple graph.
+B. G is a multigraph.
+C. G has no multiple edges.
+D. G has loops.
+ANSWER: D
+EXPLAIN: A column with a single 1 (edge 5, touching only D) represents a loop at that vertex in an incidence matrix, so G has loops (D); that alone rules out G being simple.
+
+Q38. Let G be an undirected graph with 3 vertices A, B, C and the incident matrix (in that order of vertices)
+
+[1 1 1 1]
+[1 1 1 0]
+[0 0 0 1]
+
+How many paths of length 2 from B to C?
+A. 3
+B. 2
+C. 1
+D. 4
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Reading the incidence matrix off as three parallel A-B edges plus one A-C edge and a loop at C, a length-2 walk from B to C must go B-A-C, giving 3 such walks through the 3 parallel A-B edges (A).
+
+Q39. Let G be an undirected graph with 3 vertices A, B, C. Assume that the adjacency matrix of G (in that order of vertices) is
+
+[1 2 0]
+[2 0 2]
+[0 2 2]
+
+How many paths of length 3 from B to C?
+A. 24
+B. 4
+C. 12
+D. 16
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Cubing the adjacency matrix and reading the (B,C) entry counts every length-3 walk from B to C, which comes out to 24 (A).
+
+Q40. For which values of n does the graph Kₙ have NO Euler circuits?
+A. Any n>2
+B. n is odd
+C. None of the other choices is correct
+D. n is even
+ANSWER: D
+EXPLAIN: In Kₙ every vertex has degree n-1; an Euler circuit needs every vertex degree to be even, so n must be odd for a circuit to exist — Kₙ has NO Euler circuit whenever n is even (D).
+
+Q41. How many distinct Hamilton circuits does the complete graph K₄ have?
+
+Two circuits are considered the same (i.e., not distinct) if one is a rotation of the other (e.g., A-B-C-D-E-A is the same as B-C-D-E-A-B), or if one is a reversal of the other (i.e., traversed in the opposite direction, e.g., A-B-C-D-E-A is the same as A-E-D-C-B-A).
+A. 3
+B. 4
+C. 6
+D. None of the other choices is correct
+E. 8
+ANSWER: A
+EXPLAIN: A complete graph Kₙ has (n-1)!/2 distinct Hamilton circuits under rotation and reversal; for n=4 that's 3!/2 = 3 (A).
+
+Q42. A weighted graph has 7 vertices: A (start) and B (destination), plus T1, T2, M, L1, L2. Edges: A-T1=4, A-L1=5, T1-T2=5, T1-L1=2, L1-T2=8, T2-M=3, T2-B=6, M-L2=1, M-B=2, L2-B=4, L1-L2=6. Find the length of the shortest path from A to B.
+A. None of the other choices is correct
+B. 13
+C. 11
+D. 16
+E. 12
+ANSWER: A
+EXPLAIN: The shortest route is A-T1-T2-M-B (4+5+3+2=14), matched exactly by A-L1-L2-M-B (5+6+1+2=14), giving a true shortest distance of 14, which isn't among the other listed numbers (A).
+
+Q43. How many vertices in a full 3-ary tree with 101 leaves?
+A. 304
+B. None of the other choices is correct
+C. 200
+D. 151
+ANSWER: D
+EXPLAIN: In a full m-ary tree, internal vertices i and leaves L satisfy L = (m-1)i + 1, so i = (101-1)/2 = 50, giving 50 + 101 = 151 vertices total (D).
+
+Q44. How many leaves in a full binary tree with 61 vertices?
+A. None of the other choices is correct
+B. 31
+C. 61
+D. 30
+E. 60
+ANSWER: B
+EXPLAIN: A full binary tree has vertices = 2·leaves - 1, so leaves = (61+1)/2 = 31 (B).
+
+Q45. Find the length of the bit string when encoding the following message by a Huffman coding: "abbbbcccddcba"
+A. 25
+B. 15
+C. 16
+D. 24
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Frequencies are b:5, c:4, a:2, d:2; merging a+d=4, then +c=8, then +b=13 gives Huffman code lengths b=1 bit, c=2 bits, a=d=3 bits, for a total of 5·1+4·2+2·3+2·3=25 bits (A).
+
+Q46. How many comparisons are needed to search for the word "CONCH" in the binary search tree for the list {SHE, SELLS, SEA, SHELLS, BY, THE, SEASHORE}?
+A. 4
+B. 2
+C. 1
+D. 3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Inserting SHE, SELLS, SEA, SHELLS, BY, THE, SEASHORE in that order builds a BST where searching for "CONCH" compares against SHE, then SELLS, then SEA, then BY — all four come after "CONCH" alphabetically, and BY has no child to descend into, so the search ends there after 4 comparisons (A).
+
+Q47. Find the postfix notation for the expression
+
+(x-y)² + x(y+5)
+(i) x y - 2 ↑ x y 5 + * +
+(ii) + ↑ - x y 2 * x + 5 y
+(iii) x - y ↑ 2 + x * y + 5
+(iv) + ↑ - x y 2 * x + y 5
+A. None of the other choices is correct
+B. (i)
+C. (ii)
+D. (iii)
+E. (iv)
+ANSWER: B
+EXPLAIN: Converting inside-out in postfix order — (x-y) becomes "x y -", squared becomes "x y - 2 ↑", and x(y+5) becomes "x y 5 + *" — then adding gives "x y - 2 ↑ x y 5 + * +" (B).
+
+Q48. Find the prefix form of the expression
+
+((x + y) ↑ 3) − 2
+(i) - + ↑ x y 2 3
+(ii) - x + y ↑ 2 3
+(iii) - ↑ + x y 3 2
+(iv) - x y + 2 ↑ 3
+A. (i)
+B. (ii)
+C. (iii)
+D. (iv)
+ANSWER: C
+EXPLAIN: Working outside-in in prefix order: the outer "-" comes first, then "↑" applied to (x+y) and 3, then "+" applied to x and y, giving "- ↑ + x y 3 2" (C).
+
+Q49. How many different spanning trees does K₂,₂ have?
+A. 1
+B. 2
+C. 3
+D. 4
+ANSWER: D
+EXPLAIN: K₂,₂ is a 4-cycle, and a cycle with n edges has exactly n spanning trees, one for each edge you remove — so it has 4 (D).
+
+Q50. A 3×3 grid of vertices a,b,c (top row), d,e,f (middle row), g,h,i (bottom row) has grid edges a-b=5, b-c=4, a-d=2, b-e=5, c-f=3, d-e=7, e-f=1, d-g=6, e-h=3, f-i=4, g-h=4, h-i=2, plus one diagonal per 2x2 cell: d-b=3, b-f=6, d-h=8, f-h=4. If we use Prim's algorithm starting from vertex a to find a minimum spanning tree, breaking ties in reverse dictionary order (e.g. among edges 'bc', 'de', 'az', we choose 'de' first), what is the fourth edge added?
+A. cf
+B. bd
+C. gh
+D. ab
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Starting at a: add ad(2), then bd(3) — the cheapest edge touching {a,d} — then bc(4) — the cheapest touching {a,b,d} — then cf(3), the cheapest edge touching {a,b,c,d}. cf is the fourth edge added (A).

@@ -1,0 +1,241 @@
+[SUBJECT: MAE101]
+
+Q1. Let W = {(x1, x2, x3) ∈ R³ | x1 - 2x2 + 3x3 = 0}. Is W a subspace of R³?
+A. Yes — it is the solution set of a homogeneous linear equation, so it contains 0 and is closed under addition and scalar multiplication
+B. No, since (0, 0, 0) ∉ W
+C. No, since W is not closed under addition
+D. No, since W is not closed under scalar multiplication
+ANSWER: A
+EXPLAIN: 0 = (0,0,0) satisfies 0 - 0 + 0 = 0, and for any u, v ∈ W and α ∈ R, u+v and αu still satisfy the same homogeneous equation by linearity, so all three subspace axioms hold (A).
+
+Q2. Let W = {(x1, x2) ∈ R² | x1·x2 = 0}. Is W a subspace of R²?
+A. No — (1,0) and (0,1) are both in W, but their sum (1,1) is not
+B. Yes, since (0,0) ∈ W
+C. Yes, since W is closed under scalar multiplication
+D. No, since (0,0) ∉ W
+ANSWER: A
+EXPLAIN: W is the union of the two coordinate axes; (1,0),(0,1) ∈ W since one coordinate is 0 in each, but (1,0)+(0,1) = (1,1) has both coordinates nonzero so (1,1) ∉ W — closure under addition fails (A).
+
+Q3. Let W = {(x, y, z) ∈ R³ | x + y + z = 3}. Is W a subspace of R³?
+A. No, since (0,0,0) ∉ W (0+0+0 = 0 ≠ 3)
+B. Yes, since it is defined by a linear equation
+C. Yes, since it is closed under addition
+D. No, since it is not closed under scalar multiplication only
+ANSWER: A
+EXPLAIN: A subspace must contain the zero vector; here 0+0+0 = 0 ≠ 3, so (0,0,0) ∉ W and W fails the very first subspace axiom (A).
+
+Q4. Let u1 = (1, 0, 1), u2 = (0, 1, 1), and v = (2, 3, 5). Find scalars a, b such that v = a·u1 + b·u2, and compute a + b.
+A. 5
+B. 2
+C. 3
+D. 8
+ANSWER: A
+EXPLAIN: Matching components gives a = 2 (first coordinate) and b = 3 (second coordinate); checking the third coordinate, a + b = 5, matches v's third entry, confirming a + b = 5 (A).
+
+Q5. Determine whether {u1, u2, u3} = {(1,0,0), (1,1,0), (1,1,1)} is linearly independent in R³.
+A. Independent, since the matrix formed by these vectors has determinant 1 ≠ 0
+B. Dependent, since the determinant is 0
+C. Independent, since all vectors are nonzero
+D. Dependent, since there are exactly 3 vectors in R³
+ANSWER: A
+EXPLAIN: Arranging u1, u2, u3 as columns gives an upper-triangular matrix with diagonal entries 1, 1, 1, so det = 1 ≠ 0, and the set is linearly independent (A).
+
+Q6. Are u1 = (2, 4) and u2 = (1, 2) linearly independent in R²?
+A. No, since u1 = 2u2 (they are parallel)
+B. Yes, since they are different vectors
+C. No, since both entries are positive
+D. Yes, since neither vector is zero
+ANSWER: A
+EXPLAIN: u1 = (2,4) = 2·(1,2) = 2u2, so u1 - 2u2 = 0 is a nontrivial dependence relation, making the set linearly dependent (A).
+
+Q7. For which value of k are u1 = (1,2,0), u2 = (0,1,1), u3 = (k,3,1) linearly dependent in R³?
+A. 1
+B. -1
+C. 2
+D. 0
+ANSWER: A
+EXPLAIN: Arranging the vectors as rows and expanding the determinant gives det = -2 + 2k; setting -2 + 2k = 0 gives k = 1, the value that makes the set dependent (A).
+
+Q8. Determine whether S = {(1,1,0), (0,1,1), (1,0,1)} is a basis for R³.
+A. Yes, since det = 2 ≠ 0, so S is linearly independent and consists of exactly 3 vectors in R³
+B. No, since det = 0
+C. No, since the vectors are not orthogonal
+D. Yes, since all vectors are nonzero
+ANSWER: A
+EXPLAIN: Arranging the vectors as rows gives det = 2 ≠ 0, so S is linearly independent; three linearly independent vectors in R³ automatically form a basis (A).
+
+Q9. Let W = {(2s+t, s, s-t) | s, t ∈ R}. Find dim W.
+A. 2
+B. 1
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: (2s+t, s, s-t) = s(2,1,1) + t(1,0,-1), and since (2,1,1) and (1,0,-1) are not parallel, they form a basis of W, so dim W = 2 (A).
+
+Q10. Let A = [1 2 3; 2 4 6]. Find dim(null A).
+A. 2
+B. 1
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: Row 2 is exactly twice row 1, so rank A = 1; since A has n = 3 columns, dim(null A) = n - rank A = 3 - 1 = 2 (A).
+
+Q11. Let W = {(x, y, z) | x - y + z = 0, 2x + y - z = 0}. Find dim W.
+A. 1
+B. 2
+C. 0
+D. 3
+ANSWER: A
+EXPLAIN: Adding both equations gives 3x = 0, so x = 0; substituting back gives z = y, so every solution has the form y(0,1,1) — a single basis vector, hence dim W = 1 (A).
+
+Q12. Find the rank of A = [1 2 -1; 2 4 -2; 0 1 3].
+A. 2
+B. 1
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: Row 2 is exactly twice row 1, so it reduces to zero, leaving rows (1,2,-1) and (0,1,3) as the only independent rows — rank 2 (A).
+
+Q13. Let A = [1 2 3; 2 4 6; 1 1 1] (rows). Find dim(col A).
+A. 2
+B. 1
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: dim(col A) = dim(row A) = rank A; row 2 is twice row 1, and row 3 is independent of row 1, so rank A = 2, giving dim(col A) = 2 (A).
+
+Q14. A is a 4×6 matrix with rank 3. Find dim(null A).
+A. 3
+B. 1
+C. 4
+D. 6
+ANSWER: A
+EXPLAIN: By the rank-nullity theorem, dim(null A) = n - rank A = 6 - 3 = 3 (A).
+
+Q15. Let u = (2, -1, 3), v = (1, 4, -2). Compute u·v.
+A. -8
+B. 8
+C. -2
+D. 6
+ANSWER: A
+EXPLAIN: u·v = 2·1 + (-1)·4 + 3·(-2) = 2 - 4 - 6 = -8 (A).
+
+Q16. Find ‖u‖ for u = (3, -4, 0).
+A. 5
+B. 25
+C. 7
+D. 1
+ANSWER: A
+EXPLAIN: ‖u‖ = √(3² + (-4)² + 0²) = √25 = 5 (A).
+
+Q17. Find d(u, v) for u = (1, 2, 2), v = (4, 6, 2).
+A. 5
+B. 3
+C. 4
+D. 7
+ANSWER: A
+EXPLAIN: u - v = (-3, -4, 0), so d(u,v) = ‖u-v‖ = √(9+16+0) = √25 = 5 (A).
+
+Q18. Find the angle between u = (1, 2, -2) and v = (2, -2, -1).
+A. 90°
+B. 0°
+C. 180°
+D. 45°
+ANSWER: A
+EXPLAIN: u·v = 1·2 + 2·(-2) + (-2)·(-1) = 2 - 4 + 2 = 0, and since both vectors are nonzero, a zero dot product means the angle between them is 90° (A).
+
+Q19. Find proj_d u for u = (3, 4) and d = (1, 0).
+A. (3, 0)
+B. (0, 4)
+C. (3, 4)
+D. (4, 0)
+ANSWER: A
+EXPLAIN: proj_d u = (u·d / ‖d‖²) d = (3/1)(1,0) = (3, 0) (A).
+
+Q20. Compute v1 × v2 for v1 = (2, 0, 0), v2 = (0, 3, 0).
+A. (0, 0, 6)
+B. (0, 0, -6)
+C. (6, 0, 0)
+D. (0, 6, 0)
+ANSWER: A
+EXPLAIN: Using v1×v2 = (y1z2-z1y2, z1x2-x1z2, x1y2-y1x2) with (x1,y1,z1)=(2,0,0), (x2,y2,z2)=(0,3,0): = (0·0-0·3, 0·0-2·0, 2·3-0·0) = (0, 0, 6) (A).
+
+Q21. Is S = {(1,-1,0), (1,1,0), (0,0,2)} an orthogonal set in R³?
+A. Yes, since every pair of distinct vectors has dot product 0
+B. No, since (0,0,2) is not a unit vector
+C. No, since (1,-1,0)·(1,1,0) ≠ 0
+D. Yes, but only because all vectors are nonzero
+ANSWER: A
+EXPLAIN: (1,-1,0)·(1,1,0) = 1-1+0 = 0, (1,-1,0)·(0,0,2) = 0, and (1,1,0)·(0,0,2) = 0 — every distinct pair is orthogonal and no vector is zero, so S is an orthogonal set (A).
+
+Q22. Is S = {(1,0), (0,2)} an orthonormal set in R²?
+A. No — it is orthogonal, but (0,2) is not a unit vector
+B. Yes, it is orthonormal
+C. No, since the vectors are not orthogonal
+D. No, since (1,0) is not a unit vector
+ANSWER: A
+EXPLAIN: (1,0)·(0,2) = 0 so the set is orthogonal, but ‖(0,2)‖ = 2 ≠ 1, so the orthonormal condition fails (A).
+
+Q23. Find the vector equation of the line through P(1, 2, -1) with direction vector d = (3, 0, 2).
+A. (x,y,z) = (1,2,-1) + t(3,0,2)
+B. (x,y,z) = (3,0,2) + t(1,2,-1)
+C. (x,y,z) = (1,2,-1) + t(1,2,-1)
+D. (x,y,z) = (4,2,1) + t(3,0,2)
+ANSWER: A
+EXPLAIN: A line through point P with direction vector d has vector equation (x,y,z) = P + t·d, giving (1,2,-1) + t(3,0,2) (A).
+
+Q24. Find the equation of the plane through P(2, -1, 3) with normal vector n = (1, 2, -2).
+A. x + 2y - 2z + 6 = 0
+B. x + 2y - 2z - 6 = 0
+C. x - 2y + 2z + 6 = 0
+D. 2x - y + 3z + 6 = 0
+ANSWER: A
+EXPLAIN: Using a(x-x0)+b(y-y0)+c(z-z0)=0: 1(x-2) + 2(y+1) - 2(z-3) = 0 simplifies to x + 2y - 2z + 6 = 0 (A).
+
+Q25. Using the formula P_m = (1/(1+m²))[1 m; m m²] for the matrix of the projection onto the line y = mx, find P_1 (projection onto y = x).
+A. (1/2)[1 1; 1 1]
+B. [1 1; 1 1]
+C. (1/2)[1 0; 0 1]
+D. (1/2)[1 -1; -1 1]
+ANSWER: A
+EXPLAIN: Substituting m = 1 gives 1/(1+1) = 1/2 and the matrix [1 1; 1 1], so P_1 = (1/2)[1 1; 1 1] (A).
+
+Q26. Find the rotation matrix R_z(θ) about the z-axis for θ = 90°.
+A. [0 -1 0; 1 0 0; 0 0 1]
+B. [1 0 0; 0 1 0; 0 0 1]
+C. [0 1 0; -1 0 0; 0 0 1]
+D. [-1 0 0; 0 -1 0; 0 0 1]
+ANSWER: A
+EXPLAIN: R_z(θ) = [cosθ -sinθ 0; sinθ cosθ 0; 0 0 1]; at θ=90°, cosθ=0 and sinθ=1, giving [0 -1 0; 1 0 0; 0 0 1] (A).
+
+Q27. Let u = (1,1,0), v = (0,1,1), w = (1,0,1), and x = (3,4,3). Find scalars a, b, c such that x = a·u + b·v + c·w, and compute a + b + c.
+A. 5
+B. 4
+C. 6
+D. 3
+ANSWER: A
+EXPLAIN: Matching components gives a+c=3, a+b=4, b+c=3; solving yields a=2, b=2, c=1, so a+b+c=5 (A).
+
+Q28. If S consists of m vectors in Rⁿ with m < n, can S span Rⁿ?
+A. No — a matrix formed from fewer than n vectors has rank ≤ m < n, so it can never have rank n
+B. Yes, if the vectors are linearly independent
+C. Yes, always
+D. No, only if the vectors are linearly dependent
+ANSWER: A
+EXPLAIN: Spanning Rⁿ requires the matrix of the m vectors to have rank n, but rank is bounded above by the number of columns m; since m < n, this is impossible regardless of independence (A).
+
+Q29. Suppose dim W = 4 and S is a set of 4 linearly independent vectors in W. Is S necessarily a basis of W?
+A. Yes, since any n linearly independent vectors in an n-dimensional space automatically form a basis
+B. No, spanning must also be checked separately
+C. Only if the vectors are orthogonal
+D. No, at least 5 vectors are needed
+ANSWER: A
+EXPLAIN: By the theorem that if dim W = n, any n linearly independent vectors in W form a basis, 4 independent vectors in a 4-dimensional space automatically form a basis — no separate spanning check is needed (A).
+
+Q30. Is W = {(a+1, b, a) | a, b ∈ R} a subspace of R³?
+A. No, since (0,0,0) ∉ W (a+1=0 forces a=-1, which contradicts a=0 needed for the third coordinate)
+B. Yes, since it is closed under addition
+C. Yes, since a and b are free parameters
+D. No, since it is not closed under scalar multiplication only
+ANSWER: A
+EXPLAIN: For (0,0,0) ∈ W we would need a+1=0 and a=0 simultaneously, which is impossible; since the zero vector is not in W, it cannot be a subspace (A).

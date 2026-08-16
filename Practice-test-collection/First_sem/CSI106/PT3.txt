@@ -1,0 +1,401 @@
+[SUBJECT: CSI106]
+
+Q1. In the Turing model, a computer is described as acting like a 'black box'. What does this model say the computer does?
+A. Accepts input data, processes it, and produces output data
+B. Stores data permanently without any processing
+C. Connects other computers together over a network
+D. Only performs arithmetic operations on numbers
+ANSWER: A
+EXPLAIN: Trong mô hình Turing, máy tính được xem như một "hộp đen" (black box): nó nhận dữ liệu đầu vào, xử lý dữ liệu đó, rồi đưa ra kết quả đầu ra — đây chính là ý nghĩa của mô hình này (A); các đáp án còn lại chỉ mô tả một phần việc nhỏ, không phải bản chất của mô hình.
+
+Q2. A floating-point representation of a real number is made up of which three parts?
+A. Sign, exponent (shifter), and mantissa
+B. Sign, integer part, and fractional part
+C. Mantissa, radix, and checksum
+D. Exponent, base, and remainder
+ANSWER: A
+EXPLAIN: Số thực dạng dấu phẩy động (floating-point) gồm ba phần: dấu (sign), số mũ (exponent, còn gọi là phần dịch - shifter) và phần định trị (mantissa) (A).
+
+Q3. In language translation, what is the term for a program written in a high-level language before it is translated?
+A. Source program
+B. Machine program
+C. Assembly program
+D. Object program
+ANSWER: A
+EXPLAIN: Chương trình được viết bằng ngôn ngữ bậc cao trước khi dịch được gọi là chương trình nguồn (source program); sau khi dịch xong nó mới trở thành chương trình máy hay chương trình đối tượng (A).
+
+Q4. What are the three essential components present in every algorithm?
+A. Input, processing, and output
+B. Compiler, linker, and loader
+C. Variables, loops, and functions
+D. Sequence, class, and object
+ANSWER: A
+EXPLAIN: Mọi giải thuật (algorithm) đều gồm ba phần cơ bản: nhận dữ liệu vào (input), xử lý (processing) và đưa ra kết quả (output) (A).
+
+Q5. Which type of cipher uses the same key for both encryption and decryption?
+A. Symmetric-key cipher
+B. Steganography
+C. Hash function
+D. Asymmetric-key cipher
+ANSWER: A
+EXPLAIN: Mã hóa khóa đối xứng (symmetric-key cipher) dùng chung một khóa cho cả việc mã hóa và giải mã; mã hóa khóa bất đối xứng (asymmetric) thì dùng hai khóa khác nhau (A).
+
+Q6. Which type of file organization uses a mathematical function to map a key directly to a record's address?
+A. Hashed file
+B. Sequential file
+C. Text file
+D. Indexed file
+ANSWER: A
+EXPLAIN: Tệp băm (hashed file) dùng một hàm toán học (hash function) để tính trực tiếp ra địa chỉ lưu bản ghi từ khóa của nó, giúp truy cập rất nhanh (A).
+
+Q7. According to the ANSI/SPARC architecture, which three levels make up a DBMS?
+A. Internal, conceptual, and external levels
+B. Hardware, software, and data levels
+C. Physical, logical, and network levels
+D. Hierarchical, relational, and object levels
+ANSWER: A
+EXPLAIN: Theo kiến trúc ANSI/SPARC, một hệ quản trị CSDL (DBMS) gồm ba mức: mức trong (internal), mức khái niệm (conceptual) và mức ngoài (external) (A).
+
+Q8. Which searching algorithm requires the list to already be sorted before it can be used?
+A. Binary search
+B. Bubble search
+C. Linear (sequential) search
+D. Random search
+ANSWER: A
+EXPLAIN: Tìm kiếm nhị phân (binary search) chỉ hoạt động đúng khi danh sách đã được sắp xếp sẵn, vì nó liên tục chia đôi phạm vi tìm kiếm dựa trên thứ tự (A).
+
+Q9. In a record, what is the smallest named element of data called?
+A. A field
+B. An index
+C. A node
+D. A tuple
+ANSWER: A
+EXPLAIN: Trong một bản ghi (record), đơn vị dữ liệu nhỏ nhất có tên riêng được gọi là trường (field) (A).
+
+Q10. Which protocol suite is used as the network model for communication on the Internet today?
+A. TCP/IP protocol suite
+B. X.25 protocol
+C. SNA protocol
+D. OSI model
+ANSWER: A
+EXPLAIN: Bộ giao thức TCP/IP là mô hình mạng đang được dùng cho việc giao tiếp trên Internet ngày nay (A); mô hình OSI chỉ là mô hình tham chiếu lý thuyết, không được triển khai trực tiếp trên Internet.
+
+Q11. Which SQL operation combines two relations based on their common attributes?
+A. Join
+B. Update
+C. Delete
+D. Select
+ANSWER: A
+EXPLAIN: Phép Join trong SQL kết hợp hai quan hệ (bảng) lại với nhau dựa trên các thuộc tính chung giữa chúng (A).
+
+Q12. Why can a linked list only be searched sequentially, unlike an array which can support binary search?
+A. Linked list nodes have no index/subscript to allow direct or binary access
+B. Linked lists cannot store more than a few elements
+C. Binary search only works on records, not on lists
+D. Linked lists are always kept unsorted by definition
+ANSWER: A
+EXPLAIN: Danh sách liên kết (linked list) không có chỉ số (index) để truy cập trực tiếp vào một phần tử bất kỳ như mảng, nên chỉ có thể duyệt tuần tự từng node một, không thể áp dụng tìm kiếm nhị phân (A).
+
+Q13. What is the key idea behind the 'stored program concept' introduced by the von Neumann model?
+A. Both the program and its data are stored together in memory
+B. Programs are implemented by manually rewiring the computer
+C. Programs are stored on punched cards, never in memory
+D. Only data is stored in memory; programs are set with switches
+ANSWER: A
+EXPLAIN: Ý tưởng cốt lõi của "khái niệm chương trình lưu trữ" (stored program concept) trong mô hình von Neumann là cả chương trình lẫn dữ liệu của nó đều được lưu chung trong bộ nhớ (A).
+
+Q14. What is the decimal equivalent of the binary number (1010)2?
+A. 10
+B. 12
+C. 9
+D. 8
+ANSWER: A
+EXPLAIN: Số nhị phân 1010 đổi sang thập phân: 1×8 + 0×4 + 1×2 + 0×1 = 8+0+2+0 = 10 (A).
+
+Q15. In the compilation/interpretation process, which component checks the sentences created by the syntax analyzer to ensure they contain no ambiguity?
+A. Semantic analyzer
+B. Lexical analyzer
+C. Code generator
+D. Syntax analyzer
+ANSWER: A
+EXPLAIN: Bộ phân tích ngữ nghĩa (semantic analyzer) kiểm tra các câu do bộ phân tích cú pháp (syntax analyzer) tạo ra để đảm bảo chúng không có sự mơ hồ về ý nghĩa (A).
+
+Q16. Which technique is used to store analog images such as photographs by sampling (scanning) the image into pixels?
+A. Raster (bitmap) graphics
+B. Vector graphics
+C. MP3 encoding
+D. ASCII encoding
+ANSWER: A
+EXPLAIN: Đồ họa raster (bitmap) lưu ảnh bằng cách quét (sampling) hình ảnh gốc thành từng điểm ảnh (pixel) — đúng như cách lưu ảnh chụp (A).
+
+Q17. According to the chapter example, what is the decimal equivalent of the octal number (1256)8?
+A. 686
+B. 662
+C. 598
+D. 704
+ANSWER: A
+EXPLAIN: Đổi số bát phân 1256 sang thập phân: 1×8³ + 2×8² + 5×8¹ + 6×8⁰ = 512 + 128 + 40 + 6 = 686 (A). Lưu ý: tài liệu gốc ghi đáp án là 598, nhưng khi tính lại theo đúng công thức thì kết quả phải là 686 — đáp án đã được sửa lại ở đây, bạn nên đối chiếu thêm nếu có tài liệu gốc để chắc chắn.
+
+Q18. Which data structure follows a First-In, First-Out (FIFO) order, inserting at the rear and removing from the front?
+A. Queue
+B. Stack
+C. Graph
+D. Binary tree
+ANSWER: A
+EXPLAIN: Hàng đợi (queue) hoạt động theo nguyên tắc Vào Trước Ra Trước (FIFO): phần tử được thêm vào ở cuối và lấy ra ở đầu (A).
+
+Q19. Which type of network is normally privately owned and connects hosts within a single office, building, or campus?
+A. LAN
+B. The Internet
+C. WAN
+D. A backbone network
+ANSWER: A
+EXPLAIN: Mạng LAN (Local Area Network) thường thuộc sở hữu riêng và kết nối các máy trong phạm vi một văn phòng, tòa nhà hay khuôn viên duy nhất (A).
+
+Q20. In digital audio processing, what is the process called that rounds each sampled value to the closest integer?
+A. Quantization
+B. Encoding
+C. Compression
+D. Sampling
+ANSWER: A
+EXPLAIN: Lượng tử hóa (quantization) là quá trình làm tròn mỗi giá trị mẫu thu được về số nguyên gần nhất trong xử lý âm thanh số (A).
+
+Q21. Which software quality attribute refers to the ability to move data or a system from one platform to another and reuse code?
+A. Transferability
+B. Operability
+C. Maintainability
+D. Reliability
+ANSWER: A
+EXPLAIN: Tính khả chuyển (transferability) là khả năng di chuyển dữ liệu hoặc hệ thống từ nền tảng này sang nền tảng khác và tái sử dụng lại code (A).
+
+Q22. Which programming paradigm treats a program as a mathematical function that maps a list of inputs to a list of outputs?
+A. Functional paradigm
+B. Object-oriented paradigm
+C. Declarative paradigm
+D. Procedural paradigm
+ANSWER: A
+EXPLAIN: Lập trình hàm (functional paradigm) xem chương trình như một hàm toán học, ánh xạ danh sách đầu vào thành danh sách đầu ra (A).
+
+Q23. How many distinct symbols are used in the hexadecimal (base 16) number system?
+A. 16
+B. 8
+C. 32
+D. 10
+ANSWER: A
+EXPLAIN: Hệ thập lục phân (hexadecimal, cơ số 16) dùng 16 ký hiệu khác nhau: 0-9 và A-F (A).
+
+Q24. Which component of an operating system supervises the creation, deletion, naming, and storage of files?
+A. File manager
+B. Memory manager
+C. Process manager
+D. Device manager
+ANSWER: A
+EXPLAIN: Bộ quản lý tệp (file manager) trong hệ điều hành phụ trách việc tạo, xóa, đặt tên và lưu trữ các tệp (A).
+
+Q25. Which category of hacker breaks into computer networks with purely negative motives such as monetary gain?
+A. Black hat hacker
+B. Red hat hacker
+C. White hat hacker
+D. Green hat hacker
+ANSWER: A
+EXPLAIN: Hacker mũ đen (black hat hacker) là loại hacker xâm nhập hệ thống mạng với động cơ hoàn toàn tiêu cực, ví dụ để trục lợi tài chính (A); hacker mũ trắng (white hat) làm việc tương tự nhưng một cách hợp pháp để giúp bảo mật hệ thống.
+
+Q26. Each hexadecimal digit can be directly converted into how many binary bits?
+A. 4 bits
+B. 3 bits
+C. 2 bits
+D. 8 bits
+ANSWER: A
+EXPLAIN: Mỗi chữ số thập lục phân (hex) có thể chuyển đổi trực tiếp thành đúng 4 bit nhị phân, vì 2⁴ = 16 vừa đủ biểu diễn 16 ký hiệu hex (A).
+
+Q27. Which type of testing is performed with full knowledge of the internal structure of the software?
+A. Glass-box (white-box) testing
+B. Black-box testing
+C. Random testing
+D. Boundary-value testing only
+ANSWER: A
+EXPLAIN: Kiểm thử hộp trắng (glass-box/white-box testing) được thực hiện khi người kiểm thử biết rõ cấu trúc bên trong của phần mềm; ngược lại, kiểm thử hộp đen (black-box) không cần biết cấu trúc bên trong (A).
+
+Q28. What term describes a program that has started running but has not yet finished executing?
+A. A process
+B. A procedure
+C. A job
+D. A thread pool
+ANSWER: A
+EXPLAIN: Một chương trình đã bắt đầu chạy nhưng chưa kết thúc được gọi là một tiến trình (process) (A).
+
+Q29. Why is the use of literals generally discouraged in good programming practice, except for values that never change (like pi)?
+A. Most literals may change value over time, so using a named constant makes updates easier
+B. Literals are not supported by high-level languages
+C. Literals take up more memory than variables
+D. Literals cannot be used in arithmetic expressions
+ANSWER: A
+EXPLAIN: Người ta thường tránh dùng hằng số viết trực tiếp (literal) trong code vì nếu giá trị đó cần thay đổi sau này, dùng một hằng số có tên (named constant) sẽ giúp việc cập nhật dễ dàng hơn nhiều — chỉ những giá trị không bao giờ đổi như số pi mới nên viết trực tiếp (A).
+
+Q30. Which software development model flows in only one direction, where a phase cannot start until the previous phase is completely finished?
+A. Waterfall model
+B. Incremental model
+C. Spiral model
+D. Prototype model
+ANSWER: A
+EXPLAIN: Mô hình thác nước (Waterfall) chỉ đi theo một chiều duy nhất: một giai đoạn phải hoàn thành xong hoàn toàn thì giai đoạn tiếp theo mới được bắt đầu (A).
+
+Q31. In the relational database model, what is each row of a table (relation) called?
+A. A tuple
+B. A schema
+C. An index
+D. An attribute
+ANSWER: A
+EXPLAIN: Trong mô hình cơ sở dữ liệu quan hệ, mỗi dòng của một bảng (quan hệ) được gọi là một bộ (tuple) (A).
+
+Q32. What is the main purpose of normalizing a set of relations in database design?
+A. To remove insertion, deletion, and update anomalies and create a more solid structure
+B. To eliminate the need for primary keys
+C. To increase data redundancy across tables
+D. To merge all tables into a single flat file
+ANSWER: A
+EXPLAIN: Mục đích chính của việc chuẩn hóa (normalization) trong thiết kế CSDL là loại bỏ các bất thường khi thêm, xóa, sửa dữ liệu (insertion/deletion/update anomalies), giúp cấu trúc dữ liệu chắc chắn hơn (A).
+
+Q33. Which phase of the software lifecycle produces a specification document describing what the software will do, without specifying how it will be done?
+A. Analysis phase
+B. Design phase
+C. Testing phase
+D. Implementation phase
+ANSWER: A
+EXPLAIN: Giai đoạn phân tích (analysis) tạo ra tài liệu đặc tả mô tả phần mềm sẽ làm gì (what), chứ chưa nói cách làm như thế nào (how) — đó là việc của giai đoạn thiết kế (design) (A).
+
+Q34. In the von Neumann model, which subsystem is responsible for performing calculations and logical operations on data?
+A. Arithmetic Logic Unit (ALU)
+B. Main memory
+C. Input/output subsystem
+D. Control unit
+ANSWER: A
+EXPLAIN: Khối tính toán số học và logic (ALU) trong mô hình von Neumann chịu trách nhiệm thực hiện các phép tính và phép toán logic trên dữ liệu (A).
+
+Q35. Which representation is normally used by modern computers to store negative integers?
+A. Two's complement representation
+B. Unsigned representation
+C. Floating-point representation
+D. Sign-and-magnitude representation
+ANSWER: A
+EXPLAIN: Máy tính hiện đại thường dùng cách biểu diễn bù hai (two's complement) để lưu số nguyên âm, vì nó giúp việc cộng/trừ đơn giản hơn cách biểu diễn dấu-độ lớn (sign-and-magnitude) (A).
+
+Q36. Which TCP/IP layer is responsible for process-to-process communication using port numbers?
+A. Transport layer
+B. Application layer
+C. Network layer
+D. Data-link layer
+ANSWER: A
+EXPLAIN: Tầng giao vận (transport layer) trong TCP/IP chịu trách nhiệm giao tiếp giữa tiến trình với tiến trình, sử dụng số cổng (port number) để phân biệt (A).
+
+Q37. What is the small program stored in ROM that is executed first to load the operating system into memory when a computer starts up?
+A. Bootstrap program
+B. Shell program
+C. Device driver
+D. Kernel loader script
+ANSWER: A
+EXPLAIN: Chương trình khởi động (bootstrap program) là đoạn chương trình nhỏ được lưu trong ROM, chạy đầu tiên khi bật máy để nạp hệ điều hành vào bộ nhớ (A).
+
+Q38. Which data structure follows a Last-In, First-Out (LIFO) order for adding and removing elements?
+A. Stack
+B. Queue
+C. Linked list
+D. Array
+ANSWER: A
+EXPLAIN: Ngăn xếp (stack) hoạt động theo nguyên tắc Vào Sau Ra Trước (LIFO) khi thêm và lấy phần tử (A).
+
+Q39. Which logical operator produces an output of 1 only when both of its input bits are 1?
+A. AND
+B. NOT
+C. XOR
+D. OR
+ANSWER: A
+EXPLAIN: Phép AND chỉ cho kết quả 1 khi cả hai bit đầu vào đều là 1; nếu một trong hai bit là 0 thì kết quả sẽ là 0 (A).
+
+Q40. Which of the three basic algorithmic constructs is used to repeat a group of instructions multiple times?
+A. Repetition
+B. Decision
+C. Refinement
+D. Sequence
+ANSWER: A
+EXPLAIN: Lặp (repetition) là một trong ba cấu trúc giải thuật cơ bản, dùng để lặp lại một nhóm lệnh nhiều lần (A).
+
+Q41. Which type of file stores data in the computer's internal format, such as raw integers or floating-point numbers, rather than as characters?
+A. Binary file
+B. Index file
+C. Text file
+D. Directory file
+ANSWER: A
+EXPLAIN: Tệp nhị phân (binary file) lưu dữ liệu theo định dạng nội bộ của máy tính, ví dụ số nguyên hay số thực dạng thô, chứ không phải dưới dạng ký tự văn bản như tệp text (A).
+
+Q42. Which generation of computers introduced the transistor, reducing the size and cost of computers and enabling the development of FORTRAN and COBOL?
+A. Second generation
+B. Fourth generation
+C. First generation
+D. Third generation
+ANSWER: A
+EXPLAIN: Thế hệ máy tính thứ hai đưa transistor vào sử dụng, giúp máy tính nhỏ hơn, rẻ hơn, và tạo điều kiện cho các ngôn ngữ như FORTRAN và COBOL ra đời (A).
+
+Q43. Which memory management approach allows more than one program to reside in memory at the same time and be executed concurrently?
+A. Multiprogramming
+B. Direct hashing
+C. Monoprogramming
+D. Virtual memory only
+ANSWER: A
+EXPLAIN: Đa chương trình (multiprogramming) cho phép nhiều chương trình cùng nằm trong bộ nhớ tại một thời điểm và được thực thi xen kẽ nhau (A).
+
+Q44. In which application-layer paradigm can both parties request and provide services to each other, without one being fixed as the sole service provider?
+A. Peer-to-peer paradigm
+B. Client-server paradigm
+C. HTTP paradigm
+D. DNS paradigm
+ANSWER: A
+EXPLAIN: Trong mô hình ngang hàng (peer-to-peer), cả hai bên đều có thể vừa yêu cầu vừa cung cấp dịch vụ cho nhau, không bên nào cố định là bên cung cấp dịch vụ duy nhất — khác với mô hình client-server (A).
+
+Q45. According to the utilitarian (consequence-based) ethical principle, an act is considered ethical if:
+A. Its consequences are useful and beneficial to society
+B. A majority of people simply agree with it
+C. It follows a universally accepted rule of morality regardless of outcome
+D. It is not explicitly forbidden by any law
+ANSWER: A
+EXPLAIN: Theo nguyên tắc đạo đức vị lợi (utilitarian), một hành động được coi là đạo đức nếu hậu quả của nó có ích và mang lại lợi ích cho xã hội — tức là dựa trên kết quả, không dựa trên một quy tắc cố định (A).
+
+Q46. In a selection sort, after the smallest element of the unsorted sublist is found, what happens to it?
+A. It is swapped with the element at the beginning of the unsorted sublist
+B. It is deleted from the list
+C. It is compared only with the last element
+D. It is moved to a separate array
+ANSWER: A
+EXPLAIN: Trong sắp xếp chọn (selection sort), sau khi tìm được phần tử nhỏ nhất trong phần chưa sắp xếp, nó sẽ được hoán đổi (swap) với phần tử đứng đầu của phần chưa sắp xếp đó (A).
+
+Q47. Which CPU architecture strategy uses a small set of simple instructions, simulating complex operations from simpler ones to achieve higher performance?
+A. RISC
+B. CISC
+C. Pipelining alone
+D. Parallel processing alone
+ANSWER: A
+EXPLAIN: Kiến trúc RISC (Reduced Instruction Set Computer) dùng một tập lệnh nhỏ và đơn giản, mô phỏng các phép toán phức tạp từ những phép đơn giản hơn để đạt hiệu năng cao hơn (A).
+
+Q48. What marks the end of a sequential file to indicate that there are no more records to process?
+A. An EOF (end-of-file) marker
+B. A directory entry
+C. A checksum byte
+D. A null pointer
+ANSWER: A
+EXPLAIN: Dấu kết thúc tệp EOF (end-of-file) đánh dấu điểm cuối của một tệp tuần tự, cho biết không còn bản ghi nào để xử lý tiếp (A).
+
+Q49. In a binary search tree (BST), where are the key values smaller than a given node's key stored?
+A. In the left subtree of that node
+B. In the root of the tree only
+C. In the right subtree of that node
+D. In a separate array outside the tree
+ANSWER: A
+EXPLAIN: Trong cây tìm kiếm nhị phân (BST), các giá trị khóa nhỏ hơn khóa của một node sẽ được lưu ở cây con bên trái của node đó; giá trị lớn hơn thì nằm ở cây con bên phải (A).
+
+Q50. Which security goal ensures that information can only be changed by authorized entities through authorized mechanisms?
+A. Integrity
+B. Non-repudiation
+C. Confidentiality
+D. Availability
+ANSWER: A
+EXPLAIN: Tính toàn vẹn (integrity) đảm bảo rằng thông tin chỉ có thể bị thay đổi bởi những bên được phép, thông qua cách thức được phép (A).

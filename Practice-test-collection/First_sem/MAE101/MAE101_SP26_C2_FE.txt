@@ -1,0 +1,429 @@
+[SUBJECT: MAE101]
+
+Q1. Find the range of the function f(x) = x³ + 5.
+A. (-∞, ∞)
+B. (-∞, 5)
+C. (5, ∞)
+D. None of them
+ANSWER: A
+EXPLAIN: x³ takes every real value as x ranges over ℝ, so x³ + 5 also takes every real value; the range is all of ℝ, so the answer is (A).
+
+Q2. A car was purchased for $20000. The value of the car depreciates by $1500 per year. Find a linear function that models the value V of the car after t years.
+A. V(t) = 20000 - 1500t
+B. V(t) = 20000 + 1500t
+C. V(t) = 1500 + 20000t
+D. V(t) = (20000 - 1500)t
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Starting value is 20000 and it decreases by 1500 each year, so V(t) = 20000 - 1500t, giving the answer (A).
+
+Q3. Evaluate the limit, if it exists: lim(x→1⁻) |x² - 4x + 3| / (x - 1)
+A. -2
+B. 3
+C. -3
+D. 0
+E. 2
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: x² - 4x + 3 = (x-1)(x-3), which is positive for x slightly less than 1 (e.g. at x=0.9 it equals 0.21), so the absolute value equals (x-1)(x-3) itself; dividing by (x-1) leaves x-3, which tends to 1-3 = -2, so the answer is -2 (A).
+
+Q4. Find the number a such that the function
+f(x) = (√(x+7) - 3)/(x-2), for x ≠ 2
+f(x) = a, for x = 2
+is continuous at x = 2.
+A. 1/6
+B. 0
+C. 1
+D. -2
+E. 2
+F. Does not exist
+ANSWER: A
+EXPLAIN: Rationalizing, (√(x+7)-3)/(x-2) = (x+7-9)/[(x-2)(√(x+7)+3)] = 1/(√(x+7)+3), which at x=2 gives 1/(3+3) = 1/6, so a = 1/6 (A).
+
+Q5. Simplify the quotient (f(x+h) - f(x))/h for f(x) = -x³ + 2.
+A. -3x² - 3xh - h²
+B. 3xh - 3x² + h
+C. 3x + 3x² - h
+D. 3x - 3x² + h
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f(x+h) = -(x³+3x²h+3xh²+h³)+2, so f(x+h)-f(x) = -3x²h - 3xh² - h³, and dividing by h gives -3x² - 3xh - h², so the answer is (A).
+
+Q6. Find d⁴y/dx⁴ for y = ∛x.
+A. -80/(81x^(11/3))
+B. -80/(81x^(7/3))
+C. 80/(81x^(11/3))
+D. 80/(81x^(7/3))
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: y=x^(1/3), y'=(1/3)x^(-2/3), y''=(-2/9)x^(-5/3), y'''=(10/27)x^(-8/3), y''''=(-80/81)x^(-11/3), so the answer is -80/(81x^(11/3)) (A).
+
+Q7. A particle moves along a straight line with displacement given by s(t) = t² - 8t + 18. What is the instantaneous velocity when t = 4?
+A. 0
+B. All of the other choices are incorrect
+C. 2
+D. 4
+E. 8
+ANSWER: A
+EXPLAIN: v(t)=s'(t)=2t-8, so v(4)=8-8=0, giving the answer (A).
+
+Q8. Given f(u) = u³, g(x) = (x+4)/(x-2), find (f∘g)'(3).
+A. -882
+B. 882
+C. 147
+D. -147
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: g(3)=7, g'(x)=-6/(x-2)² so g'(3)=-6; by the chain rule (f∘g)'(3)=3·g(3)²·g'(3)=3·49·(-6)=-882, so the answer is (A).
+
+Q9. Differentiate implicitly to find the slope of the curve at the given point: y³ + yx² + x² - 3y² = 0, (-1, 1).
+A. -2
+B. -1/2
+C. None of the other choices is correct
+D. 3/2
+E. -1
+ANSWER: A
+EXPLAIN: Differentiating: 3y²y' + x²y' + 2xy + 2x - 6yy' = 0, so y'(3y²+x²-6y) = -2xy-2x; at (-1,1) this gives y'(3+1-6) = -2(-1)(1)-2(-1) = 4, so y' = 4/(-2) = -2, the answer is (A).
+
+Q10. The area of a square is decreasing at a rate of 30 cm²/s. At what rate (in cm/s) is the side of the square changing when the area of the square is 625 cm²?
+A. -0.6
+B. 0.6
+C. 1.2
+D. 25
+E. None of the other choices is correct
+F. -1.2
+ANSWER: A
+EXPLAIN: A=s², so dA/dt=2s·ds/dt; when A=625, s=25, so -30=2(25)ds/dt gives ds/dt=-30/50=-0.6, so the answer is (A).
+
+Q11. The edge of a cube was found to be 20 cm with a possible error in measurement of at most 0.1 cm. What is the maximum possible error in computing the surface area of the cube?
+A. 24
+B. 2.4
+C. 240
+D. 0.24
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: S=6x², so dS=12x·dx=12(20)(0.1)=24, so the answer is (A).
+
+Q12. Find the absolute maximum and absolute minimum values of f(x) = x³ - 3x² + 3x + 1 on [0, 2].
+A. Absolute maximum: 3, absolute minimum: 1
+B. Absolute maximum: 3, absolute minimum: 2
+C. Absolute maximum: 2, absolute minimum: 1
+D. Absolute maximum: 3, absolute minimum: 0
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f'(x)=3x²-6x+3=3(x-1)²≥0 everywhere, so f is non-decreasing on [0,2]; thus the minimum is f(0)=1 and the maximum is f(2)=8-12+6+1=3, so the answer is (A).
+
+Q13. Find the point of inflection for f(x) = x³ - 3x² + 2x + 15.
+A. (1, 15)
+B. (-1, 13)
+C. (-1, 14)
+D. (0, 15)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f''(x)=6x-6=0 gives x=1, and f(1)=1-3+2+15=15, so the inflection point is (1,15), the answer is (A).
+
+Q14. Find the limit: lim(x→∞) (x-1) / [(x-2)√x]
+A. 0
+B. positive infinity
+C. negative infinity
+D. 1
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: For large x the numerator behaves like x and the denominator like x·√x = x^(3/2), so the ratio behaves like 1/√x → 0, so the answer is (A).
+
+Q15. Find two positive numbers such that the sum of the first and three times the second is 60, and the product of the numbers is as large as possible.
+A. 30 and 10
+B. -10 and 90
+C. 15 and 15
+D. 0 and 60
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With x+3y=60, P=xy=(60-3y)y=60y-3y²; dP/dy=60-6y=0 gives y=10, x=30, so the numbers are 30 and 10, the answer is (A).
+
+Q16. Use Newton's method with the initial approximation x₁=1 to find x₃, the third approximation to the root of the equation x⁵ - 10 = 0. Round your answer to 4 decimal places.
+A. 2.2725
+B. 2.8000
+C. 1.9952
+D. 2.4341
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: x₂ = 1 - (1-10)/5 = 2.8; then x₃ = 2.8 - (2.8⁵-10)/(5·2.8⁴) = 2.8 - 162.10368/307.328 ≈ 2.2725, so the answer is (A).
+
+Q17. Use the Left Riemann sum with n=3 (L₃) to approximate I = ∫[0,3] ln(1+x) dx. Let Error = |L₃ - I|. What is the value of the error? (Round to three decimal places.)
+A. 0.753
+B. 2.545
+C. 1.791
+D. 0.234
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: L₃ = ln1+ln2+ln3 = 1.792 (approx), and the exact integral (via u=1+x) is [u ln u - u] from 1 to 4 = 2.545 (approx), so Error = |1.792-2.545| ≈ 0.753, the answer is (A).
+
+Q18. Express the limit lim(n→∞) (1/n)[sin(1/n) + sin(2/n) + ... + sin(n/n)] as a definite integral.
+A. ∫[0,1] sin(x) dx
+B. ∫[0,∞) sin(x) dx
+C. ∫[0,∞) cos(x) dx
+D. ∫[0,1] cos(x) dx
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With x_i = i/n and Δx = 1/n, the sum is a Riemann sum for f(x)=sin(x) on [0,1], so the limit equals ∫[0,1] sin(x) dx, the answer is (A).
+
+Q19. Find dy/dx for y = ∫[1,x] e⁻ᵗ² dt.
+A. e⁻ˣ²
+B. e⁻ˣ
+C. eˣ
+D. eˣ⁺²
+E. e⁻ˣ⁺¹
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: By the Fundamental Theorem of Calculus, dy/dx equals the integrand evaluated at t=x, which is e⁻ˣ², so the answer is (A).
+
+Q20. Assume that w'(t) is the rate of growth of a child's weight in kilograms in year t. What does ∫[2,7] w'(t) dt represent?
+A. The increase in the child's weight (in kilograms) between the ages of 2 and 7
+B. The increase in the child's height (in meters) between the ages of 2 and 7
+C. The decrease in the child's weight (in kilograms) between the ages of 2 and 7
+D. The child's weight at age 2
+E. The child's weight at age 7
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: By the Net Change Theorem, ∫[2,7] w'(t) dt = w(7) - w(2), the net increase in weight between ages 2 and 7, so the answer is (A).
+
+Q21. Evaluate ∫[0,2] x/√(9-x²) dx.
+A. 3 - √5
+B. √5 - 3
+C. 5 - √3
+D. 3 + √5
+E. None of others
+ANSWER: A
+EXPLAIN: Substituting u=9-x², du=-2x dx gives -∫u^(-1/2)/2 du = -√u, so the antiderivative is -√(9-x²); evaluating from 0 to 2 gives -√5-(-3) = 3-√5, so the answer is (A).
+
+Q22. The echelon form of the augmented matrix of a system of linear equations is given as:
+[1, 0, -2, 4, 3 | 7]
+[0, 0, 1, 3, 0 | -2]
+[0, 0, 0, 1, 8 | 0]
+[0, 0, 0, 0, 0 | 0]
+Which of the following statements is true?
+A. There are exactly 2 variables that are free parameters
+B. The system has a unique solution.
+C. There are exactly 3 variables that are free parameters
+D. The system has no solution.
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Pivots occur in columns 1, 3, and 4 (variables x₁, x₃, x₄), leaving x₂ and x₅ free among the 5 unknowns, and the last row (0=0) is consistent, so there are exactly 2 free parameters, the answer is (A).
+
+Q23. Find all values of m for which the system
+mx + 2y + z = 0
+x + y + 3z = 0
+2x + my - 6z = 0
+has nontrivial solutions.
+A. m = 2, -11/3
+B. m = 1/3
+C. m is different from 1/3
+D. m is different from 2, -11/3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Nontrivial solutions exist when the coefficient determinant is 0: det = -3m²-5m+22 = 0, i.e. 3m²+5m-22=0, giving m=(-5±17)/6 = 2 or -11/3, so the answer is (A).
+
+Q24. Find all values of s, t such that the given matrix is symmetric:
+[s, t]
+[t+1, 1]
+A. There are no such s, t.
+B. s = 1, t is arbitrary.
+C. s = 2, t = 1.
+D. s = 0, t = 0.
+E. s = 1, t = 2.
+ANSWER: A
+EXPLAIN: A symmetric matrix requires the off-diagonal entries to be equal, i.e. t = t+1, which is impossible (0=1), so no such s, t exist, the answer is (A).
+
+Q25. Let T be the linear transformation defined by T(X) = [[1,0],[6,1]] X. Describe geometrically the effect of T.
+A. Vertical shear
+B. Projection onto x-axis
+C. Projection onto y-axis
+D. Horizontal shear
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The map sends (x,y) to (x, 6x+y): the x-coordinate is unchanged while y shifts by a multiple of x, which is exactly a vertical shear, so the answer is (A).
+
+Q26. The sizes of two matrices A and B are 2x1 and 1x1, respectively. Find the sizes of the products AB and BA, if they are defined.
+A. AB is 2x1, BA is undefined.
+B. AB is 2x2, BA is 1x1.
+C. AB is undefined, BA is 1x2.
+D. AB is 1x2, BA is 1x1.
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: AB multiplies (2x1)(1x1), inner dimensions 1=1 match, giving a 2x1 result; BA would multiply (1x1)(2x1), inner dimensions 1≠2, so BA is undefined, the answer is (A).
+
+Q27. Let A and B be square matrices of the same size. Which of the following statements are true?
+(i) If AB = -3I then A and B are both invertible.
+(ii) If AᵀB = 3I then A and B are both invertible.
+A. Both (i) and (ii).
+B. Only (i).
+C. Only (ii).
+D. None of them.
+ANSWER: A
+EXPLAIN: AB=-3I gives A a right inverse (-B/3), and for square matrices a right inverse implies A is invertible with B=-3A⁻¹ also invertible, so (i) holds; similarly AᵀB=3I makes Aᵀ (hence A) invertible with B=3(Aᵀ)⁻¹, so (ii) holds too, the answer is (A).
+
+Q28. Let A = (aᵢⱼ) be the matrix of rotation in the plane through π/3. Find a₁₂.
+A. -√3/2
+B. 1/2
+C. -1/2
+D. √3/2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The rotation matrix is [[cosθ,-sinθ],[sinθ,cosθ]], so a₁₂=-sin(π/3)=-√3/2, the answer is (A).
+
+Q29. Let L: R³ → R² be a linear transformation for which we know that L[1,0,0] = [1,-2], L[0,1,0] = [2,-3], L[0,0,1] = [5,1]. Find L[1,-2,3].
+A. [12, 7]
+B. [7, 12]
+C. [8, -4]
+D. None of the other choices are correct
+E. [-4, 8]
+ANSWER: A
+EXPLAIN: By linearity, L[1,-2,3] = 1·[1,-2] - 2·[2,-3] + 3·[5,1] = [1,-2]+[-4,6]+[15,3] = [12,7], the answer is (A).
+
+Q30. Let A be a 4x4 matrix and det A = 2. Find det(2A).
+A. 32
+B. 16
+C. 4
+D. 2
+E. 8
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: For an n×n matrix, det(cA)=cⁿ·det(A); here n=4, c=2, so det(2A)=2⁴·2=16·2=32, the answer is (A).
+
+Q31. Let A be a 3x3 matrix with the cofactor matrix:
+[1, 0, 2]
+[2, -1, 0]
+[0, 2, -1]
+Given that det(A) = 3, find the (2,3)-entry of the inverse matrix A⁻¹.
+A. 2/3
+B. 0
+C. 1/2
+D. 1/3
+ANSWER: A
+EXPLAIN: A⁻¹ = Cᵀ/det(A), so (A⁻¹)₂₃ = C₃₂/det(A); C₃₂ (row 3, col 2 of the cofactor matrix) = 2, so (A⁻¹)₂₃ = 2/3, the answer is (A).
+
+Q32. Let A be an n x n matrix. Choose correct statements:
+(i) If A² = I then A is invertible
+(ii) If A² = -A then A is invertible
+A. (i)
+B. (ii)
+C. (i) and (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: A²=I means A is its own inverse, so (i) is true; but A²=-A also holds for A=0 (a non-invertible matrix), so (ii) is false, the answer is (A).
+
+Q33. Given A = [[-4,3,1],[3,6,-1],[1,0,2]], u = [3,-1,2]ᵀ and v = [-7,2,1]ᵀ. Choose the correct statement.
+A. v is an eigenvector of A
+B. u is an eigenvector of A
+C. Both u and v are eigenvectors of A
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Computing Av = (-4(-7)+3(2)+1(1), 3(-7)+6(2)-1(1), 1(-7)+0(2)+2(1)) = (35,-10,-5) = -5v, so v is an eigenvector (eigenvalue -5); Au = (-13,1,7), which is not a scalar multiple of u, so u is not, the answer is (A).
+
+Q34. Find a set of basic eigenvectors of the matrix [[2,3],[3,2]].
+A. [1;1] and [1;-1]
+B. [0,1] and [1,0]
+C. [1,-5] and [1,-1]
+D. [1,5] and [1,-1]
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The characteristic equation (2-λ)²-9=0 gives λ=5 or λ=-1; for λ=5, (A-5I)v=0 gives x=y so v=[1,1]; for λ=-1, (A+I)v=0 gives x=-y so v=[1,-1], the answer is (A).
+
+Q35. Find all points C on the line passing through the points A(1,-1,1) and B(3,0,5) such that ||AC|| = 3||BC||.
+A. C(4, 1/2, 7) or C(5/2, -1/4, 4)
+B. C(2, 1/4, -3)
+C. C(5/2, -1, 0) or C(1, -1/3, 0)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Parametrize C = A + t(2,1,4); then AC = t(2,1,4) and BC = (t-1)(2,1,4), so ||AC||=3||BC|| becomes |t|=3|t-1|, giving t=3/2 or t=3/4, which yield C=(4,1/2,7) or C=(5/2,-1/4,4), the answer is (A).
+
+Q36. Find a normal vector of the plane through A(1,2,0), B(1,1,1), C(0,0,2).
+A. (0, -1, -1)
+B. all of the other choices are false
+C. (3, -5, 2)
+D. (2, 1, -3)
+E. (0, 1, -1)
+ANSWER: A
+EXPLAIN: Using AB=(0,-1,1) and AC=(-1,-2,2), the cross product AB×AC = (0, -1, -1), so the answer is (A).
+
+Q37. Given u = (3,0,3) and v = (-5,1,8); the orthogonal projection of v along u is:
+A. (3/2, 0, 3/2)
+B. (-1, 1/5, 8/5)
+C. (-3/2, 0, -3/2)
+D. (1, -1/5, -8/5)
+E. (5, -1, -8)
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: proj_u(v) = (u·v/u·u)·u = (9/18)·(3,0,3) = (1/2)(3,0,3) = (3/2, 0, 3/2), the answer is (A).
+
+Q38. The angle between vectors u = [-1;1;2]ᵀ and v = [2;1;-1]ᵀ is ____
+A. 2π/3
+B. π/3
+C. 4π/3
+D. None of other choices is correct
+E. π/6
+ANSWER: A
+EXPLAIN: u·v = -2+1-2=-3, ||u||=||v||=√6, so cosθ = -3/6 = -1/2, giving θ = arccos(-1/2) = 2π/3, the answer is (A).
+
+Q39. Let T: R² → R² be projection on the line y = 3x followed by projection on the line y = -x. Find the (2,1)-entry of the matrix of T.
+A. 1/10
+B. -1/10
+C. 3/10
+D. -3/10
+ANSWER: A
+EXPLAIN: The projection matrix onto y=3x is (1/10)[[1,3],[3,9]] and onto y=-x is (1/2)[[1,-1],[-1,1]]; multiplying (second)·(first) gives T=[[-1/10,-3/10],[1/10,3/10]], whose (2,1)-entry is 1/10, the answer is (A).
+
+Q40. Let U = {(x,y,z) | 2x - y + z = 0} be a subspace of R³. Which of the following statements are true?
+(i) U = span{(1,0,-2), (0,1,1)}
+(ii) U = span{(1,2,0)}
+A. (i) only
+B. (ii) only
+C. Both (i) and (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Both (1,0,-2) and (0,1,1) satisfy 2x-y+z=0 and are linearly independent, so since U is a 2-dimensional plane, they span all of U, making (i) true; span{(1,2,0)} is only a 1-dimensional line, so it cannot equal the 2-dimensional U, making (ii) false, the answer is (A).
+
+Q41. Which of the following are subspaces?
+(i) {[5a, a, -a] | a is in R}
+(ii) {[a+b-3, a, b] | a, b are in R}
+A. (i)
+B. (i) and (ii)
+C. (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Set (i) is the span of the single vector (5,1,-1), a valid subspace; set (ii) does not contain the zero vector (setting a=b=0 gives (-3,0,0)≠0), so it is not a subspace, the answer is (A).
+
+Q42. Find all numbers a such that the set of vectors {(1,-1,0), (2,0,1), (0,1,a)} is dependent.
+A. 1/2
+B. 1/3
+C. All numbers but 1/2
+D. All numbers but 1/3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The vectors are dependent exactly when det[[1,-1,0],[2,0,1],[0,1,a]] = 0; expanding gives 2a-1=0, so a=1/2, the answer is (A).
+
+Q43. Which of the following sets are bases for R³?
+(i) {(1,1,1), (1,8,9), (0,3,4)}
+(ii) {(0,3,1), (1,-8,9), (0,3,4), (2,3,5)}
+A. Only (i)
+B. Only (ii)
+C. Both (i) and (ii)
+D. None of (i) or (ii)
+ANSWER: A
+EXPLAIN: det[[1,1,1],[1,8,9],[0,3,4]] = 4 ≠ 0, so (i) is linearly independent and forms a basis; (ii) contains 4 vectors in a 3-dimensional space, which is automatically dependent and cannot be a basis, the answer is (A).
+
+Q44. Find t so that {[1/2, -t], [1/t, 2]} is an orthogonal set.
+A. 1/2 and -1/2
+B. 1/4 and -1/4
+C. 1 and -1
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Orthogonality requires the dot product (1/2)(1/t) + (-t)(2) = 1/(2t) - 2t = 0, so 1 = 4t², giving t = ±1/2 (verified: at t=1/2 the vectors are (1/2,-1/2) and (2,2), dot product 1-1=0), the answer is (A).
+
+Q45. Let A be a 4x3 matrix and B a 3x4 matrix. Assume that rank(AB) = 3. Find dim(Null(AB)).
+A. 1
+B. 0
+C. 2
+D. 3
+ANSWER: A
+EXPLAIN: AB is a 4x4 matrix, so by the rank-nullity theorem dim(Null(AB)) = 4 - rank(AB) = 4 - 3 = 1, the answer is (A).

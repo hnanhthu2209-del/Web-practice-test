@@ -1,0 +1,401 @@
+[SUBJECT: CSI106]
+
+Q1. Universal Turing Machine là gì?
+A. Máy tính đa năng, có thể thực thi bất kỳ thuật toán nào bằng cách nhận cả chương trình (program) và dữ liệu (data) làm đầu vào
+B. Máy tính chuyên dụng, chỉ thực hiện một thuật toán hoặc một nhiệm vụ duy nhất được thiết kế sẵn
+C. Nhà toán học và vật lý học người Mỹ gốc Hung, người đề xuất kiến trúc máy tính lưu trữ chương trình
+D. Dòng máy tính thương mại minicomputer nổi tiếng do tập đoàn DEC sản xuất vào năm 1959
+ANSWER: A
+EXPLAIN: Universal Turing Machine (máy Turing vạn năng) khác máy Turing chuyên dụng ở chỗ nó nhận cả chương trình lẫn dữ liệu làm đầu vào, nên có thể thực thi bất kỳ thuật toán nào (A); các đáp án (B), (C), (D) lần lượt là định nghĩa của Special-purpose Turing Machine, John von Neumann, và PDP-1.
+
+Q2. Mô hình máy tính của John von Neumann là gì?
+A. Mô hình kiến trúc máy tính gồm 4 thành phần chính: CPU, Bộ nhớ chính, Hệ thống Vào/Ra, và Bus, trong đó chương trình và dữ liệu được lưu trữ chung trong bộ nhớ
+B. Đơn vị số học và logic thuộc CPU, chuyên thực hiện các phép toán số học và phép toán logic
+C. Thanh ghi - vùng nhớ tốc độ cao cực nhỏ nằm ngay bên trong CPU
+D. Bộ nhớ đệm tốc độ rất cao nằm giữa CPU và RAM
+ANSWER: A
+EXPLAIN: Mô hình von Neumann gồm 4 thành phần chính (CPU, Main Memory, I/O, Bus) với đặc trưng là chương trình và dữ liệu cùng lưu chung trong bộ nhớ (A); (B), (C), (D) là định nghĩa của ALU, Register và Cache memory — các thành phần con nằm bên trong mô hình đó, không phải bản thân mô hình.
+
+Q3. Arithmetic Logic Unit (ALU) là gì?
+A. Đơn vị số học và logic thuộc CPU, chuyên thực hiện các phép toán số học (+, -, *, /) và phép toán logic (AND, OR, NOT, so sánh)
+B. Đơn vị điều khiển thuộc CPU, chịu trách nhiệm giải mã lệnh, điều phối luồng dữ liệu
+C. Thanh ghi - vùng nhớ tốc độ cao cực nhỏ nằm ngay bên trong CPU, dùng để lưu trữ tạm thời dữ liệu và lệnh
+D. Bộ nhớ đệm tốc độ rất cao nằm giữa CPU và RAM, giúp lưu dữ liệu/lệnh thường xuyên truy cập
+ANSWER: A
+EXPLAIN: ALU là bộ phận của CPU thực hiện các phép toán số học và logic (A); (B) là Control Unit (giải mã lệnh, điều phối), (C) là Register (lưu tạm dữ liệu), (D) là Cache memory (bộ đệm tăng tốc).
+
+Q4. RAM (Random Access Memory) là gì?
+A. Bộ nhớ truy xuất ngẫu nhiên, lưu trữ dữ liệu tạm thời khi máy tính đang bật; dữ liệu sẽ mất đi khi mất điện (Volatile)
+B. Bộ nhớ chỉ đọc, chứa các chương trình hệ thống cố định như BIOS/UEFI; dữ liệu không bị mất khi mất điện (Non-volatile)
+C. Bộ nhớ đệm tốc độ rất cao nằm giữa CPU và RAM, giúp lưu các dữ liệu/lệnh thường xuyên truy cập
+D. Địa chỉ bộ nhớ - số nguyên duy nhất định danh vị trí của từng ô nhớ (byte) trong bộ nhớ chính
+ANSWER: A
+EXPLAIN: RAM là bộ nhớ tạm (volatile), mất dữ liệu khi mất điện (A); (B) là ROM (non-volatile, chứa BIOS/UEFI), (C) là Cache memory, (D) là khái niệm Address (địa chỉ ô nhớ).
+
+Q5. Second Generation Computers có đặc điểm gì?
+A. Thế hệ máy tính thứ hai (1955-1965): Thay thế bóng chân không bằng Transistor, kích thước nhỏ hơn, nhanh hơn, tin cậy hơn và bắt đầu dùng Hợp ngữ & ngôn ngữ cấp cao (FORTRAN, COBOL)
+B. Thế hệ máy tính đầu tiên (1950s): Sử dụng bóng bán dẫn chân không, kích thước rất lớn, tiêu thụ điện năng lớn, tốc độ chậm và dùng ngôn ngữ máy
+C. Thế hệ máy tính thứ ba (1965-1975): Sử dụng Vi mạch tích hợp (IC), giúp tăng tốc độ xử lý vượt bậc, giảm kích thước và chi phí sản xuất
+D. Thế hệ máy tính thứ tư (1975-nay): Sử dụng vi xử lý tích hợp mật độ cực cao (VLSI/ULSI), xuất hiện máy tính cá nhân (PC), mạng máy tính và Internet
+ANSWER: A
+EXPLAIN: Thế hệ thứ hai đưa transistor thay thế bóng chân không, nhỏ hơn - nhanh hơn - tin cậy hơn, và bắt đầu dùng Assembly cùng FORTRAN/COBOL (A); (B), (C), (D) lần lượt mô tả thế hệ thứ nhất, thứ ba và thứ tư.
+
+Q6. Positional number system là gì?
+A. Hệ thống số theo vị trí - hệ thống mà giá trị của một chữ số phụ thuộc vào cả bản thân chữ số đó và vị trí (trọng số) của nó trong chuỗi số
+B. Hệ thống số - hệ thống ký hiệu toán học dùng để biểu diễn các giá trị số lượng bằng tập hợp ký tự nhất định
+C. Chuyển từ hệ Nhị phân sang Thập phân bằng cách nhân từng chữ số nhị phân với 2ⁿ rồi cộng lại
+D. Chuyển thập phân sang nhị phân bằng cách chia liên tiếp số thập phân cho 2 và lấy dư ngược từ dưới lên
+ANSWER: A
+EXPLAIN: Hệ thống số theo vị trí (positional) có giá trị mỗi chữ số phụ thuộc cả vào bản thân chữ số lẫn vị trí (trọng số) của nó (A); (B) là định nghĩa chung của "Number system", còn (C), (D) là các quy tắc chuyển đổi cụ thể, không phải định nghĩa khái niệm này.
+
+Q7. Convert from decimal to binary là gì?
+A. Chuyển thập phân sang nhị phân bằng cách chia liên tiếp số thập phân cho 2 và lấy dư ngược từ dưới lên
+B. Chuyển thập phân sang bát phân bằng cách chia liên tiếp cho 8 và lấy phần dư ngược lại
+C. Chuyển thập phân sang thập lục phân bằng cách chia liên tiếp cho 16 và lấy số dư (đổi dư 10-15 thành A-F)
+D. Chuyển từ hệ Bát phân sang Thập phân bằng cách nhân từng chữ số với 8ⁿ rồi tổng hợp lại
+ANSWER: A
+EXPLAIN: Đổi thập phân sang nhị phân dùng cách chia liên tiếp cho 2, đọc số dư từ dưới lên (A); (B) và (C) là cách đổi sang bát phân và thập lục phân (chia cho 8, chia cho 16), còn (D) là chiều ngược lại (bát phân sang thập phân).
+
+Q8. Convert from octal to hexadecimal là gì?
+A. Chuyển trung gian: Bát phân → Nhị phân (mỗi chữ số bát phân thành 3 bit) → Thập lục phân (gom cụm 4 bit)
+B. Chuyển trung gian: Thập lục phân → Nhị phân (mỗi ký tự thành 4 bit) → Bát phân (gom cụm 3 bit)
+C. Chuyển từ hệ Nhị phân sang Thập phân bằng cách nhân từng chữ số nhị phân với 2ⁿ rồi cộng lại
+D. Chuyển từ hệ Thập lục phân sang Thập phân bằng cách nhân từng ký tự với 16ⁿ rồi tính tổng
+ANSWER: A
+EXPLAIN: Đổi bát phân sang thập lục phân phải đi qua nhị phân trung gian: mỗi chữ số bát phân tách thành 3 bit, rồi gom lại thành từng nhóm 4 bit để đọc ra thập lục phân (A); (B) là chiều ngược lại, còn (C), (D) là cách đổi sang thập phân, không liên quan tới bước trung gian này.
+
+Q9. Two's Complementing là gì?
+A. Biểu diễn bù 2 - phương pháp lưu số nguyên có dấu phổ biến nhất: Số âm thu được bằng cách đảo toàn bộ bit của số dương (bù 1) rồi cộng thêm 1
+B. Biểu diễn dấu-và-độ lớn - bit đầu tiên (MSB) làm bit dấu, các bit còn lại biểu diễn giá trị tuyệt đối
+C. Biểu diễn số không dấu - chỉ dùng để lưu số nguyên ≥ 0, tất cả các bit đều dùng để biểu diễn giá trị
+D. Biểu diễn số thực có dấu chấm động theo chuẩn IEEE 754
+ANSWER: A
+EXPLAIN: Bù 2 (two's complement) lấy số âm bằng cách đảo bit của số dương rồi cộng thêm 1 (A); (B) là Sign-and-Magnitude, (C) là Unsigned Representation, (D) là Storing Reals — đều là các cách biểu diễn số khác.
+
+Q10. Floating-Point Representation for a Real number là gì?
+A. Dạng biểu diễn chấm động gồm 3 phần: Bit dấu (Sign), Phần mũ (Exponent), và Phần phân số/phần lẻ (Mantissa/Significand)
+B. Biểu diễn bù 2 - phương pháp lưu số nguyên có dấu phổ biến nhất
+C. Bảng mã chuẩn Mỹ mã hóa tối đa 128 hoặc 256 ký tự chữ cái, số và ký tự điều khiển
+D. Biểu diễn số nguyên bằng các phương pháp: Unsigned, Sign-and-Magnitude, hoặc Two's Complement
+ANSWER: A
+EXPLAIN: Số thực dấu chấm động gồm 3 phần: dấu, số mũ và phần định trị (A); (B) là Two's Complementing (dành cho số nguyên), (C) là ASCII, (D) là Storing Integers nói chung.
+
+Q11. Raster graphics là gì?
+A. Đồ họa điểm ảnh - biểu diễn ảnh bằng một mảng 2D các điểm ảnh (Pixel), mỗi pixel có màu sắc riêng
+B. Đồ họa véctơ - biểu diễn ảnh bằng các công thức toán học (đường thẳng, đường cong, hình học), giúp phóng to không bị vỡ ảnh
+C. Lưu trữ video - biểu diễn chuỗi các hình ảnh tĩnh (Frame) chạy liên tiếp theo thời gian kèm âm thanh đồng bộ
+D. Lưu trữ âm thanh - chuyển đổi sóng âm liên tục thành dữ liệu số qua sampling và quantization
+ANSWER: A
+EXPLAIN: Raster graphics lưu ảnh dưới dạng lưới điểm ảnh (pixel) 2D (A); (B) là Vector graphics (dùng công thức toán học), (C) là Storing Video, (D) là Storing Audio.
+
+Q12. Phép XOR là gì?
+A. Phép OR loại trừ - trả về 1 khi hai bit đầu vào KHÁC NHAU, trả về 0 khi giống nhau
+B. Phép nhân logic - trả về 1 khi và chỉ khi TẤT CẢ các bit đầu vào đều bằng 1
+C. Phép cộng logic - trả về 1 khi CÓ ÍT NHẤT MỘT bit đầu vào bằng 1
+D. Phép đảo bit - biến 0 thành 1 và biến 1 thành 0
+ANSWER: A
+EXPLAIN: XOR cho kết quả 1 khi hai bit khác nhau, và 0 khi hai bit giống nhau (A); (B) là AND, (C) là OR, (D) là NOT.
+
+Q13. Storing Audio là gì?
+A. Lưu trữ âm thanh - chuyển đổi sóng âm liên tục (Analog) thành dữ liệu số (Digital) qua quá trình lấy mẫu (Sampling) và lượng hóa (Quantization)
+B. Lưu trữ hình ảnh - biểu diễn hình ảnh bằng hai phương pháp chính: Ảnh lưới hoặc Ảnh véctơ
+C. Lưu trữ văn bản - biểu diễn từng ký tự bằng các mã số nguyên thông qua bảng mã chuẩn
+D. Tốc độ bit - số lượng bit dữ liệu được xử lý hoặc truyền đi trong một đơn vị thời gian
+ANSWER: A
+EXPLAIN: Lưu trữ âm thanh số hóa tín hiệu tương tự qua hai bước: lấy mẫu (sampling) và lượng hóa (quantization) (A); (B) là Storing Images, (C) là Storing Text, (D) là khái niệm Bitrate liên quan nhưng không phải định nghĩa của việc lưu âm thanh.
+
+Q14. Transmission Control Protocol (TCP) là gì?
+A. Giao thức tầng vận chuyển có kết nối (Connection-oriented), đảm bảo truyền dữ liệu tin cậy, đúng thứ tự và kiểm soát luồng/tắc nghẽn
+B. Giao thức tầng vận chuyển không kết nối (Connectionless), không tin cậy nhưng tốc độ rất nhanh
+C. Giao thức truyền tải siêu văn bản dùng để trao đổi dữ liệu trang web giữa Web Browser và Web Server
+D. Giao thức IP - chuẩn định địa chỉ mạng
+ANSWER: A
+EXPLAIN: TCP là giao thức hướng kết nối, đảm bảo độ tin cậy, đúng thứ tự và kiểm soát luồng/tắc nghẽn (A); (B) là UDP, (C) là HTTP, (D) là IP.
+
+Q15. DNS (Domain Name System) trong Internet là gì?
+A. Hệ thống phân giải tên miền - dịch tên miền dễ nhớ (ví dụ: google.com) thành địa chỉ IP máy chủ
+B. Giao thức truyền tải siêu văn bản dùng để trao đổi dữ liệu trang web giữa Web Browser và Web Server
+C. Giao thức truyền tập tin giữa các máy tính trong mạng theo mô hình client-server
+D. Bộ giao thức truyền thông tiêu chuẩn dùng để kết nối các thiết bị trên mạng Internet
+ANSWER: A
+EXPLAIN: DNS dịch tên miền dễ nhớ thành địa chỉ IP (A); (B) là HTTP, (C) là FTP, (D) là TCP/IP protocol nói chung.
+
+Q16. Client-server paradigm là gì?
+A. Mô hình Khách - Chủ: Máy Client gửi yêu cầu và máy Server tiếp nhận, xử lý rồi trả kết quả
+B. Mô hình ngang hàng: Các máy tính vừa đóng vai trò làm client vừa làm server để chia sẻ tài nguyên trực tiếp
+C. Hệ thống thông tin toàn cầu cho phép truy nhập tài liệu siêu văn bản liên kết qua Internet
+D. Tầng ứng dụng - tầng trên cùng cung cấp giao diện dịch vụ cho người dùng và các ứng dụng mạng
+ANSWER: A
+EXPLAIN: Client-server là mô hình client gửi yêu cầu, server xử lý và trả kết quả (A); (B) là peer-to-peer (P2P), (C) là World Wide Web, (D) là Application layer nói chung.
+
+Q17. Addressing: Port Numbers là gì?
+A. Số cổng - địa chỉ 16-bit xác định tiến trình ứng dụng cụ thể trên một máy tính (ví dụ: Port 80 cho HTTP, Port 443 cho HTTPS)
+B. Chuẩn định địa chỉ mạng: IPv4 dùng 32-bit, IPv6 dùng 128-bit để mở rộng không gian địa chỉ
+C. Tuyến xe buýt địa chỉ chuyên truyền tải địa chỉ ô nhớ hoặc thiết bị I/O mà CPU muốn truy xuất
+D. Đóng gói dữ liệu - đóng gói dữ liệu từ tầng trên thành các gói IP kèm header chứa địa chỉ nguồn/đích
+ANSWER: A
+EXPLAIN: Port number là địa chỉ 16-bit xác định một tiến trình ứng dụng cụ thể trên máy (A); (B) là địa chỉ IP, (C) là Address bus (trong CPU/bộ nhớ, không phải mạng), (D) là Packetizing.
+
+Q18. DATA-LINK LAYER là gì?
+A. Tầng liên kết dữ liệu - chịu trách nhiệm truyền các khung tin (Frames) giữa các nút kề nhau trên cùng một mạng vật lý (Node-to-Node)
+B. Tầng mạng - chịu trách nhiệm định tuyến và chuyển giao gói tin từ máy nguồn tới máy đích (Host-to-Host)
+C. Tầng vận chuyển - chịu trách nhiệm truyền dữ liệu tin cậy/không tin cậy tiến trình-tới-tiến trình (Process-to-Process)
+D. Tầng vật lý - chịu trách nhiệm truyền chuỗi bit thô qua phương tiện truyền dẫn vật lý
+ANSWER: A
+EXPLAIN: Tầng liên kết dữ liệu truyền khung tin (frame) giữa các nút kề nhau, tức node-to-node (A); (B) là Network layer (host-to-host), (C) là Transport layer (process-to-process), (D) là Physical layer (truyền bit thô).
+
+Q19. Time-sharing systems là gì?
+A. Hệ thống chia sẻ thời gian - chia nhỏ thời gian CPU cho nhiều người dùng/tiến trình cùng lúc, tạo cảm giác tương tác đồng thời
+B. Hệ thống xử lý theo lô - gom các bài tập tương tự nhau thành nhóm rồi thực thi lần lượt tự động
+C. Hệ điều hành thời gian thực - đảm bảo tính toán và phản hồi kết quả trong một khoảng thời gian khắt khe định trước
+D. Hệ thống phân tán - tập hợp các máy tính độc lập nối mạng, xuất hiện trước người dùng như một hệ thống duy nhất
+ANSWER: A
+EXPLAIN: Time-sharing chia nhỏ thời gian CPU (time slice) cho nhiều người dùng, tạo cảm giác chạy đồng thời (A); (B) là Batch systems, (C) là Real-time systems, (D) là Distributed systems.
+
+Q20. Multiprogramming trong Time-Sharing OS là gì?
+A. Đa chương trình - lưu trữ nhiều chương trình đồng thời trong bộ nhớ để CPU luôn có việc làm khi một chương trình chờ I/O
+B. Hệ thống xử lý song song - tận dụng nhiều CPU cùng lúc để tăng tốc độ tính toán
+C. Bộ nhớ ảo - kỹ thuật cho phép chạy chương trình lớn hơn dung lượng RAM thực tế
+D. Phân vùng bộ nhớ - chia RAM thành các vùng cố định hoặc động để gán cho các tiến trình
+ANSWER: A
+EXPLAIN: Multiprogramming giữ nhiều chương trình trong bộ nhớ cùng lúc để CPU không phải chờ rảnh rỗi khi một chương trình đang đợi I/O (A); (B) là Parallel systems, (C) là Virtual Memory, (D) là Partitioning.
+
+Q21. Deadlock là gì?
+A. Bế tắc - trạng thái hai hay nhiều tiến trình bị nghẽn vô hạn vì chờ đợi tài nguyên mà tiến trình kia đang nắm giữ
+B. Đói tài nguyên - trạng thái tiến trình bị hoãn thực thi vô thời hạn do không được hệ điều hành cấp phát tài nguyên
+C. Một chương trình đang thực thi hoạt động trong bộ nhớ
+D. Đơn vị công việc được gửi tới hệ thống để xử lý
+ANSWER: A
+EXPLAIN: Deadlock là khi các tiến trình chặn lẫn nhau vô hạn vì cùng chờ tài nguyên của nhau (A); (B) là Starvation (một tiến trình đơn lẻ bị bỏ đói), (C) là Process, (D) là Job.
+
+Q22. Demand Paging là gì?
+A. Phân trang theo yêu cầu - chỉ nạp các trang dữ liệu vào RAM khi tiến trình thực sự cần tới (xảy ra Page Fault nếu chưa nạp)
+B. Phân trang - chia bộ nhớ vật lý thành các khung trang và bộ nhớ ảo thành các trang có kích thước bằng nhau
+C. Bộ nhớ ảo - kỹ thuật cho phép chạy chương trình lớn hơn dung lượng RAM thực tế bằng cách dùng một phần ổ cứng làm bộ nhớ mở rộng
+D. Phân đoạn theo yêu cầu - chia chương trình thành các đoạn logic và nạp vào RAM khi cần
+ANSWER: A
+EXPLAIN: Demand paging chỉ nạp một trang vào RAM đúng lúc tiến trình cần, gây ra page fault nếu trang đó chưa có sẵn (A); (B) là Paging nói chung, (C) là Virtual Memory, (D) là Demand Segmentation.
+
+Q23. Binary Search Algorithms là gì?
+A. Tìm kiếm nhị phân - thuật toán tìm kiếm trên danh sách ĐÃ SẮP XẾP bằng cách chia đôi khoảng tìm kiếm liên tục (độ phức tạp O(log n))
+B. Tìm kiếm tuyến tính - duyệt từng phần tử từ đầu đến cuối danh sách cho đến khi tìm thấy giá trị cần tìm
+C. Thuật toán sắp xếp chọn - tìm phần tử nhỏ nhất trong phần chưa sắp xếp và đổi chỗ với phần tử đầu đoạn đó
+D. Thuật toán sắp xếp nổi bọt - so sánh từng cặp phần tử liền kề và đổi chỗ nếu sai thứ tự
+ANSWER: A
+EXPLAIN: Binary search chỉ hoạt động trên danh sách đã sắp xếp, liên tục chia đôi phạm vi tìm kiếm (A); (B) là Linear Search, (C) là Selection Sort, (D) là Bubble Sort.
+
+Q24. Selection Sort là gì?
+A. Thuật toán sắp xếp chọn - tìm phần tử nhỏ nhất trong phần chưa sắp xếp và đổi chỗ với phần tử đầu đoạn đó
+B. Thuật toán sắp xếp nổi bọt - so sánh từng cặp phần tử liền kề và đổi chỗ nếu sai thứ tự, làm phần tử lớn nhất 'nổi' về cuối
+C. Tìm kiếm nhị phân - thuật toán tìm kiếm trên danh sách đã sắp xếp bằng cách chia đôi khoảng tìm kiếm liên tục
+D. Thuật toán sắp xếp - sắp đặt danh sách phần tử theo thứ tự tăng hoặc giảm dần
+ANSWER: A
+EXPLAIN: Selection sort tìm phần tử nhỏ nhất trong phần chưa sắp xếp rồi hoán đổi nó lên đầu đoạn đó (A); (B) là Bubble Sort, (C) là Binary Search, (D) chỉ là định nghĩa chung của "Sorting".
+
+Q25. Repetition constructs trong algorithm là gì?
+A. Cấu trúc lặp - lặp lại một chuỗi công việc khi điều kiện còn đúng (WHILE, FOR, DO-WHILE)
+B. Cấu trúc tuần tự - các bước thuật toán được thực hiện lần lượt theo thứ tự từ trên xuống dưới
+C. Cấu trúc rẽ nhánh - cho phép chọn hướng thực thi dựa trên điều kiện Đúng/Sai (IF-THEN-ELSE)
+D. Tập hợp hữu hạn các bước chỉ dẫn rõ ràng, không mập mờ để giải quyết một bài toán cụ thể
+ANSWER: A
+EXPLAIN: Repetition (lặp) lặp lại một nhóm lệnh khi điều kiện còn đúng, ví dụ WHILE/FOR (A); (B) là Sequence, (C) là Decision, (D) là định nghĩa chung của thuật toán (algorithm).
+
+Q26. Pseudocode là gì?
+A. Mã giả - cách mô tả thuật toán bằng ngôn ngữ tự nhiên kết hợp cấu trúc lập trình, dễ đọc cho con người
+B. Ngôn ngữ mô hình hóa thống nhất - chuẩn sơ đồ hóa dùng để thiết kế và mô tả hệ thống phần mềm
+C. Tập hợp hữu hạn các bước chỉ dẫn rõ ràng, không mập mờ để giải quyết một bài toán cụ thể
+D. Cấu trúc tuần tự - các bước thuật toán được thực hiện lần lượt theo thứ tự từ trên xuống dưới
+ANSWER: A
+EXPLAIN: Pseudocode dùng ngôn ngữ tự nhiên pha cấu trúc lập trình để mô tả thuật toán dễ đọc (A); (B) là UML, (C) là định nghĩa của algorithm, (D) là Sequence constructs.
+
+Q27. Compiler trong programming là gì?
+A. Trình biên dịch - dịch TOÀN BỘ mã nguồn sang mã máy một lần trước khi chạy (ví dụ: C, C++)
+B. Trình thông dịch - dịch và thực thi TỪNG DÒNG lệnh mã nguồn tại thời điểm chạy (ví dụ: Python, JavaScript)
+C. Quy trình dịch mã qua các giai đoạn: Phân tích từ vựng → Phân tích cú pháp → Phân tích ngữ nghĩa → Sinh mã
+D. Hợp ngữ - ngôn ngữ bậc thấp dùng các từ viết tắt tiếng Anh thay cho chuỗi nhị phân
+ANSWER: A
+EXPLAIN: Compiler dịch toàn bộ chương trình một lần trước khi chạy (A); (B) là Interpreter (dịch từng dòng khi chạy), (C) là Translation process nói chung, (D) là Assembly languages.
+
+Q28. Semantic analyzer trong Translation process là gì?
+A. Bộ phân tích ngữ nghĩa - kiểm tra tính đúng đắn về ý nghĩa và kiểu dữ liệu của mã nguồn
+B. Bộ phân tích từ vựng - tách chuỗi mã nguồn thành các từ tố (Tokens)
+C. Bộ phân tích cú pháp - kiểm tra nhóm token có đúng cấu trúc ngữ pháp của ngôn ngữ không (tạo Cây cú pháp)
+D. Bộ sinh mã - chuyển đổi kết quả phân tích thành mã máy hoặc hợp ngữ đích
+ANSWER: A
+EXPLAIN: Semantic analyzer kiểm tra ý nghĩa và kiểu dữ liệu, khác với việc chỉ kiểm tra ngữ pháp (A); (B) là Lexical analyzer, (C) là Syntax analyzer, (D) là Code generator.
+
+Q29. Functional paradigms trong programming là gì?
+A. Mô hình lập trình chức năng - coi chương trình là việc đánh giá các hàm toán học, tránh biến đổi trạng thái dữ liệu (ví dụ: Haskell, Lisp)
+B. Mô hình lập trình hướng đối tượng - tổ chức chương trình xoay quanh các 'Đối tượng' chứa dữ liệu và phương thức
+C. Mô hình lập trình thủ tục - tổ chức chương trình thành các hàm/thủ tục thực thi chuỗi lệnh
+D. Mô hình lập trình khai báo - tập trung mô tả KẾT QUẢ mong muốn thay vì chỉ ra CÁCH THỨC thực hiện
+ANSWER: A
+EXPLAIN: Lập trình hàm coi chương trình là việc đánh giá các hàm toán học, tránh thay đổi trạng thái chung, ví dụ Haskell/Lisp (A); (B) là Object-oriented, (C) là Procedural, (D) là Declarative.
+
+Q30. Machine languages là gì?
+A. Ngôn ngữ máy - ngôn ngữ duy nhất CPU trực tiếp hiểu được, viết hoàn toàn bằng chuỗi nhị phân (0 và 1)
+B. Hợp ngữ - ngôn ngữ bậc thấp dùng các từ viết tắt tiếng Anh (mã gợi nhớ như ADD, MOV) thay cho chuỗi nhị phân
+C. Ngôn ngữ cấp cao - ngôn ngữ lập trình gần với ngôn ngữ tự nhiên và toán học, độc lập với phần cứng
+D. Chương trình nguồn - văn bản mã lập trình do lập trình viên viết
+ANSWER: A
+EXPLAIN: Ngôn ngữ máy là ngôn ngữ nhị phân duy nhất CPU hiểu trực tiếp (A); (B) là Assembly languages, (C) là High-level languages, (D) là Source program.
+
+Q31. Waterfall model là gì?
+A. Mô hình thác nước - quy trình phát triển tuyến tính, tuần tự; giai đoạn sau chỉ bắt đầu khi giai đoạn trước hoàn thành
+B. Mô hình tăng trưởng - chia hệ thống thành các phần nhỏ, phát triển và bàn giao từng phần qua từng chu kỳ
+C. Giai đoạn lập kế hoạch - xác định phạm vi, mục tiêu, chi phí, nhân lực và tính khả thi của dự án
+D. Giai đoạn phân tích - thu thập và xác định chi tiết các yêu cầu chức năng/phi chức năng của hệ thống
+ANSWER: A
+EXPLAIN: Waterfall là mô hình tuyến tính, mỗi giai đoạn phải xong hết mới sang giai đoạn kế tiếp (A); (B) là Incremental model, (C) và (D) là các giai đoạn (Planning, Analysis) trong SDLC chứ không phải một mô hình phát triển.
+
+Q32. Testing & integration phase trong SDLC là gì?
+A. Giai đoạn kiểm thử & tích hợp - phát hiện lỗi (Bugs), tích hợp các thành phần và đảm bảo phần mềm chạy đúng yêu cầu
+B. Giai đoạn triển khai (Viết mã) - lập trình viên tiến hành viết mã dựa trên bản thiết kế
+C. Giai đoạn bảo trì - sửa lỗi phát sinh, cập nhật và nâng cấp phần mềm trong quá trình sử dụng
+D. Giai đoạn thiết kế - xây dựng kiến trúc phần mềm, giao diện, cơ sở dữ liệu và thuật toán chi tiết
+ANSWER: A
+EXPLAIN: Testing & integration tập trung tìm lỗi, ghép các thành phần lại và kiểm tra phần mềm đúng yêu cầu (A); (B) là Implementation, (C) là Maintenance (sau khi phần mềm đã dùng), (D) là Design phase.
+
+Q33. Object-oriented in design phases là gì?
+A. Thiết kế hướng đối tượng - thiết kế các lớp (Classes), phương thức, thuộc tính và tương tác giữa các đối tượng
+B. Thiết kế hướng thủ tục - chia hệ thống thành các mô-đun chức năng (Structure Charts)
+C. Kiểm thử hướng đối tượng - tập trung kiểm thử tương tác giữa các lớp và đối tượng
+D. Phân tích hướng đối tượng - tập trung vào đối tượng và Lớp (UML Use Case/Class)
+ANSWER: A
+EXPLAIN: Thiết kế hướng đối tượng tập trung vào lớp, phương thức, thuộc tính và tương tác giữa các đối tượng (A); (B) là Procedure-oriented trong cùng giai đoạn thiết kế, (C) và (D) là các hoạt động hướng đối tượng nhưng ở giai đoạn testing và analysis khác.
+
+Q34. Software development life cycle (SDLC) là gì?
+A. Vòng đời phát triển phần mềm - quy trình chuẩn gồm các giai đoạn để xây dựng và duy trì phần mềm chất lượng
+B. Mô hình thác nước - quy trình phát triển tuyến tính, tuần tự
+C. Giai đoạn lập kế hoạch - xác định phạm vi, mục tiêu, chi phí, nhân lực và tính khả thi của dự án
+D. Giai đoạn phân tích - thu thập và xác định chi tiết các yêu cầu chức năng/phi chức năng của hệ thống
+ANSWER: A
+EXPLAIN: SDLC là toàn bộ quy trình chuẩn gồm nhiều giai đoạn để xây dựng và duy trì phần mềm (A); (B) là một mô hình cụ thể áp dụng cho SDLC, (C) và (D) chỉ là hai trong số các giai đoạn của SDLC, không phải định nghĩa của toàn bộ vòng đời.
+
+Q35. Stack là gì?
+A. Ngăn xếp - cấu trúc dữ liệu hoạt động theo nguyên tắc LIFO (Last In First Out - Vào sau Ra trước)
+B. Hàng đợi - cấu trúc dữ liệu hoạt động theo nguyên tắc FIFO (First In First Out - Vào trước Ra trước)
+C. Danh sách liên kết - cấu trúc dữ liệu động gồm chuỗi các Nút, mỗi nút chứa dữ liệu và con trỏ trỏ đến nút kế tiếp
+D. Cây nhị phân - cấu trúc cây mà mỗi nút có TỐI ĐA 2 nút con
+ANSWER: A
+EXPLAIN: Stack hoạt động theo LIFO — phần tử vào sau sẽ ra trước (A); (B) là Queue (ngược lại, FIFO), (C) là Linked List, (D) là Binary tree.
+
+Q36. Queue là gì?
+A. Hàng đợi - cấu trúc dữ liệu hoạt động theo nguyên tắc FIFO (First In First Out - Vào trước Ra trước)
+B. Ngăn xếp - cấu trúc dữ liệu hoạt động theo nguyên tắc LIFO (Last In First Out - Vào sau Ra trước)
+C. Mảng - cấu trúc dữ liệu lưu trữ tập hợp các phần tử CÙNG KIỂU DỮ LIỆU nằm ở các ô nhớ liên tiếp nhau
+D. Cây - cấu trúc dữ liệu phi tuyến tính phân cấp gồm nút gốc và các nút con nối với nhau bằng các cạnh
+ANSWER: A
+EXPLAIN: Queue hoạt động theo FIFO — phần tử vào trước sẽ ra trước (A); (B) là Stack (ngược lại, LIFO), (C) là Arrays, (D) là Tree.
+
+Q37. Linked List là gì?
+A. Danh sách liên kết - cấu trúc dữ liệu động gồm chuỗi các Nút (Nodes), mỗi nút chứa dữ liệu và con trỏ (Pointer) trỏ đến nút kế tiếp
+B. Mảng - cấu trúc dữ liệu lưu trữ tập hợp các phần tử CÙNG KIỂU DỮ LIỆU nằm ở các ô nhớ liên tiếp nhau
+C. Bản ghi - cấu trúc dữ liệu gom nhóm các phần tử KHÁC KIỂU DỮ LIỆU có liên quan logic
+D. Cây - cấu trúc dữ liệu phi tuyến tính phân cấp gồm nút gốc và các nút con nối với nhau bằng các cạnh
+ANSWER: A
+EXPLAIN: Linked list là chuỗi các node động, mỗi node có dữ liệu và con trỏ trỏ tới node kế tiếp (A); (B) là Arrays (kích thước cố định, liên tiếp), (C) là Records (khác kiểu dữ liệu), (D) là Tree.
+
+Q38. Binary search tree (BST) trong Tree là gì?
+A. Cây tìm kiếm nhị phân - cây nhị phân có tính chất: Mọi nút con bên trái đều nhỏ hơn nút cha, mọi nút con bên phải đều lớn hơn nút cha
+B. Cây nhị phân - cấu trúc cây mà mỗi nút có TỐI ĐA 2 nút con (Con trái và Con phải)
+C. Cây - cấu trúc dữ liệu phi tuyến tính phân cấp gồm nút gốc (Root) và các nút con nối với nhau bằng các cạnh
+D. Đồ thị có hướng - các cạnh nối giữa các đỉnh có hướng xác định
+ANSWER: A
+EXPLAIN: BST là cây nhị phân có thêm ràng buộc thứ tự: con trái nhỏ hơn cha, con phải lớn hơn cha (A); (B) là Binary tree nói chung (chưa có ràng buộc thứ tự này), (C) là Tree tổng quát, (D) là Directed Graph.
+
+Q39. Access methods là gì?
+A. Phương pháp truy xuất tệp - cách thức hệ điều hành đọc dữ liệu từ tệp (truy xuất tuần tự hoặc trực tiếp)
+B. Tệp tuần tự - các bản ghi được đọc/ghi theo thứ tự từ đầu đến cuối tệp
+C. Tệp chỉ mục - tệp có thêm bảng chỉ mục giúp tra cứu nhanh vị trí bản ghi mà không cần đọc toàn bộ tệp
+D. Tệp băm - tệp sử dụng hàm băm để tính toán trực tiếp địa chỉ lưu trữ của bản ghi dựa trên khóa
+ANSWER: A
+EXPLAIN: Access methods là khái niệm chung mô tả cách hệ điều hành đọc dữ liệu từ tệp (tuần tự hoặc trực tiếp) (A); (B), (C), (D) là ba loại tệp cụ thể (sequential, indexed, hashed) áp dụng các phương pháp truy xuất khác nhau.
+
+Q40. Hashed file là gì?
+A. Tệp băm - tệp sử dụng hàm băm (Hash Function) để tính toán trực tiếp địa chỉ lưu trữ của bản ghi dựa trên khóa (Key)
+B. Tệp chỉ mục - tệp có thêm bảng chỉ mục giúp tra cứu nhanh vị trí bản ghi mà không cần đọc toàn bộ tệp
+C. Tệp tuần tự - các bản ghi được đọc/ghi theo thứ tự từ đầu đến cuối tệp
+D. Giải quyết đụng độ - phương pháp xử lý khi hàm băm trả về cùng một địa chỉ cho hai khóa khác nhau
+ANSWER: A
+EXPLAIN: Hashed file dùng hàm băm để tính trực tiếp địa chỉ bản ghi từ khóa (A); (B) là Indexed file (dùng bảng chỉ mục), (C) là Sequential file, (D) là Collision resolution (một vấn đề cần xử lý khi dùng hashed file, không phải định nghĩa của nó).
+
+Q41. Collision resolution trong hashed file là gì?
+A. Giải quyết đụng độ - phương pháp xử lý khi hàm băm trả về cùng một địa chỉ cho hai khóa khác nhau (như Open Addressing, Chaining)
+B. Băm chia dư - dùng phép chia lấy dư (Address = Key mod k) để tính vị trí ô nhớ
+C. Băm trực tiếp - lấy ngay giá trị khóa làm địa chỉ ô nhớ
+D. Tệp băm - tệp sử dụng hàm băm để tính toán trực tiếp địa chỉ lưu trữ của bản ghi dựa trên khóa
+ANSWER: A
+EXPLAIN: Collision resolution xử lý tình huống hai khóa khác nhau cùng băm ra một địa chỉ (A); (B) là Modulo division hashing (một kỹ thuật băm cụ thể), (C) là Direct hashing, (D) là định nghĩa chung của hashed file.
+
+Q42. TEXT versus BINARY là gì?
+A. Tệp Text lưu trữ mã ký tự đọc được (ASCII/Unicode); Tệp Binary lưu trữ dữ liệu mã nhị phân thô tối ưu cho máy tính
+B. Tệp tuần tự - các bản ghi được đọc/ghi theo thứ tự từ đầu đến cuối tệp
+C. Cấu trúc tổ chức bảng thông tin quản lý tập hợp các tệp
+D. Đơn vị lưu trữ logic thông tin do người dùng hoặc chương trình tạo ra
+ANSWER: A
+EXPLAIN: Tệp Text lưu mã ký tự đọc được, còn tệp Binary lưu dữ liệu nhị phân thô (A); (B) là Sequential file, (C) là Directory, (D) là định nghĩa chung của File.
+
+Q43. Conceptual level trong architecture for a DBMS là gì?
+A. Mức khái niệm - mô tả toàn bộ cấu trúc CSDL gồm các thực thể, thuộc tính và mối quan hệ giữa chúng mà bỏ qua chi tiết vật lý
+B. Mức trong - mô tả chi tiết cách thức dữ liệu thực sự được lưu trữ vật lý trên đĩa cứng
+C. Mức ngoài - góc nhìn của người dùng cuối/ứng dụng, chỉ hiển thị phần CSDL mà người dùng đó được cấp quyền
+D. Cơ sở dữ liệu - tập hợp dữ liệu có tổ chức, được lưu trữ điện tử và dễ dàng truy xuất, quản lý, cập nhật
+ANSWER: A
+EXPLAIN: Mức khái niệm mô tả toàn bộ cấu trúc logic của CSDL, bỏ qua chi tiết lưu trữ vật lý (A); (B) là Internal level (mức trong, chi tiết vật lý), (C) là External level (mức ngoài, góc nhìn người dùng), (D) là định nghĩa chung của Database.
+
+Q44. 1NF (First Normal Form) là gì?
+A. Dạng chuẩn 1 - đảm bảo mọi thuộc tính đều chứa giá trị đơn (Atomic value), không chứa mảng hay tập hợp
+B. Dạng chuẩn 2 - đạt 1NF và mọi thuộc tính không phải khóa phụ thuộc hàm toàn bộ vào Khóa chính
+C. Chuẩn hóa CSDL - quy trình tổ chức dữ liệu để giảm dư thừa và loại bỏ các bất thường khi chèn/xóa/sửa
+D. Mô hình quan hệ - mô hình phổ biến nhất, tổ chức dữ liệu dưới dạng các Bảng gồm các Hàng và Cột
+ANSWER: A
+EXPLAIN: 1NF yêu cầu mọi thuộc tính chỉ chứa giá trị đơn (atomic), không có mảng hay tập hợp trong một ô (A); (B) là 2NF (yêu cầu cao hơn, xây dựng trên nền 1NF), (C) là Normalization nói chung, (D) là Relational model.
+
+Q45. Join Operations là gì?
+A. Phép nối (⋈) - kết hợp các hàng từ hai hay nhiều bảng dựa trên điều kiện chung
+B. Phép chọn (σ) - lọc các HÀNG thỏa mãn điều kiện cho trước
+C. Phép chiếu (π) - lọc lấy các CỘT cần thiết từ bảng
+D. Phép hợp (∪) - gộp tất cả các hàng từ hai bảng có cùng cấu trúc
+ANSWER: A
+EXPLAIN: Join kết hợp các hàng từ nhiều bảng dựa trên một điều kiện chung (A); (B) là Select (lọc hàng), (C) là Project (lọc cột), (D) là Union (gộp hàng từ 2 bảng cùng cấu trúc).
+
+Q46. The network model trong database model là gì?
+A. Mô hình mạng - mở rộng của mô hình phân cấp, cho phép một bản ghi con có nhiều bản ghi cha (N-N)
+B. Mô hình phân cấp - tổ chức dữ liệu theo cấu trúc cây có quan hệ Cha-Con (1-N)
+C. Mô hình quan hệ - mô hình phổ biến nhất, tổ chức dữ liệu dưới dạng các Bảng gồm các Hàng và Cột
+D. Mô hình thực thể - mối quan hệ: công cụ thiết kế CSDL mô hình hóa thế giới thực bằng Thực thể và Mối quan hệ
+ANSWER: A
+EXPLAIN: Mô hình mạng mở rộng mô hình phân cấp bằng cách cho phép một bản ghi con có nhiều bản ghi cha (A); (B) là Hierarchical model (chỉ 1-N), (C) là Relational model, (D) là Entity-relationship model (ERM).
+
+Q47. Symmetric-key ciphers là gì?
+A. Mã hóa khóa đối xứng - dùng CÙNG MỘT KHÓA để cả mã hóa và giải mã (ví dụ: AES, DES)
+B. Mã hóa khóa bất đối xứng - dùng cặp khóa gồm Khóa công khai để mã hóa và Khóa bí mật để giải mã
+C. Hệ thống thuật toán mã hóa khóa bất đối xứng dựa trên độ khó của việc phân tích số nguyên lớn thành thừa số nguyên tố
+D. Kỹ thuật giấu tin - giấu thông tin ẩn bên trong một phương tiện khác
+ANSWER: A
+EXPLAIN: Mã hóa đối xứng dùng chung một khóa cho cả mã hóa và giải mã (A); (B) là Asymmetric-key ciphers, (C) là RSA cryptosystem (một thuật toán bất đối xứng cụ thể), (D) là Steganography.
+
+Q48. Availability trong Security goals là gì?
+A. Tính sẵn sàng - đảm bảo hệ thống và dữ liệu luôn sẵn sàng phục vụ người dùng hợp pháp khi có yêu cầu
+B. Tính bảo mật - đảm bảo thông tin chỉ được truy cập bởi những người có quyền
+C. Tính toàn vẹn - đảm bảo thông tin không bị sửa đổi hoặc phá hoại trái phép
+D. Mục tiêu an toàn thông tin - tam giác bảo mật CIA gồm ba yếu tố
+ANSWER: A
+EXPLAIN: Availability đảm bảo người dùng hợp pháp luôn truy cập được hệ thống/dữ liệu khi cần (A); (B) là Confidentiality, (C) là Integrity, (D) là khái niệm chung "Security goals" (tam giác CIA) chứ không phải riêng Availability.
+
+Q49. White Hat Hacker là gì?
+A. Hacker mũ trắng - chuyên gia an ninh mạng xâm nhập hệ thống (được cho phép) để tìm lỗi và gia cố bảo mật
+B. Hacker mũ đen - kẻ thâm nhập hệ thống trái phép vì mục đích vụ lợi hoặc phá hoại
+C. Hacker mũ xám - thâm nhập tìm lỗi mà không xin phép, nhưng không có ý đồ xấu mà thông báo cho chủ sở hữu
+D. Hacker mũ xanh - chuyên gia tư vấn bảo mật ngoài được thuê để kiểm thử trước khi ra mắt hệ thống
+ANSWER: A
+EXPLAIN: White Hat Hacker có sự cho phép rõ ràng để xâm nhập hệ thống nhằm tìm lỗi và tăng cường bảo mật (A); (B) là Black Hat, (C) là Grey Hat (không xin phép nhưng không ác ý), (D) là Blue Hat (được thuê ngoài).
+
+Q50. Utilization trong Ethical Principles là gì?
+A. Thuyết vị lợi (Utilitarianism) - đánh giá hành động đúng/sai dựa trên mức độ mang lại lợi ích cho đa số mọi người
+B. Quy tắc đạo đức - các nguyên tắc ứng xử mang tính cá nhân và xã hội
+C. Khế ước xã hội - thỏa thuận ngầm giữa cá nhân và xã hội để tuân thủ các quy tắc vì lợi ích chung
+D. Bộ quy tắc đạo đức về sử dụng máy tính - các quy định như bảo vệ quyền riêng tư, không truy cập trái phép
+ANSWER: A
+EXPLAIN: "Utilization" (thuyết vị lợi) đánh giá một hành động dựa trên lợi ích nó mang lại cho số đông (A); (B) là Moral rules, (C) là Social contract, (D) là Codes of ethics nói chung.

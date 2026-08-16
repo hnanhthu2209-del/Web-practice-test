@@ -1,0 +1,485 @@
+[SUBJECT: CSI106]
+
+Q1. In the context of software development, what does the term "refactoring" refer to?
+A. Restructuring existing code to improve readability, maintainability, and efficiency
+B. Rewriting code from scratch to improve performance
+C. Adding new features to existing software without changing its external behavior
+D. Optimizing code to reduce memory usage
+ANSWER: A
+EXPLAIN: "Refactoring" nghĩa là sửa lại cấu trúc code cũ để dễ đọc hơn, dễ bảo trì hơn và hiệu quả hơn, nhưng không làm thay đổi cách phần mềm hoạt động bên ngoài — đây là định nghĩa chuẩn (A); viết lại từ đầu, chỉ tối ưu bộ nhớ, hay thêm tính năng mới là những việc khác.
+
+Q2. Which model completes each phase before moving to the next?
+A. Waterfall
+B. Spiral
+C. Agile
+D. Prototype
+ANSWER: A
+EXPLAIN: Mô hình Waterfall (thác nước) làm xong hoàn toàn từng giai đoạn rồi mới chuyển sang giai đoạn tiếp theo, khác với Spiral, Agile hay Prototype là các mô hình lặp đi lặp lại (A).
+
+Q3. In the ______ phase, all components of the system are defined
+A. design
+B. analysis
+C. implementation
+D. testing
+ANSWER: A
+EXPLAIN: Giai đoạn design (thiết kế) là lúc tất cả các thành phần của hệ thống được xác định rõ, sau giai đoạn analysis (phân tích yêu cầu) và trước implementation/testing (A).
+
+Q4. What does "coupling" refer to in the context of software modularity?
+A. The dependency between different modules, which should be minimized
+B. The internal logical structure of a module
+C. The reusability of a module in different projects.
+D. The efficiency of a module's execution.
+ANSWER: A
+EXPLAIN: Coupling (tính liên kết) đo mức độ phụ thuộc giữa các module khác nhau, và nên được giảm thiểu càng nhiều càng tốt; cấu trúc bên trong một module là cohesion (tính gắn kết), không phải coupling (A).
+
+Q5. In an E-R diagram, which geometric shape is used to represent an entity set?
+A. Rectangle
+B. Ellipse
+C. Diamond
+D. Line
+ANSWER: A
+EXPLAIN: Trong sơ đồ E-R, hình chữ nhật biểu diễn tập thực thể (entity set), hình ellipse biểu diễn thuộc tính (attribute), còn hình thoi biểu diễn mối quan hệ (relationship) (A).
+
+Q6. What is the primary key in a relational database table?
+A. A column or combination of columns that uniquely identify each row in the table
+B. A column that can store null values
+C. A column used for indexing
+D. A foreign key reference in another table
+ANSWER: A
+EXPLAIN: Khóa chính (primary key) là một cột hoặc nhiều cột kết hợp lại để xác định duy nhất từng dòng trong bảng; khóa chính không được phép chứa giá trị null, nên loại đáp án B (A).
+
+Q7. Which database model organizes data in two-dimensional tables?
+A. Relational model
+B. Hierarchical model
+C. Network model
+D. Distributed model
+ANSWER: A
+EXPLAIN: Mô hình quan hệ (relational model) tổ chức dữ liệu thành các bảng hai chiều (hàng và cột), khác với mô hình phân cấp (dạng cây) hay mô hình mạng (dạng đồ thị) (A).
+
+Q8. In a relational database, which of the following is a unary operation?
+A. project
+B. union
+C. join
+D. all of these above
+ANSWER: A
+EXPLAIN: Phép chiếu (project) chỉ tác động lên một quan hệ (bảng) duy nhất nên là phép toán một ngôi (unary); còn union và join cần tới hai quan hệ nên là phép toán hai ngôi (binary) (A).
+
+Q9. Which of the following database models is designed specifically for handling data structures and organized as an inverted tree?
+A. Hierarchical database model
+B. Relational database model
+C. Object-oriented database model
+D. Network database model
+ANSWER: A
+EXPLAIN: Mô hình cơ sở dữ liệu phân cấp (hierarchical) tổ chức dữ liệu theo dạng cây với các liên kết cha-con, đúng như mô tả "cây lộn ngược" trong câu hỏi (A).
+
+Q10. In which scenario is a binary search algorithm ineffective?
+A. When the data is unsorted
+B. When the data is sorted
+C. When the data is in an array
+D. When the data is in a linked list
+ANSWER: A
+EXPLAIN: Tìm kiếm nhị phân (binary search) yêu cầu dữ liệu phải được sắp xếp sẵn, nên nó không hoạt động đúng khi dữ liệu chưa sắp xếp; dữ liệu đã sắp xếp và mảng (array) truy cập trực tiếp chính là điều kiện cần để nó hoạt động (A).
+
+Q11. Which of the following examples demonstrates the "repetition" construct in an algorithm?
+A. Using a for loop to iterate over a list
+B. Assigning a value to a variable
+C. Evaluating a condition once
+D. Breaking out of a loop
+ANSWER: A
+EXPLAIN: Vòng lặp for lặp lại một khối lệnh nhiều lần — đây chính là ví dụ tiêu biểu cho cấu trúc "lặp" (repetition), khác với việc chỉ gán giá trị một lần hay kiểm tra điều kiện một lần (A).
+
+Q12. In which case would an iterative algorithm be preferred over a recursive algorithm?
+A. When stack overflow is a concern
+B. When solving problems that require backtracking
+C. When the problem involves tree traversal
+D. When solving problems with divide-and-conquer techniques
+ANSWER: A
+EXPLAIN: Giải thuật lặp (iterative) tránh được nguy cơ tràn ngăn xếp (stack overflow) do gọi đệ quy quá sâu, nên được ưu tiên khi đây là mối lo ngại; các bài toán quay lui, duyệt cây hay chia để trị thường hợp với đệ quy hơn (A).
+
+Q13. What is the primary difference between sequential search and binary search algorithms?
+A. Binary search divides the search space into halves, while sequential search checks elements one by one
+B. Sequential search requires the data to be sorted in ascending order, while binary search can work on unsorted data as well
+C. Sequential search exhibits greater efficiency and speed compared to binary search when applied to large datasets containing a significant number of elements
+D. Binary search is a versatile algorithm that can be applied to various types of data structures, including arrays, linked lists, and trees, while sequential search is specifically designed to work only with arrays
+ANSWER: A
+EXPLAIN: Điểm khác biệt chính là tìm kiếm nhị phân liên tục chia đôi phạm vi tìm kiếm, còn tìm kiếm tuần tự kiểm tra từng phần tử một; thực ra tìm kiếm nhị phân mới cần dữ liệu đã sắp xếp (ngược lại với đáp án B), và nó cần truy cập ngẫu nhiên nên không hợp với danh sách liên kết (ngược lại với đáp án D) (A).
+
+Q14. What command do you use to iterate through each element in the array?
+A. for
+B. if else
+C. switch case
+D. return
+ANSWER: A
+EXPLAIN: Vòng lặp for là cấu trúc chuẩn dùng để duyệt qua từng phần tử trong mảng (A).
+
+Q15. In computer science, what is a "stack" data structure, and what is the primary characteristic that defines how data is added to and removed from it?
+A. A restricted linear list, Last In, First Out (LIFO).
+B. A linear list, First In, First Out (FIFO).
+C. A collection of related elements of different types.
+D. A sorted collection of elements accessed by index.
+ANSWER: A
+EXPLAIN: Ngăn xếp (stack) là một danh sách tuyến tính bị giới hạn, chỉ cho phép thêm/xóa ở một đầu, theo nguyên tắc Vào Sau Ra Trước (LIFO) — ngược lại với hàng đợi (queue) hoạt động theo FIFO (A).
+
+Q16. Suppose the following sequence of values is pushed into a stack: 5, 15, 10, 20. What would be the order of removal?
+A. 20, 10, 15, 5
+B. 5, 10, 15, 20
+C. 10, 15, 20, 5
+D. 15, 10, 5, 20
+ANSWER: A
+EXPLAIN: Đẩy vào lần lượt 5, 15, 10, 20 thì 20 nằm trên cùng; ngăn xếp lấy ra theo LIFO (vào sau ra trước), nên thứ tự lấy ra là 20, 10, 15, 5 (A).
+
+Q17. What are the two parts of a node in a linked list?
+A. Data and a pointer to the next node
+B. Data and an index of the current node
+C. Data and the next node's value
+D. Data and the size of the list
+ANSWER: A
+EXPLAIN: Mỗi node trong danh sách liên kết gồm một ô chứa dữ liệu và một con trỏ trỏ tới node tiếp theo — không có chỉ số (index) hay kích thước (size) riêng cho từng node (A).
+
+Q18. What is Queue used for?
+A. Keep the same order
+B. Reverse the order of elements
+C. Random elements
+D. Sort the elements
+ANSWER: A
+EXPLAIN: Hàng đợi (queue) hoạt động theo FIFO (vào trước ra trước), nên các phần tử ra đúng theo thứ tự chúng vào — khác với ngăn xếp là đảo ngược thứ tự (A).
+
+Q19. What components make up an element in a linked list?
+A. Data value and the address of the next element
+B. Data value and the index of the element
+C. Index of the previous and next element
+D. Only the data value
+E. None of the others
+ANSWER: A
+EXPLAIN: Một phần tử (node) trong danh sách liên kết gồm giá trị dữ liệu và địa chỉ (con trỏ) của phần tử tiếp theo, không phải chỉ số hay kích thước (A).
+
+Q20. To un-set (force to 0) all the bits of a bit pattern, we
+A. Both a and b are correct
+B. make a mask of all 0s and then AND the bit pattern and the mask.
+C. make a mask exactly the same as the bit pattern and then XOR the bit pattern and the mask.
+D. Both a and b are incorrect
+ANSWER: A
+EXPLAIN: Lấy AND (VÀ) bất kỳ dãy bit nào với một mặt nạ toàn số 0 sẽ ép tất cả các bit về 0; lấy XOR một dãy bit với chính bản sao giống hệt nó cũng luôn cho kết quả toàn số 0 — cả hai cách đều đúng, nên đáp án là (A).
+
+Q21. In the True-Color (RGB) model for encoding pixels in digital image storage, where the color Red is represented by the tuple (255, 0, 0), determine the RGB encoding for the color White.
+A. (255, 255, 255)
+B. (0, 0, 0)
+C. (0, 255, 0)
+D. (0, 0, 255)
+ANSWER: A
+EXPLAIN: Màu trắng là khi cả ba kênh màu đều ở mức cao nhất, tức (255, 255, 255); còn (0, 0, 0) là màu đen, hai đáp án còn lại là màu xanh lá và xanh dương thuần (A).
+
+Q22. If you want to store the decimal number 15 in an 8-bit unsigned integer, what is the binary representation?
+A. 00001111
+B. 00001110
+C. 11110000
+D. 11111111
+ANSWER: A
+EXPLAIN: Số 15 ở hệ nhị phân là 1111, khi điền đủ vào ô 8-bit không dấu sẽ thành 00001111 (A).
+
+Q23. Which of the following is equivalent to the 8-bit two's complement representation of -31?
+A. (E1)16
+B. (0001 1111)2
+C. (301)8
+D. (32)10
+ANSWER: A
+EXPLAIN: Số 31 ở hệ nhị phân là 00011111; đảo bit rồi cộng thêm 1 (theo quy tắc bù hai) sẽ ra 11100001, tương đương 225 ở hệ thập phân hay E1 ở hệ thập lục phân (A); (0001 1111)2 chỉ là +31 không dấu, còn hai đáp án hệ bát phân/thập phân còn lại cũng không khớp với 225.
+
+Q24. According to operator precedence, which operation is performed first in the expression (A OR B) AND C?
+A. OR, then AND
+B. AND, then OR
+C. Both at the same time
+D. Depends on the hardware
+ANSWER: A
+EXPLAIN: Dấu ngoặc trong (A OR B) AND C bắt buộc phép OR phải được tính trước, sau đó kết quả mới được đem AND với C (A).
+
+Q25. How is the letter 'A' stored using ASCII in a computer?
+A. As an 8-bit pattern 01000001.
+B. As a 7-bit pattern 1000001.
+C. As a 16-bit Unicode pattern.
+D. As a 32-bit graphical symbol.
+ANSWER: A
+EXPLAIN: Mã ASCII về bản chất chỉ cần 7 bit, nhưng máy tính lưu mỗi ký tự trong trọn một byte, nên chữ 'A' (giá trị 65) được lưu thành dãy 8 bit 01000001 với bit đầu là 0 (A) — đây là câu mình không chắc chắn nhất, vì có tài liệu lại nhấn mạnh ASCII vốn là chuẩn 7-bit (1000001); bạn nên kiểm tra lại với slide môn học của mình.
+
+Q26. What is the range of decimal numbers that can be stored in a 4-bit memory location using two's complement signed integer representation?
+A. -8 to +7
+B. 0 to 15
+C. -7 to +7
+D. -15 to +15
+ANSWER: A
+EXPLAIN: Với n bit theo hệ bù hai, khoảng giá trị biểu diễn được là từ -2ⁿ⁻¹ đến 2ⁿ⁻¹-1; với n=4 thì khoảng đó là -8 đến +7 (A).
+
+Q27. How many ethical principles are there?
+A. 4
+B. 2
+C. 3
+D. 5
+E. 1
+ANSWER: A
+EXPLAIN: Con số 4 này được suy luận từ bốn nguyên tắc đạo đức xuất hiện lặp lại trong các câu hỏi khác của đề (moral rules, social contract, utilitarianism, intellectual property) (A) — đây là câu chắc chắn kém nhất trong cả đề, vì số lượng chính xác phụ thuộc vào danh sách cụ thể trong tài liệu môn học của bạn; hãy kiểm tra lại với slide.
+
+Q28. Which cipher replaces each letter with another based on a fixed rule?
+A. Substitution cipher
+B. Transposition cipher
+C. Stream cipher
+D. Block cipher
+ANSWER: A
+EXPLAIN: Mật mã thay thế (substitution cipher) thay mỗi chữ cái bằng một chữ khác theo một quy tắc cố định; còn mật mã hoán vị (transposition cipher) chỉ sắp xếp lại vị trí các chữ mà không thay thế chúng (A).
+
+Q29. Which ethical principle states that an act is ethical if it brings about a good result for society?
+A. Utilization
+B. Moral rules
+C. Social contract
+D. Intellectual property
+ANSWER: A
+EXPLAIN: Chủ nghĩa vị lợi (utilitarianism, ở đây gọi là "Utilization") cho rằng một hành động là đạo đức nếu nó mang lại kết quả tốt cho xã hội — đây là nguyên tắc dựa trên hệ quả, khác với moral rules hay social contract (A).
+
+Q30. Which of the following ethical principles states that an act is ethical if it is in accordance with a universally accepted principle of morality?
+A. Moral rules
+B. Utilization
+C. Social contract
+D. None of the other options are correct
+ANSWER: A
+EXPLAIN: Nguyên tắc "moral rules" (đạo đức học nghĩa vụ) cho rằng một hành động là đạo đức nếu nó tuân theo một nguyên tắc đạo đức được công nhận rộng rãi, bất kể kết quả ra sao — trái ngược với chủ nghĩa vị lợi vốn chỉ quan tâm đến kết quả (A).
+
+Q31. __________ means protecting a message from being modified.
+A. integrity
+B. confidentiality
+C. availability
+D. None of these above
+ANSWER: A
+EXPLAIN: Tính toàn vẹn (integrity) là thuộc tính bảo vệ một thông điệp khỏi bị chỉnh sửa; còn tính bảo mật (confidentiality) là bảo vệ khỏi bị tiết lộ trái phép (A).
+
+Q32. What is the earliest form of programming language?
+A. Machine Language
+B. High-Level Language
+C. Assembly Language
+D. Symbolic Language
+ANSWER: A
+EXPLAIN: Ngôn ngữ máy (machine language) — các lệnh nhị phân thuần túy mà phần cứng thực thi trực tiếp — xuất hiện trước cả hợp ngữ, ngôn ngữ ký hiệu và ngôn ngữ bậc cao (A).
+
+Q33. Which of the following is NOT a computer language paradigm?
+A. Mathematical
+B. Procedural
+C. Object-oriented
+D. Functional
+E. Declarative
+ANSWER: A
+EXPLAIN: Procedural, object-oriented, functional và declarative đều là các mô hình lập trình (paradigm) được công nhận; còn "mathematical" (toán học) không phải là một loại paradigm (A).
+
+Q34. In which style of programming is the software viewed as an entity that initiates actions and controls other entities that remain inactive unless acted upon?
+A. Procedural paradigm
+B. Object-oriented paradigm
+C. Functional paradigm
+D. Declarative paradigm
+ANSWER: A
+EXPLAIN: Mô tả này khớp với mô hình lập trình thủ tục (procedural paradigm), nơi các thủ tục (chính là phần mềm) là tác nhân chủ động tác động lên dữ liệu thụ động; khác với lập trình hướng đối tượng, nơi bản thân đối tượng vừa chứa dữ liệu vừa chứa hành vi (A).
+
+Q35. In the "procedural paradigm," how is a program primarily structured?
+A. As a set of procedure calls, separating procedures from passive data objects
+B. As a collection of active objects that react to stimuli
+C. As a set of facts and rules to answer queries
+D. As a series of function calls where the algorithm calls itself.
+ANSWER: A
+EXPLAIN: Mô hình lập trình thủ tục xây dựng chương trình thành một tập các lời gọi thủ tục, tách riêng thủ tục khỏi dữ liệu thụ động — khác với hướng đối tượng (đối tượng chủ động), lập trình hàm (gọi đệ quy) hay lập trình khai báo (tập hợp và luật) (A).
+
+Q36. Computers built on the Von Neumann model divide the computer hardware into ______ subsystems
+A. 5
+B. 3
+C. 4
+D. 6
+ANSWER: A
+EXPLAIN: Mô hình Von Neumann cổ điển chia phần cứng máy tính thành 5 phân hệ: bộ nhớ, khối tính toán số học/logic (ALU), khối điều khiển (control unit), thiết bị nhập (input) và thiết bị xuất (output) (A).
+
+Q37. What model is the foundation of modern computers?
+A. von Neumann
+B. Leibnitz
+C. Pascal
+D. Charles Babbage
+ANSWER: A
+EXPLAIN: Kiến trúc von Neumann — một bộ nhớ duy nhất chứa cả lệnh và dữ liệu — là mô hình mà máy tính hiện đại vẫn đang dựa trên đó (A).
+
+Q38. The second generation of computers replaced vacuum tubes with which technology, leading to smaller, more reliable, and less power-hungry machines?
+A. Transistors
+B. Microprocessors
+C. Integrated circuits
+D. Hard disks
+ANSWER: A
+EXPLAIN: Máy tính thế hệ thứ hai thay thế đèn chân không cồng kềnh, kém tin cậy bằng transistor — nhỏ hơn, đáng tin cậy hơn và tiêu thụ ít điện hơn; còn mạch tích hợp và vi xử lý xuất hiện ở các thế hệ sau (A).
+
+Q39. If a memory has an address space that ranges from 0 to 4095, and each addressable location stores 1 byte, what is the total memory?
+A. 4 KB
+B. 2 KB
+C. 1 KB
+D. 6 KB
+ANSWER: A
+EXPLAIN: Địa chỉ từ 0 đến 4095 cho ta 4096 vị trí khác nhau, mỗi vị trí lưu 1 byte, nên tổng bộ nhớ là 4096 byte = 4 KB (A).
+
+Q40. In a memory hierarchy, which memory type has the highest access speed?
+A. Registers
+B. Cache memory
+C. RAM
+D. Hard disk
+ANSWER: A
+EXPLAIN: Thanh ghi (register) của CPU nằm ngay bên trong bộ xử lý và là loại bộ nhớ nhanh nhất trong hệ thống phân cấp bộ nhớ, nhanh hơn cả cache, RAM hay ổ đĩa (A).
+
+Q41. Which component of the CPU is responsible for performing arithmetic and logical operations?
+A. Arithmetic Logic Unit (ALU)
+B. Control Unit
+C. Memory Unit
+D. Input/Output Unit
+ANSWER: A
+EXPLAIN: Khối tính toán số học và logic (ALU) là bộ phận thực hiện các phép toán số học và logic; còn khối điều khiển (control unit) chỉ điều phối quá trình thực thi chứ không trực tiếp tính toán (A).
+
+Q42. In hashing there is a possibility that more than one key will hash to the same address in the file, resulting in a ________
+A. Collision
+B. Duplication
+C. Synonym
+D. Hazard
+ANSWER: A
+EXPLAIN: Khi hai khóa (key) khác nhau cùng băm (hash) ra một địa chỉ, hiện tượng đó được gọi là "collision" (đụng độ) — đây là thuật ngữ chuẩn trong băm dữ liệu và tổ chức tệp (A).
+
+Q43. Which access method is best suited for retrieving records based on a key value in a file with a large number of records?
+A. Indexed sequential access
+B. Sequential access
+C. Direct access
+D. Hashing
+ANSWER: A
+EXPLAIN: Truy cập tuần tự có chỉ mục (indexed sequential access) dùng một chỉ mục để nhảy thẳng tới bản ghi theo khóa mà vẫn xử lý tốt các tệp lớn (A) — đây là câu đánh dấu chưa chắc chắn, vì truy cập trực tiếp (direct access)/băm (hashing) cũng là lựa chọn hợp lý tùy theo cách tài liệu môn học của bạn phân loại các phương pháp truy cập này; bạn nên kiểm tra lại.
+
+Q44. In a "binary file," how is data typically interpreted by an application program?
+A. As a collection of data meaningful only if properly interpreted by the program (e.g., two bytes as one integer)
+B. Always as individual characters.
+C. As plain, human-readable text
+D. As a sorted list of alphanumeric symbols
+ANSWER: A
+EXPLAIN: Dữ liệu trong tệp nhị phân (binary file) chỉ có ý nghĩa khi chương trình đọc nó hiểu đúng định dạng (ví dụ: hai byte được đọc thành một số nguyên) — khác với tệp văn bản vốn được đọc trực tiếp thành ký tự (A).
+
+Q45. What is the correct about User Datagram Protocol (UDP)?
+A. UDP is preferred when time constraints matter.
+B. UDP is a reliable protocol that is robust to DDOS attacks.
+C. UDP can handle failure messages with high reliability.
+D. UDP suffers from latency phenomena since it uses long data frames.
+ANSWER: A
+EXPLAIN: UDP có chi phí xử lý rất thấp và không cần bắt tay (handshake), nên được ưu tiên khi yêu cầu về thời gian là quan trọng (ví dụ truyền video/âm thanh trực tiếp); UDP không đảm bảo độ tin cậy và cũng không giúp chống DDoS (A).
+
+Q46. Which of the following is a key feature provided by TCP that UDP does not inherently offer?
+A. Reliable data transfer
+B. Multicasting capabilities
+C. Fixed header size
+D. None of the above
+ANSWER: A
+EXPLAIN: Truyền dữ liệu tin cậy (có xác nhận, gửi lại gói bị mất, đảm bảo đúng thứ tự) là tính năng chính mà TCP có còn UDP thì không (A).
+
+Q47. Which layer of the TCP/IP model is responsible for logical addressing and routing of packets between different networks?
+A. Internet Layer
+B. Network Access Layer
+C. Transport Layer
+D. Application Layer
+ANSWER: A
+EXPLAIN: Tầng Internet (Internet layer, dùng giao thức IP) đảm nhiệm việc đánh địa chỉ logic và định tuyến gói tin giữa các mạng khác nhau; còn tầng giao vận (transport layer) lo việc truyền giữa tiến trình với tiến trình (A).
+
+Q48. The network layer is responsible for?
+A. Host-to-host delivery
+B. Application-to-application communication
+C. Process-to-process communication
+D. Physical transmission
+ANSWER: A
+EXPLAIN: Tầng mạng (network layer) chịu trách nhiệm truyền dữ liệu từ máy chủ này đến máy chủ khác qua nhiều mạng, dựa trên việc định tuyến bằng địa chỉ logic (A).
+
+Q49. Which cryptographic protocol forms the foundation of HTTPS for secure communication over the internet?
+A. SSL/TLS
+B. RSA
+C. AES
+D. SHA-256
+ANSWER: A
+EXPLAIN: SSL/TLS là giao thức mã hóa làm nền tảng cho HTTPS, tạo ra kênh truyền được mã hóa dựa trên giao thức HTTP thông thường (A).
+
+Q50. Router is operating at ______ layer in the TCP/IP protocol suite
+A. Network
+B. Transport
+C. Data link
+D. Physical
+ANSWER: A
+EXPLAIN: Router (bộ định tuyến) hoạt động ở tầng mạng, chuyển tiếp gói tin giữa các mạng dựa trên địa chỉ logic (địa chỉ IP) (A).
+
+Q51. Convert the binary number 1011011011 to decimal.
+A. 731
+B. 721
+C. 739
+D. 743
+ANSWER: A
+EXPLAIN: Số nhị phân 1011011011 đổi sang thập phân bằng cách cộng các giá trị: 512+128+64+16+8+2+1 = 731 (A).
+
+Q52. In the octal system, the base is:
+A. 8
+B. 2
+C. 10
+D. 16
+ANSWER: A
+EXPLAIN: Hệ bát phân (octal) sử dụng cơ số 8, với các chữ số từ 0 đến 7 (A).
+
+Q53. What is the hexadecimal representation of the decimal number 234?
+A. EA
+B. EF
+C. AE
+D. AA
+ANSWER: A
+EXPLAIN: 234 = 14×16 + 10; trong hệ thập lục phân, 14 là chữ E và 10 là chữ A, nên kết quả là EA (A).
+
+Q54. If a byte represents a binary number, how many different values can it represent?
+A. 256
+B. 64
+C. 128
+D. 512
+ANSWER: A
+EXPLAIN: Một byte có 8 bit, và 2⁸ = 256 giá trị khác nhau có thể biểu diễn được (A).
+
+Q55. Which type of memory is generally faster than main memory but slower than CPU registers, and is placed between them?
+A. Cache Memory
+B. Read Only Memory (ROM)
+C. Dynamic Random Access Memory (DRAM)
+D. Electrically Erasable Programmable Read-Only Memory (EEPROM)
+ANSWER: A
+EXPLAIN: Bộ nhớ cache nằm giữa thanh ghi CPU và bộ nhớ chính trong hệ thống phân cấp — nhanh hơn RAM/ROM/EEPROM nhưng chậm hơn thanh ghi (A).
+
+Q56. In the context of device management, what does "policies for accessing input/output devices" refer to?
+A. Rules for assigning devices to processes
+B. Strategies for repairing malfunctioning devices
+C. Methods for tracking device temperature
+D. Techniques for managing CPU resources
+ANSWER: A
+EXPLAIN: Chính sách truy cập thiết bị vào/ra là các quy tắc mà hệ điều hành dùng để cấp phát thiết bị cho các tiến trình đang yêu cầu — không liên quan đến việc sửa chữa, theo dõi nhiệt độ hay lập lịch CPU (A).
+
+Q57. What happens when a program finishs running in a monoprogramming environment?
+A. The program's memory space is reallocated to another program.
+B. The program remains in memory indefinitely.
+C. The operating system's memory space is expanded.
+D. A new memory module is added to accommodate more programs.
+ANSWER: A
+EXPLAIN: Trong môi trường đơn chương trình (monoprogramming), chỉ có một chương trình được nạp vào bộ nhớ tại một thời điểm, nên khi nó kết thúc, vùng nhớ của nó sẽ được giải phóng và cấp cho chương trình tiếp theo (A).
+
+Q58. Multi-programming requires a ______ operating-system.
+A. batch
+B. Time-sharing
+C. parallel
+D. distributed
+ANSWER: A
+EXPLAIN: Kỹ thuật đa chương trình (multiprogramming) ra đời từ các hệ thống xử lý theo lô đa chương trình (multiprogrammed batch systems), nên "batch" là loại hệ điều hành gắn liền nhất với khái niệm đa chương trình (A) — đây là câu đánh dấu chưa chắc chắn, vì hệ thống chia sẻ thời gian (time-sharing) cũng dựa trên đa chương trình bên dưới; bạn nên kiểm tra lại theo cách phân loại cụ thể trong tài liệu môn học.
+
+Q59. What are the two major design goals of an operating system?
+A. Efficient hardware use and ease of resource use.
+B. Data compression and user authentication.
+C. High-speed processing and minimal memory use.
+D. Application development and network connectivity.
+ANSWER: A
+EXPLAIN: Hai mục tiêu thiết kế kinh điển của hệ điều hành là sự tiện lợi/dễ sử dụng cho người dùng và việc sử dụng hiệu quả tài nguyên phần cứng bên dưới (A).
+
+Q60. Which category of software includes programs like word processors, web browsers, and video editing software?
+A. Application programs
+B. Operating system
+C. System utilities
+D. Firmware
+E. None of the others
+ANSWER: A
+EXPLAIN: Trình soạn thảo văn bản, trình duyệt web và phần mềm dựng video đều là chương trình ứng dụng (application program) — phần mềm giúp người dùng thực hiện công việc — khác với hệ điều hành hay các tiện ích hệ thống cấp thấp (A).

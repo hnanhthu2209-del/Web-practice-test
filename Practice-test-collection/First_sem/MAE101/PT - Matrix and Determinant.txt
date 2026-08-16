@@ -1,0 +1,322 @@
+[SUBJECT: MAE101]
+
+Q1. Let A =
+[1 4]
+[2 3]
+and B =
+[-1 1]
+[3 2]
+Compute 2A - Bᵀ.
+A. [3 5; 3 4]
+B. [3 5; 3 2]
+C. [1 5; 3 4]
+D. [3 11; 5 4]
+ANSWER: A
+EXPLAIN: 2A = [2 8; 4 6] and Bᵀ = [-1 3; 1 2], so 2A - Bᵀ = [3 5; 3 4] (A); the other options come from transposing incorrectly or mis-subtracting an entry.
+
+Q2. Let A =
+[1 2]
+[3 4]
+and B =
+[0 1]
+[1 0]
+Compute AB.
+A. [2 1; 4 3]
+B. [1 2; 3 4]
+C. [2 4; 1 3]
+D. [0 2; 4 0]
+ANSWER: A
+EXPLAIN: Row 1 of A times B gives (1·0+2·1, 1·1+2·0) = (2,1), and row 2 gives (3·0+4·1, 3·1+4·0) = (4,3), so AB = [2 1; 4 3] (A); B swaps the roles of A and AB, and the others miswire the row-by-column products.
+
+Q3. Which of the following matrices is symmetric?
+A. [1 2; 2 1]
+B. [0 3; -3 0]
+C. [1 2; 3 4]
+D. [1 -2; 2 1]
+ANSWER: A
+EXPLAIN: A matrix is symmetric when it equals its own transpose; only A has a₁₂ = a₂₁ (both 2) (A). B is skew-symmetric, and C and D both have mismatched off-diagonal entries.
+
+Q4. Let A =
+[1 1]
+[0 1]
+Compute A³.
+A. [1 3; 0 1]
+B. [1 2; 0 1]
+C. [1 1; 0 1]
+D. [3 1; 1 0]
+ANSWER: A
+EXPLAIN: Each power adds the exponent to the top-right entry of this unipotent matrix: A² = [1 2; 0 1], A³ = A²A = [1 3; 0 1] (A); B stops one power short and D transposes the pattern.
+
+Q5. Solve the matrix equation AX = B, where A =
+[2 1]
+[1 1]
+and B =
+[3 1]
+[2 0]
+Find X.
+A. [1 1; 1 -1]
+B. [1 -1; 1 1]
+C. [3 1; 2 0]
+D. [2 1; 1 1]
+ANSWER: A
+EXPLAIN: Since det A = 1, A⁻¹ = [1 -1; -1 2], and X = A⁻¹B = [1 1; 1 -1] (A); B swaps a sign in the wrong place, and C/D just restate the given matrices without solving.
+
+Q6. Find the inverse of A =
+[2 5]
+[1 3]
+A. [3 -5; -1 2]
+B. [3 5; -1 2]
+C. [2 -5; -1 3]
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: det A = 2·3 - 5·1 = 1, and swapping the diagonal while negating the off-diagonal entries gives adj(A) = [3 -5; -1 2], so A⁻¹ = adj(A)/1 = [3 -5; -1 2] (A).
+
+Q7. Find the rank of the matrix
+[1 2 3]
+[2 4 6]
+[1 1 1]
+A. 1
+B. 2
+C. 3
+D. 0
+ANSWER: B
+EXPLAIN: Row 2 is exactly twice row 1, so it reduces to zero, leaving row 1 and (row 3 - row 1) as the only independent rows — rank 2 (B).
+
+Q8. Let A =
+[1 0]
+[2 -1]
+and B =
+[-1 2]
+[0 3]
+Compute 3(A + B).
+A. [0 6; 6 6]
+B. [0 2; 2 2]
+C. [3 6; 6 3]
+D. [0 3; 3 3]
+ANSWER: A
+EXPLAIN: A + B = [0 2; 2 2], and scaling by 3 gives [0 6; 6 6] (A); B forgets to scale, and C/D scale only part of the matrix.
+
+Q9. Two matrices are equal:
+[x+2  3]     [5  3]
+[1  2y-1]  =  [1  7]
+Find x + y.
+A. 7
+B. 5
+C. 9
+D. 3
+ANSWER: A
+EXPLAIN: Matching entries gives x+2=5 so x=3, and 2y-1=7 so y=4; hence x+y=7 (A).
+
+Q10. Let T : R² → R² be a linear transformation such that T(1,0) = (2,-1) and T(0,1) = (-3,4). Compute T(2,3).
+A. (-5, 10)
+B. (5, 10)
+C. (-5, -10)
+D. (1, 10)
+ANSWER: A
+EXPLAIN: By linearity, T(2,3) = 2T(1,0) + 3T(0,1) = 2(2,-1) + 3(-3,4) = (4,-2) + (-9,12) = (-5,10) (A).
+
+Q11. Solve the system of linear equations
+x + y + z = 6
+2x - y + z = 3
+x + 2y - z = 2
+Find the solution (x, y, z).
+A. (1, 2, 3)
+B. (2, 1, 3)
+C. (3, 2, 1)
+D. (1, 3, 2)
+ANSWER: A
+EXPLAIN: The coefficient matrix has determinant 7 ≠ 0, so the solution is unique; substituting (1,2,3) satisfies all three equations exactly (A).
+
+Q12. For which value of k does the following homogeneous system have a nontrivial solution?
+x + y - z = 0
+2x - y + z = 0
+x + ky - 2z = 0
+A. 2
+B. -2
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: A homogeneous system has a nontrivial solution exactly when the coefficient determinant is 0; expanding gives 6 - 3k = 0, so k = 2 (A).
+
+Q13. For which value of m does the following system have infinitely many solutions (rather than none)?
+x + y - 2z = m
+2x - y + z = 3
+-x + 2y - 3z = 1
+A. 4
+B. -4
+C. 0
+D. 2
+ANSWER: A
+EXPLAIN: Row-reducing leaves a dependent row whose constant term is 4 - m; the system is consistent (with infinitely many solutions, since only 2 independent equations remain) exactly when m = 4 (A).
+
+Q14. An augmented matrix has already been reduced to row-echelon form:
+[1  2  -1  3]
+[0  1   2 -1]
+[0  0   0  k]
+For which value of k is the system consistent?
+A. 0
+B. 1
+C. -1
+D. any k
+ANSWER: A
+EXPLAIN: The last row reads 0 = k, which is only true when k = 0 (A); any other value makes the system contradictory.
+
+Q15. A system of 3 equations in 4 unknowns satisfies rank(Ã) = rank(A) = 2. How many free parameters does the solution have?
+A. 2
+B. 1
+C. 3
+D. 4
+ANSWER: A
+EXPLAIN: By the Kronecker-Capelli theorem, the number of free parameters is n - rank(A) = 4 - 2 = 2 (A).
+
+Q16. Solve the system
+x + y + z = 6
+x - y + 2z = 5
+2x + y - z = 1
+Find the value of y.
+A. 2
+B. 1
+C. 3
+D. 6
+ANSWER: A
+EXPLAIN: The determinant of the coefficient matrix is 7 ≠ 0, so the solution is unique; it is (x,y,z) = (1,2,3), so y = 2 (A).
+
+Q17. Find the determinant of the coefficient matrix of the homogeneous system
+x - 2y + z = 0
+2x - y - z = 0
+x + y - 2z = 0
+A. 0
+B. 3
+C. -3
+D. 6
+ANSWER: A
+EXPLAIN: Expanding the coefficient determinant gives 3 - 6 + 3 = 0 (A), which also means this homogeneous system has nontrivial solutions.
+
+Q18. For which value of m does the system have infinitely many solutions?
+x + y + z = 2
+x + 2y + z = 3
+2x + 3y + 2z = m
+A. 5
+B. 6
+C. 4
+D. 0
+ANSWER: A
+EXPLAIN: The third equation is exactly the sum of the first two, so it is automatically satisfied precisely when m equals 2 + 3 = 5 (A), leaving a rank-2 system with infinitely many solutions.
+
+Q19. Find the rank of the coefficient matrix of the system
+x + y + 2z = 1
+2x + 2y + 4z = 3
+x - y + z = 0
+A. 2
+B. 1
+C. 3
+D. 0
+ANSWER: A
+EXPLAIN: Row 2 is exactly twice row 1, so it contributes nothing new, while row 1 and row 3 are independent — rank 2 (A).
+
+Q20. The sum of three numbers is 12. Twice the first plus the second minus the third is 5. The first minus the second plus twice the third is 9. Find the first number.
+A. 3
+B. 4
+C. 5
+D. 12
+ANSWER: A
+EXPLAIN: Solving x+y+z=12, 2x+y-z=5, x-y+2z=9 gives the unique solution (3,4,5), so the first number is 3 (A).
+
+Q21. Evaluate the determinant of
+[3 4]
+[1 2]
+A. 2
+B. 10
+C. -2
+D. 6
+ANSWER: A
+EXPLAIN: det = 3·2 - 4·1 = 2 (A).
+
+Q22. Evaluate the determinant of
+[1 2 3]
+[0 1 4]
+[5 6 0]
+A. 1
+B. -1
+C. 24
+D. 0
+ANSWER: A
+EXPLAIN: Expanding along column 1: 1·(1·0-4·6) - 0 + 5·(2·4-3·1) = -24 + 25 = 1 (A).
+
+Q23. Evaluate the determinant of the triangular matrix
+[2 0 0]
+[5 -3 0]
+[7 8 4]
+A. -24
+B. 24
+C. -9
+D. 9
+ANSWER: A
+EXPLAIN: For a triangular matrix, the determinant is the product of the diagonal entries: 2·(-3)·4 = -24 (A).
+
+Q24. Let A and B be 3×3 matrices with det A = 4 and det B = -3. Find det(AB).
+A. -12
+B. -7
+C. 1
+D. 12
+ANSWER: A
+EXPLAIN: det(AB) = det(A)·det(B) = 4·(-3) = -12 (A).
+
+Q25. Let A be a 4×4 matrix with det A = 2. Find det(3A).
+A. 162
+B. 6
+C. 54
+D. 24
+ANSWER: A
+EXPLAIN: For an n×n matrix, det(kA) = kⁿ·det(A); here det(3A) = 3⁴·2 = 81·2 = 162 (A).
+
+Q26. Find the cofactor c₂₃ of the matrix
+[1 2 3]
+[0 1 -1]
+[2 1 1]
+A. 3
+B. -3
+C. 5
+D. -5
+ANSWER: A
+EXPLAIN: Deleting row 2 and column 3 leaves [1 2; 2 1], whose determinant is 1-4=-3; c₂₃ = (-1)²⁺³·(-3) = 3 (A).
+
+Q27. Let A =
+[2 0]
+[1 3]
+Find the (1,1) entry of A⁻¹.
+A. 1/2
+B. 3
+C. 1/6
+D. 2
+ANSWER: A
+EXPLAIN: det A = 6 and adj(A) = [3 0; -1 2], so A⁻¹ = (1/6)[3 0; -1 2]; the (1,1) entry is 3/6 = 1/2 (A).
+
+Q28. Find the value of m for which the matrix
+[1 m]
+[4 2]
+is NOT invertible.
+A. 1/2
+B. 2
+C. -1/2
+D. 4
+ANSWER: A
+EXPLAIN: A matrix fails to be invertible exactly when its determinant is 0: 2 - 4m = 0 gives m = 1/2 (A).
+
+Q29. Find the eigenvalues of
+[4 1]
+[2 3]
+A. 2 and 5
+B. -2 and -5
+C. 1 and 10
+D. 3 and 4
+ANSWER: A
+EXPLAIN: The characteristic polynomial is λ² - 7λ + 10 = (λ-2)(λ-5), so the eigenvalues are 2 and 5 (A).
+
+Q30. An n×n matrix A is diagonalizable if and only if
+A. A has n linearly independent eigenvectors
+B. A is invertible
+C. det A ≠ 0
+D. A is symmetric
+ANSWER: A
+EXPLAIN: Diagonalizability means A = PDP⁻¹ for some invertible P, which is possible exactly when A has n linearly independent eigenvectors to form the columns of P (A); invertibility, a nonzero determinant, and symmetry are all unrelated (or only sufficient, in the symmetric case) conditions.

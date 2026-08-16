@@ -1,0 +1,564 @@
+[SUBJECT: MAD101]
+
+Q1. In a rooted tree with root d, the children are (left to right): d has children b, h; b has children a, c, e; e has children f, g; h has children i, l; l has children j, m, o, p; m has children k, n (all other vertices are leaves). If inorder traversal is used, what is the position of the vertex "d" in the list?
+A. 7
+B. None of the other choices is correct
+C. 4
+D. 5
+E. 6
+ANSWER: A
+EXPLAIN: Using the standard ordered-tree inorder rule (traverse the first child's subtree, visit the root, then traverse the remaining children's subtrees in order), the full inorder sequence is a,b,c,f,e,g,d,i,h,j,l,k,m,n,o,p — d sits at position 7 (A).
+
+Q2. Given the binary search algorithm:
+
+Procedure Binarysearch(a₁ < a₂ < ... < aₙ, x: integer)
+i := 1
+j := n
+while (i < j)
+    m := ⌊(i + j) / 2⌋
+    if x > aₘ then i := m + 1
+    else j := m
+if x = aᵢ then location := i
+else location := 0
+
+If input = 2, 4, 5, 7, 8, 9, 10, 13 and x = 6, after the third time of dividing into sublists, the sublist to be considered is ____
+A. 7
+B. 7, 8
+C. 5, 7
+D. 5
+ANSWER: A
+EXPLAIN: Each pass compares x=6 to the midpoint (a₄=7, then a₂=4, then a₃=5), narrowing i..j until only a₄=7 remains (A); B and C are earlier, wider sublists and D keeps the wrong lone element.
+
+Q3. A graph has vertices A,B,C,D,E,F and edges: A-B, A-D, A-C, B-D, B-C, C-D, C-F, B-F, D-E, E-F (so A,B,C,D form a complete graph K4, with C and B each also connected to F, and D connected to E which connects to F). Which of the following is NOT a circuit in this graph?
+A. A-B-C-D-F-B-A
+B. E-F-B-A-D-E
+C. C-D-E-F-B-A-C
+D. B-A-D-E-F-B
+E. D-B-F-E-D
+ANSWER: A
+EXPLAIN: A circuit can only use edges that actually exist in the graph; the step D→F in "A-B-C-D-F-B-A" uses an edge that isn't in the graph (there is no D-F edge, only C-F and D-E exist near there), so this walk cannot actually be traced and is not a circuit (A); all four other options only use real edges of the graph.
+
+Q4. Given f(n) = 3f(n/2) + 1, f(1) = 1. Find f(32).
+A. 364
+B. 278
+C. 156
+D. 428
+ANSWER: A
+EXPLAIN: Unrolling the recurrence gives f(2)=4, f(4)=13, f(8)=40, f(16)=121, f(32)=364 (A); the other options don't satisfy f(n)=3f(n/2)+1 at any step.
+
+Q5. Graph X has 5 vertices: two "hub" vertices L and R, and three vertices T, C, B that each connect to both L and R (edges T-L, T-R, C-L, C-R, B-L, B-R — six edges total, with L and R at degree 3 and T, C, B at degree 2). Graph Y is drawn directly as a complete bipartite graph with 3 vertices on top and 2 on bottom, every top vertex connected to every bottom vertex. Which graphs are isomorphic to K2,3?
+A. X and Y
+B. X
+C. Y
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: K2,3 has two vertices of degree 3 and three of degree 2, where every degree-2 vertex connects to both degree-3 vertices; X matches this exactly with hubs L,R and leaves T,C,B all connected to both hubs, and Y is drawn directly as the 3-and-2 complete bipartite graph — both are isomorphic to K2,3 (A).
+
+Q6. Determine the truth value of the proposition, where the domain is the set of all real numbers.
+
+∀x∀y((x > 0) ∧ (y > 0) → (x/y > 0))
+A. True
+B. It is not a proposition
+C. False
+ANSWER: A
+EXPLAIN: For any positive real x and y, x/y is always positive, and since all variables are quantified this is a closed, well-formed statement — a proposition that is simply true (A).
+
+Q7. What is the least common multiple of 11·13³·17² and 2⁷·5²·9²·11²
+
+(i) 2⁷·5²·9²·11²·13³·17²
+(ii) 2⁷·5³·9²·11²·13³·17²
+(iii) 11
+(iv) 11²
+A. None of the other choices is correct
+B. 2⁷·5³·9²·11²·13³·17²
+C. 11²
+D. 11
+E. 2⁷·5²·9²·11²·13³·17²
+ANSWER: A
+EXPLAIN: The correct LCM is 2⁷·3⁴·5²·11²·13³·17² (since 9² = 3⁴, and the LCM takes the highest power of each prime present); written strictly with genuine primes, none of the listed expressions match this exactly — option (i) still writes "9²" instead of the prime power 3⁴ — so the answer is "None of the other choices is correct" (A).
+
+Q8. Let a = 296 div 19, b = -125 div 19. Find a - b.
+A. 20
+B. 22
+C. 21
+D. 23
+E. None of the other choices
+ANSWER: B
+EXPLAIN: div rounds toward negative infinity, so a = 15 (296 = 19·15 + 11) and b = -7 (-125 = 19·(-7) + 8), giving a - b = 22 (B); truncating instead of flooring produces the other options.
+
+Q9. A food shop offers 5 food items: Banh My (1 dollar), Banh Bao (1 dollar), Com Rang (2 dollars), Pho (2 dollars) and Bun Bo (3 dollars). The number of ways to spend n dollars on food there satisfies the recurrence relation
+
+fₙ = 2fₙ₋₁ + 2fₙ₋₂ + fₙ₋₃ (n ≥ 3).
+
+What are the initial conditions?
+
+(i) f₀ = 0, f₁ = 2, f₂ = 2
+(ii) f₀ = 0, f₁ = 2, f₂ = 4
+(iii) f₀ = 0, f₁ = 1, f₂ = 2
+(iv) f₀ = 0, f₁ = 2, f₂ = 5
+A. f₀ = 0, f₁ = 2, f₂ = 4
+B. f₀ = 0, f₁ = 1, f₂ = 2
+C. f₀ = 0, f₁ = 2, f₂ = 2
+D. f₀ = 0, f₁ = 2, f₂ = 5
+ANSWER: A
+EXPLAIN: The recurrence fₙ = 2fₙ₋₁ + 2fₙ₋₂ + fₙ₋₃ models spending built up one item at a time — 2 choices of $1 item, 2 choices of $2 item, 1 choice of $3 item — so the base cases needed before the recurrence takes over are f₀ = 0, f₁ = 2 (two $1 items), and f₂ = 4 (A).
+
+Q10. Which of the following sequences is the degree sequence of a simple graph?
+A. 4, 4, 2, 2, 2
+B. 3, 3, 2, 2, 1
+C. 5, 4, 2, 2, 1
+D. 5, 5, 2, 1, 1
+ANSWER: A
+EXPLAIN: 4,4,2,2,2 has an even degree sum (14) and can be realized by two degree-4 vertices each connected to everyone else, with the remaining three vertices connected only to those two (A); 3,3,2,2,1 sums to an odd 11, which no graph can have, and the other two options require a vertex of degree 5 among only 5 vertices, which is impossible since the maximum possible degree there is 4.
+
+Q11. Let S be the subset of the set of ordered pairs of integers defined recursively by
+
+Basis step: (0, 0) ∈ S.
+Recursive step: If (a, b) ∈ S, then (a + 2, b + 3) ∈ S and
+                 (a+3, b+2) ∈ S.
+
+Which element is NOT in S?
+A. (10, 5)
+B. (5, 5)
+C. (10, 10)
+D. (10, 15)
+ANSWER: A
+EXPLAIN: Every element of S has the form (2k₁+3k₂, 3k₁+2k₂) for non-negative integers k₁,k₂; solving for (10,5) forces k₁ = -1, which isn't allowed, so (10,5) is the one pair that can never be reached (A) — the other three all have valid non-negative solutions (e.g. (5,5) uses k₁=k₂=1).
+
+Q12. Find the output of the recursive algorithm if input n = 5.
+
+procedure TT(n: integer);
+If n=1 then f(1):=0
+else f(n):=f(n-1)*n;
+A. -120
+B. -240
+C. 0
+D. 120
+E. 240
+ANSWER: C
+EXPLAIN: Because f(1) = 0, every later term multiplies by that zero (f(2)=0*2, f(3)=0*3, ...), so f(5) stays 0 (C) no matter what the multiplying n values suggest.
+
+Q13. Given the Insertion sort algorithm (See picture)
+
+If input = 7, 2, 4, 3, 1, 6, 5, after running the outer loop with i = 3, the order of the elements in the list is_____
+
+Procedure Insertionsort(a1, a2, ..., an: integer)
+for i = 2 to n do
+    j := 1
+    while aj < ai
+        j := j+1
+    temp := ai
+    for k := i down to j+1
+        ak := ak-1
+    aj := temp
+A. 2, 4, 7, 3, 1, 6, 5
+B. 2, 4, 7, 1, 3, 6, 5
+C. 1, 2, 3, 4, 7, 6, 5
+D. 2, 3, 4, 7, 1, 6, 5
+ANSWER: A
+EXPLAIN: After i=2 the list becomes 2,7,4,3,1,6,5; inserting a₃=4 into the sorted prefix (2,7) places it between them, giving 2,4,7,3,1,6,5 (A) — the rest of the list stays untouched at this stage.
+
+Q14. Find the binary expansion of (204)₅
+A. 1110100
+B. 11101110
+C. 110110
+D. 1101110
+E. None of the other choices
+ANSWER: C
+EXPLAIN: (204)₅ converts to decimal as 2·25 + 0·5 + 4 = 54, and 54 in binary is 110110 (C); the other options mis-convert the base-5 digits straight into binary.
+
+Q15. How many functions are O(x³)?
+(i) f(x) = (2x + 1)(x² + 1)
+(ii) g(x) = ⌊x⌋⌈x⌉log x
+(iii) h(x) = x⁴ + 2x
+A. 0
+B. 1
+C. 2
+D. 3
+ANSWER: C
+EXPLAIN: f(x) is degree 3 and g(x) grows like x²log x, both bounded above by x³, while h(x) is degree 4 and is not — so exactly 2 (C) qualify.
+
+Q16. Given the universal set U = {1,2,3,4,5,6,7,8,9,10}. Represent the subset {1,2,5,7,8,10} by a bit string whose i-th bit is 1 if i belongs to that subset, and is 0 otherwise. What is that bit string?
+A. 1100101101
+B. 0011010010
+C. 0110100110
+D. 1001011001
+E. None of the other choices
+ANSWER: A
+EXPLAIN: Marking a 1 at positions 1,2,5,7,8,10 and 0 elsewhere gives 1100101101 (A); the other strings mark the complement or shift the positions.
+
+Q17. Find 7⁷ mod 41.
+A. None of the other choices is correct
+B. 16
+C. 17
+D. 15
+E. 18
+ANSWER: C
+EXPLAIN: Successive squaring gives 7²≡8, 7⁴≡23, 7⁶≡20 (mod 41), so 7⁷ = 7⁶·7 ≡ 20·7 ≡ 17 (mod 41) (C); the other values come from an arithmetic slip in that chain.
+
+Q18. Which rules of inference are used in the following argument?
+
+"It is cold or snowing today. If it is snowing today, I will not go out. I go out today. Therefore, it is cold but not snowing today."
+A. Modus tollens and disjunctive syllogism
+B. Modus ponens and disjunctive syllogism
+C. Modus tollens and hypothetical syllogism
+D. Simplification and hypothetical syllogism
+ANSWER: A
+EXPLAIN: From "if snowing then not go out" and "I go out," modus tollens gives "not snowing"; combining that with "cold or snowing" via disjunctive syllogism gives "cold" — together, "cold but not snowing" (A).
+
+Q19. Which graphs have Euler paths?
+
+(i) K3,2   (ii) K3,3   (iii) W3   (iv) Q3
+A. K3,2
+B. W3
+C. K3,3 and W3
+D. Q3
+ANSWER: A
+EXPLAIN: K3,2 has three vertices of degree 2 and two of degree 3 — exactly two odd-degree vertices, so it has an Euler path (A); K3,3, W3, and Q3 each have every vertex at an odd degree, giving far more than two odd vertices, so none of them qualify.
+
+Q20. The number n = 326700000 can be written uniquely as a product of powers of distinct primes, n = aˣ bʸ cᶻ dᵗ, where a, b, c, d are primes. Find x+y+z+t.
+A. 11
+B. 15
+C. 17
+D. 13
+ANSWER: B
+EXPLAIN: Factoring gives n = 2⁵·3³·5⁵·11², so the exponents sum to 5+3+5+2 = 15 (B); the other totals come from mis-factoring one of the primes.
+
+Q21. A graph consists of exactly one path (chain) through all 7 vertices, v1-v2-v3-v4-v5-v6-v7, with no other edges (a tree shaped like a simple line, drawn zig-zagged on the page). How many cut vertices and cut edges are in this graph?
+A. 5 and 6
+B. 6 and 6
+C. 7 and 6
+D. 5 and 5
+ANSWER: A
+EXPLAIN: The graph is just a simple path (a tree) through all 7 vertices; in a tree every edge is a cut edge (bridge), giving 6 cut edges, and every vertex except the two endpoints is a cut vertex, giving 5 cut vertices (A).
+
+Q22. Let P(x, y) = "x + y = x − y", where x, y are integer numbers. Which proposition is true?
+
+(i) P(1, 1)
+(ii) ∀x∃y P(x, y)
+(iii) ∀y∃x P(x, y)
+(iv) ∀x∀y P(x, y)
+A. ∀x∃y P(x, y)
+B. P(1, 1)
+C. ∀y∃x P(x, y)
+D. ∀x∀y P(x, y)
+ANSWER: A
+EXPLAIN: P(x,y) simplifies to y=0, which holds regardless of x, so for every x, choosing y=0 makes it true — ∀x∃y P(x,y) is true (A); P(1,1) is false (2≠0), and since truth never actually depends on x, both ∀y∃x P(x,y) and ∀x∀y P(x,y) fail whenever y≠0.
+
+Q23. Let A = {1, 3, 5, 7, 9, 11, 13, 15},
+    B = {positive odd numbers less than 15}.
+Which of the following statements is true?
+
+(i) A = B
+(ii) A ⊆ B
+(iii) B ⊆ A
+(iv) A ∩ B = ∅
+A. B ⊆ A
+B. A ⊆ B
+C. A = B
+D. A ∩ B = ∅
+ANSWER: A
+EXPLAIN: B = {1,3,5,7,9,11,13} (odd numbers strictly less than 15), and every one of those is also in A, so B ⊆ A (A); A itself also contains 15, which isn't in B, so A ≠ B and A ⊄ B, and since A and B share many elements, A ∩ B ≠ ∅.
+
+Q24. How many edges in a tree of 10000 vertices?
+A. 10002
+B. 10001
+C. 9999
+D. 10000
+E. None of the other choices is correct
+ANSWER: C
+EXPLAIN: Every tree has exactly one fewer edge than its vertex count, so 10000 vertices give 9999 edges (C).
+
+Q25. What is the value of the following postfix expression?
+
+3 2 * 2 ↑ 5 3 - 8 4 / * -
+A. 18
+B. 22
+C. None of the choices is correct
+D. 32
+E. 16
+ANSWER: D
+EXPLAIN: Evaluating left to right: 3 2 * = 6, 6 2 ↑ = 36, 5 3 - = 2, 8 4 / = 2, 2 2 * = 4, then 36 - 4 = 32 (D).
+
+Q26. Find a shortest path between c and z in the following weighted graph: vertices a,b,c,d,e,f,g,z with edges a-b=4, a-c=3, b-c=2, b-d=5, c-d=3, c-e=6, d-e=1, d-f=5, e-g=5, f-g=2, f-z=7, g-z=4.
+A. c, d, e, g, z
+B. c, d, f, g, z
+C. c, b, d, e, g, z
+D. c, e, g, z
+ANSWER: A
+EXPLAIN: Running Dijkstra's algorithm from c: dist(d)=3, dist(e)=min(6, 3+1)=4 via d, dist(g)=4+5=9 via e, dist(z)=9+4=13 via g — the path c-d-e-g-z totals 3+1+5+4=13, which is shorter than any path through f or the direct c-e route (A).
+
+Q27. To encode a message consisting of only the letters {a, b, i, n, s, t}, we want to use the following prefix coding scheme
+a: 10, b: 01, i: 001, n: 110, s: 1111, t: (to be determined)
+Which of the following bit string could be used to encode the letter t?
+A. 0001
+B. 111
+C. 100
+D. None of the other choices is correct
+E. 1
+ANSWER: A
+EXPLAIN: 0001 doesn't sit on the same branch as any assigned codeword, so it stays prefix-free (A); 111 is a prefix of s's code 1111, and 100 shares the prefix 10 already used by a, so both break the prefix-free rule.
+
+Q28. Let p, q and r be the propositions
+
+p = "I will go to Spain",
+q = "I will go to Italy", and
+r = "I have 10000 dollars".
+
+Translate the following sentence into logical expression.
+"I will go to Spain and Italy when I have 10000 dollars".
+
+(i) (p ∨ q) → r
+(ii) (p ∧ q) → r
+(iii) r → (p ∨ q)
+(iv) r → (p ∧ q)
+A. r → (p ∧ q)
+B. r → (p ∨ q)
+C. (p ∨ q) → r
+D. (p ∧ q) → r
+ANSWER: A
+EXPLAIN: "I will go to Spain and Italy when I have $10000" makes having the money the condition and visiting both countries the result: r → (p ∧ q) (A); the other options either only require visiting one country or reverse the direction of the implication.
+
+Q29. Find the least number of leaves of a full 3-ary tree of height 3.
+A. 7
+B. 8
+C. 12
+D. 13
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: To minimize leaves while still reaching height 3, only one branch at each level continues downward while the other 2 children become leaves immediately: with L(0)=1, L(1)=2+1=3, L(2)=2+3=5, L(3)=2+5=7 (A).
+
+Q30. Given the recursive algorithm
+
+procedure P(a: real number, n: positive integer)
+if n = 1 then
+    return 1
+else
+    return a + P(a, n-1)
+
+Find output if a = 3, n = 5.
+A. 13
+B. None of the other choices is correct
+C. 15
+D. 243
+E. 125
+ANSWER: A
+EXPLAIN: Unrolling gives P(3,1)=1, P(3,2)=4, P(3,3)=7, P(3,4)=10, P(3,5)=13 (A) — each step just adds a=3 to the previous value.
+
+Q31. Encode the message "KYAYKY" using Huffman coding, what is the length of the encoded message?
+A. 9
+B. 15
+C. 12
+D. 6
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The letters occur as Y:3, K:2, A:1; Huffman merges A+K first (weight 3) then merges that with Y (weight 3), giving code lengths of 1 bit for Y and 2 bits each for K and A — total 3·1 + 2·2 + 1·2 = 9 bits (A).
+
+Q32. Let a₁, a₂, ... be the sequence
+1, 0, 0, 1, 1, 1, 0, 0, 0, 0, ...
+Find a₁₀₀ and a₂₀₁.
+A. 1 and 1
+B. 0 and 1
+C. 0 and 0
+D. 1 and 0
+ANSWER: C
+EXPLAIN: The blocks (alternating 1s and 0s) end at triangular numbers 1, 3, 6, 10, ...; working out which block contains index 100 and which contains 201 places both inside a "0" block (C).
+
+Q33. To prove that P(n) is true for all positive integers n, where P(n) is a propositional function, we can apply "Mathematical Induction". What is basis step?
+(i) Verify that P(k+1) is true for some positive integer k.
+(ii) Prove that P(0) is true.
+(iii) Show that the conditional statement P(k) → P(k+1) is true for all positive integers k.
+(iv) Verify that P(1) is true.
+A. (ii)
+B. (iv)
+C. (iii)
+D. (i)
+ANSWER: B
+EXPLAIN: The basis step only needs to confirm the smallest case, P(1) (B); checking P(0) applies to induction starting at 0, and (i)/(iii) both describe the inductive step, not the basis.
+
+Q34. Given X = {∅, {∅}, {a, c}}, Y = {y, {z, z}, y}.
+How many functions are there from Y to X?
+A. None of the other choices is correct
+B. 8
+C. 16
+D. 9
+E. 12
+ANSWER: D
+EXPLAIN: As sets, duplicates collapse: Y has only 2 distinct elements (y and {z}) and X has 3 (∅, {∅}, {a,c}), so the function count is 3² = 9 (D).
+
+Q35. A weighted graph has vertices A,B,C,D,E,F and edges A-B=1, A-D=4, A-E=3, B-D=4, B-E=2, C-E=4, C-F=5, D-E=4, E-F=7. If using Prim's algorithm to find a minimum spanning tree T from this graph (starting from A), which edge is added to T in the last step?
+A. CF
+B. ED
+C. EF
+D. None of the other choices is correct
+E. EC
+ANSWER: A
+EXPLAIN: Growing the MST from A with Prim's algorithm: add AB(1), then BE(2), then AD(4) to reach D, then CE(4) to reach C, and finally CF(5) to reach F — CF is the last edge added (A).
+
+Q36. Find a recursive definition for the set of all integers not divisible by 3.
+(i) 1 ∈ S, if a ∈ S then a+3 ∈ S, a-3 ∈ S
+(ii) 1 ∈ S, if a ∈ S then a+3 ∈ S
+(iii) 1,2 ∈ S, if a ∈ S then a+3 ∈ S
+(iv) 1, 2 ∈ S, if a ∈ S then a+3 ∈ S, a-3 ∈ S
+A. (ii)
+B. None of the other choices is correct
+C. (iv)
+D. (iii)
+E. (i)
+ANSWER: C
+EXPLAIN: Both residues 1 and 2 (mod 3) must seed the set, and stepping by ±3 in both directions keeps every generated value off multiples of 3 — that's exactly (iv) (C); the others miss a starting residue or only step in one direction.
+
+Q37. Let p, q be the propositions
+p = "She is out of work"
+q = "She spends less on clothes"
+Translate the sentence into logical expression
+"Although she is out of work, she doesn't spend less on clothes."
+(i) p → ¬q
+(ii) p ∧ ¬q
+(iii) p ∨ ¬q
+(iv) p ↔ ¬q
+(v) ¬q → p
+A. (i)
+B. (v)
+C. (ii)
+D. (iii)
+E. (iv)
+ANSWER: C
+EXPLAIN: "Although X, Y" asserts both X and Y are true at once, so it's a conjunction, p ∧ ¬q (C), not a conditional like (i) or (v).
+
+Q38. Give a big-O estimate for the number of multiplications and additions used in the following algorithm.
+
+procedure Horner(c, a₀, a₁, a₂, ..., aₙ: real numbers)
+y := aₙ
+for i := 1 to n
+    y := y*c + aₙ₋ᵢ
+(i) O(n)
+(ii) O(1)
+(iii) O(√n)
+(iv) O(log n)
+A. None of the other choices is correct
+B. (i)
+C. (iv)
+D. (ii)
+E. (iii)
+ANSWER: B
+EXPLAIN: The loop runs exactly n times with one multiplication and one addition each iteration, so the cost is linear, O(n), matching (i) (B).
+
+Q39. Find the truth value of each of the following propositions, where x represents a real number.
+
+(M) ∀x [(x ≥ 1) → (x² ≥ 1)]
+(N) ∀x [(x ≥ 1) ∧ (x² ≥ 1)]
+(P) ∀x [(x ≥ 1) ∨ (x² ≥ 1)]
+A. Only (M) is True
+B. Only (N) is True
+C. Only (P) is True
+D. None of the other choices is correct
+E. All of (M), (N) and (P) are True
+ANSWER: A
+EXPLAIN: (M) is a conditional that's vacuously true whenever x<1 and holds whenever x≥1 (since squaring preserves ≥1), so (M) is always true (A); (N) fails at x=0 (0≥1 is false), and (P) fails at x=0.5 (neither 0.5≥1 nor 0.25≥1 holds).
+
+Q40. A graph G has vertices a,b,c,d,e,f,g,h and edges a-b, a-c, a-d, b-c, c-e, d-f, d-g, e-f, e-g, f-g, g-h. What is the order of vertices traversed by the Breadth First Search algorithm from vertex a? Assume that at each level, the vertices are ordered alphabetically.
+A. a, b, c, d, e, f, g, h
+B. a, b, c, e, g, h, d, f
+C. a, b, c, e, f, g, h, d
+D. a, b, c, d, e, g, f, h
+ANSWER: A
+EXPLAIN: BFS from a visits a's neighbors alphabetically first: b, c, d; then their unvisited neighbors alphabetically: e (via c), f and g (via d); then h (via g) — giving a, b, c, d, e, f, g, h (A).
+
+Q41. A soccer tournament has 20 teams. Each team plays each other twice (first leg and second leg). How many games are there in the tournament?
+A. 40
+B. 400
+C. 380
+D. 190
+E. None of the other choices is correct
+ANSWER: C
+EXPLAIN: There are C(20,2) = 190 distinct pairings, and each pairing plays twice, giving 380 games (C).
+
+Q42. Consider the functions from Z x Z → Z given by
+
+f(m, n) = m+2n
+g(m, n) = 2m+2n+1
+h(m, n) = m-n
+
+Which functions are onto?
+A. f and h
+B. None of the other choices is correct
+C. Only f
+D. g and h
+E. Only g
+ANSWER: A
+EXPLAIN: f(m,n)=m+2n reaches any target by fixing n=0, and h(m,n)=m-n reaches any target by fixing n=0, so both are onto (A); g(m,n)=2(m+n)+1 is always odd, so it can never hit an even integer and is not onto.
+
+Q43. Let A = {0,2,4,6,8,10}, B = {1,2,3,4,5,6}, C = {1,2,3,4,5,7,8,9}.
+Find (A ∪ B) ∩ C.
+A. {0,1,2,3,4,5,6}
+B. {1,2,3,4,5}
+C. {1,2,3,4,5,6,8}
+D. {1,2,3,4,5,8}
+ANSWER: D
+EXPLAIN: A ∪ B = {0,1,2,3,4,5,6,8,10}; intersecting with C keeps only the shared elements {1,2,3,4,5,8} (D), dropping 0, 6 and 10 which aren't in C.
+
+Q44. Let G be a simple graph. The complementary graph of G is the graph G' having the same set of vertices, and there is an edge connecting u and v in G' if and only if there is no edge connecting u and v in G.
+
+If G has 10 vertices and 20 edges, how many edges does G' have?
+A. 25
+B. 20
+C. 70
+D. 45
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: A simple graph on 10 vertices has at most C(10,2)=45 possible edges; the complement has exactly the edges G is missing, 45-20=25 (A).
+
+Q45. Which propositions are tautology?
+
+(i) ¬(p → q) ⊕ p
+(ii) ¬(p → q) → p
+A. (ii)
+B. (i) and (ii)
+C. None of the other choices is correct
+D. (i)
+ANSWER: A
+EXPLAIN: ¬(p→q)→p is true in all four rows of its truth table, making it a tautology (A); ¬(p→q)⊕p comes out false when p and q are both true, so it isn't a tautology.
+
+Q46. Which integer is congruent to 5 mod 17?
+A. -29
+B. 80
+C. -122
+D. 103
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: -29 = 17·(-2) + 5, so -29 ≡ 5 (mod 17) (A); the other options leave a different remainder when divided by 17.
+
+Q47. Let P(x) be the statement "x has a computer",
+    Q(x) be the statement "x can connect to the Internet".
+where x represents a student in the school.
+
+Translate the sentence into a logical expression.
+
+"No student at your school has a computer but can not connect to the Internet"
+
+(i) ∀x(P(x) ∧ ¬Q(x))
+(ii) ∀x(P(x) ∨ ¬Q(x))
+(iii) ∃x(P(x) ∧ ¬Q(x))
+(iv) ∃x(P(x) ∨ ¬Q(x))
+(v) ∀x(P(x) → Q(x))
+A. ∀x(P(x) → Q(x))
+B. ∃x(P(x) ∨ ¬Q(x))
+C. ∃x(P(x) ∧ ¬Q(x))
+D. ∀x(P(x) ∨ ¬Q(x))
+E. ∀x(P(x) ∧ ¬Q(x))
+ANSWER: A
+EXPLAIN: "No student has a computer but can't connect to the Internet" negates ∃x(P(x)∧¬Q(x)), and ¬∃x(P(x)∧¬Q(x)) is logically equivalent to ∀x(P(x)→Q(x)) (A); the other options either use the wrong quantifier or keep the wrong connective.
+
+Q48. Find the composite function (f ∘ g)(x) = f(g(x)) given that f(x) = 2x and g(x) = x².
+(i) 2x²
+(ii) x²
+(iii) 4x²
+(iv) 3x²
+A. (iii)
+B. (ii)
+C. (i)
+D. None of the other choices is correct
+E. (iv)
+ANSWER: C
+EXPLAIN: Substituting g(x) into f gives f(x²) = 2·x² = 2x² (C); the other options either skip the substitution or double an extra factor.

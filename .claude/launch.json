@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prototype-static-server",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m", "http.server", "8934",
+        "--directory", "C:\\Users\\hnanh\\AppData\\Local\\Temp\\claude\\C--Users-hnanh-Thu-work-Web-practice-test\\4bb464aa-a12d-4a42-afba-43bcc3859f96\\scratchpad"
+      ],
+      "port": 8934
+    }
+  ]
+}

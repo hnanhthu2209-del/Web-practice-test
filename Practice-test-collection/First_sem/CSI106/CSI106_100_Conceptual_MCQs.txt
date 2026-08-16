@@ -1,0 +1,801 @@
+[SUBJECT: CSI106]
+
+Q1. What best explains why the von Neumann architecture is often described as having a "bottleneck"?
+A. The CPU and memory share a single bus, so instruction and data transfers compete for the same channel, limiting overall throughput
+B. The CPU has too few registers to hold data
+C. ROM cannot be modified after manufacturing
+D. Input/output devices are slower than the CPU
+ANSWER: A
+EXPLAIN: "Nút thắt cổ chai" (bottleneck) của kiến trúc von Neumann xảy ra vì CPU và bộ nhớ dùng chung một đường truyền (bus) duy nhất, nên lệnh và dữ liệu phải "chen nhau" đi qua cùng một kênh, làm giảm tốc độ xử lý tổng thể (A).
+
+Q2. What fundamentally distinguishes a Universal Turing Machine from a special-purpose Turing Machine?
+A. It reads a program's instructions from the tape as input, so it can execute any algorithm rather than one fixed task
+B. It uses a longer tape
+C. It can only perform arithmetic, not logic operations
+D. It does not require any input data
+ANSWER: A
+EXPLAIN: Máy Turing Vạn Năng (Universal Turing Machine) khác máy Turing chuyên dụng ở chỗ nó đọc chính các lệnh của một chương trình như là dữ liệu đầu vào, nên nó có thể thực hiện được bất kỳ thuật toán nào, chứ không chỉ làm một việc cố định (A).
+
+Q3. If a computer did NOT use the stored-program concept, how would it need to change from one task to another?
+A. Physically rewire or reconfigure the hardware for each new task
+B. Simply load a new file from disk
+C. Restart the operating system
+D. Increase the clock speed
+ANSWER: A
+EXPLAIN: Nếu không có "khái niệm chương trình lưu trữ" (stored-program concept), máy tính sẽ phải đấu nối lại phần cứng bằng tay mỗi khi muốn làm việc khác, vì chương trình không được lưu sẵn trong bộ nhớ để chỉ cần nạp lại là chạy (A).
+
+Q4. A CPU executes instructions sequentially, "except when there is a branch instruction." What best explains this exception?
+A. Branch/jump instructions can alter the normal linear program counter sequence, redirecting execution to a non-adjacent memory address
+B. Branch instructions run on a separate, slower processor
+C. Branch instructions are always executed last
+D. Branch instructions bypass the ALU entirely
+ANSWER: A
+EXPLAIN: Lệnh rẽ nhánh (branch/jump) là ngoại lệ vì nó có thể thay đổi bộ đếm chương trình (program counter) đang chạy tuần tự bình thường, khiến CPU nhảy tới một địa chỉ bộ nhớ không liền kề thay vì đi tiếp theo thứ tự (A).
+
+Q5. Why are CPU registers used instead of directly performing all ALU operations on data still sitting in RAM?
+A. Registers provide much faster access than main memory, reducing repeated slow trips to RAM during processing
+B. Registers can store more data than RAM
+C. RAM cannot be accessed by the ALU at all
+D. Registers are non-volatile, unlike RAM
+ANSWER: A
+EXPLAIN: Thanh ghi (register) được dùng vì chúng cho tốc độ truy cập nhanh hơn RAM rất nhiều, giúp giảm bớt số lần phải lấy dữ liệu chậm từ RAM trong quá trình xử lý (A).
+
+Q6. The transition from vacuum tubes (1st generation) to transistors (2nd generation) most improved computer performance primarily because transistors:
+A. Were smaller, more reliable, consumed less power, and enabled faster switching speeds
+B. Were larger and easier to manufacture
+C. Eliminated the need for a control unit
+D. Allowed computers to skip the fetch-decode-execute cycle
+ANSWER: A
+EXPLAIN: Transistor giúp cải thiện hiệu năng máy tính chủ yếu vì chúng nhỏ hơn, đáng tin cậy hơn, tiêu thụ ít điện hơn và chuyển mạch (switching) nhanh hơn so với đèn chân không (A).
+
+Q7. In the von Neumann model, both instructions and data are stored in the same memory using binary. What potential issue does this design need to carefully manage?
+A. The CPU must correctly distinguish whether a fetched binary pattern should be interpreted as an instruction or as data
+B. Memory addresses cannot be reused
+C. Only instructions can ever be stored in RAM
+D. ROM and RAM must always be the same size
+ANSWER: A
+EXPLAIN: Vì lệnh và dữ liệu cùng được lưu chung trong một bộ nhớ dưới dạng nhị phân, CPU phải xác định đúng xem một dãy bit lấy ra nên được hiểu là lệnh hay là dữ liệu — đây là vấn đề cần quản lý cẩn thận trong thiết kế này (A).
+
+Q8. Which best explains why ROM (Read-Only Memory) is typically used to store BIOS/firmware rather than RAM?
+A. ROM retains its data without power (non-volatile), which is essential for instructions needed the moment the computer is switched on
+B. ROM is faster than RAM
+C. ROM can be rewritten more easily than RAM
+D. ROM has a larger storage capacity than RAM
+ANSWER: A
+EXPLAIN: ROM được dùng để lưu BIOS/firmware vì nó giữ được dữ liệu ngay cả khi mất điện (không mất dữ liệu - non-volatile), điều cần thiết cho các lệnh phải sẵn sàng ngay khi bật máy (A).
+
+Q9. Why can each hexadecimal digit be represented by exactly 4 binary bits, with no wasted or insufficient combinations?
+A. 16 = 2⁴, so the range of values one hex digit can represent (0-15) exactly matches what 4 bits can represent
+B. Hexadecimal digits are always even numbers
+C. Hexadecimal was designed to match ASCII encoding
+D. It is a historical convention with no mathematical basis
+ANSWER: A
+EXPLAIN: Vì 16 = 2⁴, nên phạm vi giá trị mà một chữ số hex có thể biểu diễn (0 đến 15) khớp chính xác với những gì 4 bit nhị phân có thể biểu diễn, không thừa không thiếu (A).
+
+Q10. When converting from octal to hexadecimal, binary is normally used as an intermediate step. What is the main reason for this?
+A. Both octal (base 8 = 2³) and hexadecimal (base 16 = 2⁴) are related to binary through fixed-size bit groupings, making direct bit-regrouping much simpler than going through decimal
+B. Binary is the only number system computers can read directly
+C. Octal and hexadecimal are unrelated systems, so decimal must be avoided
+D. Octal digits cannot be converted to hexadecimal at all
+ANSWER: A
+EXPLAIN: Bát phân (cơ số 8 = 2³) và thập lục phân (cơ số 16 = 2⁴) đều liên hệ trực tiếp với nhị phân qua các nhóm bit cố định, nên việc gom nhóm bit lại (bit-regrouping) đơn giản hơn nhiều so với việc phải đi qua hệ thập phân (A).
+
+Q11. In a positional number system, what determines the actual "weight" or contribution of a digit to the overall value?
+A. Both the digit's face value and its position (power of the base)
+B. Only the digit's own face value
+C. Only its position in the string
+D. The number of digits in the entire number
+ANSWER: A
+EXPLAIN: Trong một hệ thống số theo vị trí (positional number system), giá trị đóng góp của một chữ số phụ thuộc vào cả giá trị của chính nó lẫn vị trí của nó (lũy thừa của cơ số) (A).
+
+Q12. When converting a decimal number to binary using repeated division by 2, why are the remainders read from bottom to top (last remainder first)?
+A. The remainders are generated starting with the least significant bit, so the last remainder calculated corresponds to the most significant bit
+B. It is simply a convention with no mathematical reason
+C. Division always produces remainders in reverse order
+D. Reading top to bottom would produce a negative number
+ANSWER: A
+EXPLAIN: Khi đổi thập phân sang nhị phân bằng cách chia liên tiếp cho 2, số dư đầu tiên tính được chính là bit có trọng số thấp nhất, còn số dư cuối cùng chính là bit có trọng số cao nhất — vì vậy phải đọc từ dưới lên trên (A).
+
+Q13. What is (1101)2 equal to in decimal, and which digit contributes the most to that value?
+A. 13; the leftmost 1 (most significant bit)
+B. 11; the rightmost 1
+C. 14; the second digit
+D. 15; all digits equally
+ANSWER: A
+EXPLAIN: (1101)2 = 1×8 + 1×4 + 0×2 + 1×1 = 13; chữ số bên trái cùng (bit có trọng số lớn nhất - MSB) đóng góp giá trị lớn nhất vào kết quả (A).
+
+Q14. A student converts decimal 45 to octal and gets (55)8. Which statement correctly verifies this conversion?
+A. It is correct: 5x8¹ + 5x8⁰ = 40 + 5 = 45
+B. It is wrong because octal digits cannot repeat
+C. It is wrong because 45 is even and octal results must be even
+D. It cannot be verified without converting to hexadecimal first
+ANSWER: A
+EXPLAIN: Kiểm tra lại: 5×8¹ + 5×8⁰ = 40 + 5 = 45, đúng như số thập phân ban đầu, nên (55)8 là kết quả chính xác (A).
+
+Q15. Why is hexadecimal often preferred by programmers over binary when reading memory addresses, even though computers only understand binary?
+A. Hexadecimal drastically shortens the representation while still converting cleanly to binary in fixed 4-bit groups, making it easier for humans to read and write
+B. Hexadecimal is a completely different system unrelated to binary
+C. Hexadecimal removes the need for an address bus
+D. Hexadecimal numbers take up less memory than binary numbers
+ANSWER: A
+EXPLAIN: Hệ thập lục phân được lập trình viên ưa dùng vì nó rút ngắn cách biểu diễn rất nhiều so với nhị phân, mà vẫn chuyển đổi gọn gàng qua từng nhóm 4 bit, giúp con người đọc và viết dễ dàng hơn (A).
+
+Q16. Binary addition follows the rule "1 + 1 = 0, carry 1." This mirrors which property of decimal addition?
+A. Just as decimal carries when a sum exceeds 9 (the highest single digit), binary carries when a sum exceeds 1 (the highest single bit value), reflecting the same base-dependent carry principle
+B. Decimal addition never produces a carry
+C. Binary addition is fundamentally different from decimal addition
+D. Carrying only happens in subtraction, not addition
+ANSWER: A
+EXPLAIN: Cũng giống như hệ thập phân "nhớ" (carry) khi tổng vượt quá 9 (chữ số lớn nhất), hệ nhị phân "nhớ" khi tổng vượt quá 1 (giá trị bit lớn nhất) — cả hai đều theo cùng một nguyên tắc nhớ phụ thuộc vào cơ số (A).
+
+Q17. Why is two's complement generally preferred over sign-and-magnitude for representing signed integers in hardware?
+A. It allows addition and subtraction to be performed with the same circuitry without special-casing the sign bit, and it has only one representation of zero
+B. It uses fewer bits overall
+C. It cannot represent negative numbers at all
+D. It requires a separate ALU for negative numbers
+ANSWER: A
+EXPLAIN: Bù hai (two's complement) được ưa chuộng hơn vì nó cho phép dùng chung một mạch để cộng và trừ mà không cần xử lý riêng bit dấu, và nó chỉ có duy nhất một cách biểu diễn số 0 (A).
+
+Q18. Why does sign-and-magnitude representation result in two different bit patterns for zero (+0 and -0)?
+A. Because the sign bit is stored separately from the magnitude bits, so setting the sign to 0 or 1 while all magnitude bits are 0 produces two distinct patterns
+B. Because zero cannot actually be represented in binary
+C. Because zero requires more bits than other numbers
+D. Because it only occurs in floating-point representation, not integers
+ANSWER: A
+EXPLAIN: Vì bit dấu được lưu tách riêng khỏi các bit độ lớn, nên khi tất cả bit độ lớn đều là 0, việc đặt bit dấu là 0 hay 1 sẽ tạo ra hai dãy bit khác nhau (+0 và -0) dù giá trị thực tế giống nhau (A).
+
+Q19. If the number of exponent bits in an IEEE-754 floating-point format is increased while the mantissa bits stay the same, what is the primary effect?
+A. The range of representable magnitudes (how large or small a number can be) increases, while precision is unaffected
+B. The precision of represented numbers increases
+C. Negative numbers can no longer be represented
+D. The sign bit becomes unnecessary
+ANSWER: A
+EXPLAIN: Nếu tăng số bit dành cho phần mũ (exponent) mà giữ nguyên số bit định trị (mantissa), phạm vi giá trị có thể biểu diễn (lớn hay nhỏ đến đâu) sẽ tăng lên, còn độ chính xác thì không đổi (A).
+
+Q20. Quantization error occurs during audio digitization mainly because:
+A. Each sampled analog value must be rounded to the nearest available discrete level, approximating the true continuous value
+B. Sound waves cannot be sampled at all
+C. Digital audio always removes high frequencies
+D. Sampling rate has no effect on audio quality
+ANSWER: A
+EXPLAIN: Lỗi lượng tử hóa (quantization error) xảy ra vì mỗi giá trị mẫu (sample) lấy từ tín hiệu tương tự phải được làm tròn về mức rời rạc gần nhất, nên chỉ là giá trị gần đúng chứ không hoàn toàn chính xác (A).
+
+Q21. Why does a vector image scale to any size without losing quality, while a raster image becomes blocky when enlarged?
+A. Vector images store mathematical formulas describing shapes that can be recalculated at any size, while raster images store a fixed grid of pixels that must be stretched when enlarged
+B. Vector images always use more storage space, which prevents quality loss
+C. Raster images cannot be displayed on modern screens
+D. Vector images are only used for text, not graphics
+ANSWER: A
+EXPLAIN: Ảnh vector lưu các công thức toán học mô tả hình dạng, nên có thể tính toán lại ở bất kỳ kích thước nào mà không mất chất lượng; còn ảnh raster lưu một lưới điểm ảnh (pixel) cố định, khi phóng to phải kéo giãn nên bị vỡ hình (A).
+
+Q22. What is the key functional difference between a logical shift and an arithmetic right shift on a signed binary number?
+A. An arithmetic right shift preserves the sign bit (MSB) to maintain a negative number's correct sign, while a logical shift always inserts 0s regardless of sign
+B. They produce identical results in all cases
+C. A logical shift can only be applied to unsigned numbers
+D. An arithmetic shift can only move bits to the left
+ANSWER: A
+EXPLAIN: Dịch phải số học (arithmetic right shift) giữ nguyên bit dấu (MSB) để đảm bảo số âm vẫn đúng dấu sau khi dịch; còn dịch logic (logical shift) luôn chèn số 0 vào bất kể dấu là gì (A).
+
+Q23. Why is XOR a useful operation for simple encryption or error detection?
+A. It outputs 1 only when the two input bits differ, is reversible (applying XOR twice with the same key restores the original value), and is sensitive to any single-bit change
+B. It always outputs 1, making patterns easy to spot
+C. It performs the same function as AND
+D. It cannot be implemented in hardware
+ANSWER: A
+EXPLAIN: Phép XOR chỉ cho ra 1 khi hai bit đầu vào khác nhau, và nó có tính "khả nghịch" (áp dụng XOR hai lần với cùng một khóa sẽ khôi phục lại giá trị gốc), đồng thời rất nhạy với chỉ một bit thay đổi — những tính chất này khiến nó hữu ích cho mã hóa đơn giản hoặc phát hiện lỗi (A).
+
+Q24. Why is Unicode generally preferred over ASCII for storing text in multilingual applications?
+A. ASCII's limited character range (7 or 8-bit) cannot represent most non-English characters, while Unicode supports a much larger set of characters covering virtually all world languages
+B. Unicode uses fewer bits per character than ASCII
+C. ASCII cannot represent numbers
+D. Unicode and ASCII are functionally identical
+ANSWER: A
+EXPLAIN: Unicode được ưa chuộng hơn ASCII cho các ứng dụng đa ngôn ngữ vì phạm vi ký tự giới hạn của ASCII (7 hoặc 8-bit) không đủ để biểu diễn hầu hết ký tự ngoài tiếng Anh, trong khi Unicode hỗ trợ một tập ký tự lớn hơn nhiều, bao phủ gần như mọi ngôn ngữ trên thế giới (A).
+
+Q25. If a video's frame rate (FPS) increases while resolution stays constant, what is the most direct tradeoff?
+A. Motion appears smoother, but more data must be stored/transmitted per second, generally increasing file size or required bitrate
+B. The video becomes lower quality overall
+C. Colors become less accurate
+D. The audio must be re-recorded
+ANSWER: A
+EXPLAIN: Khi tốc độ khung hình (FPS) tăng mà độ phân giải giữ nguyên, chuyển động trông mượt hơn, nhưng lượng dữ liệu cần lưu/truyền mỗi giây cũng tăng lên, thường làm tăng kích thước tệp hoặc bitrate cần thiết (A).
+
+Q26. Why is TCP considered more reliable than UDP, even though it is generally slower?
+A. TCP is connection-oriented and provides acknowledgments, retransmission of lost packets, and flow/congestion control, whereas UDP sends data with no delivery guarantee
+B. TCP uses a larger IP address space
+C. UDP cannot be used on the Internet
+D. TCP does not use port numbers
+ANSWER: A
+EXPLAIN: TCP đáng tin cậy hơn UDP vì nó là giao thức hướng kết nối (connection-oriented), có xác nhận (acknowledgment), gửi lại các gói bị mất, và kiểm soát luồng/tắc nghẽn; còn UDP gửi dữ liệu mà không đảm bảo sẽ đến nơi (A).
+
+Q27. Why is DNS essential for making the Internet practical for everyday human use?
+A. Computers route traffic using numeric IP addresses, and DNS lets users use memorable domain names instead of memorizing those numbers
+B. DNS encrypts all Internet traffic
+C. DNS replaces the need for a transport layer
+D. DNS only works for email, not web browsing
+ANSWER: A
+EXPLAIN: Máy tính định tuyến dữ liệu bằng địa chỉ IP dạng số, còn DNS cho phép con người dùng tên miền dễ nhớ thay vì phải nhớ những dãy số đó — đây là lý do DNS giúp Internet dễ sử dụng với người thường (A).
+
+Q28. In the client-server paradigm, why can a single server become a bottleneck as the number of clients increases, in a way that a peer-to-peer network typically avoids?
+A. All client requests must be processed by that one central server, whereas in peer-to-peer, resources and workload are distributed across many participating peers
+B. Servers cannot use TCP
+C. Clients in a client-server model never send requests
+D. Peer-to-peer networks do not use the Internet
+ANSWER: A
+EXPLAIN: Trong mô hình client-server, mọi yêu cầu từ client đều phải được một server trung tâm xử lý, nên server đó dễ trở thành điểm nghẽn khi số lượng client tăng lên; còn trong mạng ngang hàng (peer-to-peer), tài nguyên và khối lượng công việc được phân tán ra nhiều máy tham gia (A).
+
+Q29. If a packet is lost during transmission and must be automatically retransmitted for reliable delivery, which layer is primarily responsible for handling this?
+A. Transport layer
+B. Physical layer
+C. Data-link layer
+D. Application layer
+ANSWER: A
+EXPLAIN: Tầng giao vận (transport layer, ví dụ TCP) chịu trách nhiệm đảm bảo truyền dữ liệu tin cậy, bao gồm việc tự động gửi lại gói tin bị mất (A).
+
+Q30. What is the main purpose of a port number in network communication?
+A. To uniquely identify a specific application/process on a host, so multiple network applications can run simultaneously without confusion
+B. To identify a physical network cable
+C. To encrypt data during transmission
+D. To determine the physical location of a server
+ANSWER: A
+EXPLAIN: Số cổng (port number) dùng để xác định duy nhất một ứng dụng/tiến trình cụ thể trên một máy, nhờ đó nhiều ứng dụng mạng có thể chạy đồng thời mà không bị lẫn lộn (A).
+
+Q31. Why did IPv6 introduce 128-bit addresses instead of continuing to use IPv4's 32-bit addresses?
+A. To vastly expand the number of available unique addresses, since IPv4's roughly 4.3 billion addresses became insufficient for the growing number of Internet-connected devices
+B. To make addresses easier to memorize
+C. To eliminate the need for subnetting
+D. Because 32-bit numbers cannot be processed by modern CPUs
+ANSWER: A
+EXPLAIN: IPv6 dùng địa chỉ 128-bit để mở rộng rất nhiều số lượng địa chỉ khả dụng, vì khoảng 4,3 tỷ địa chỉ của IPv4 không còn đủ cho số lượng thiết bị kết nối Internet ngày càng tăng (A).
+
+Q32. As data moves down through the layers of the TCP/IP model (from application to physical), why is each layer's data wrapped with an additional header?
+A. Each layer adds its own header containing control information needed for that layer's specific function, encapsulating the data received from the layer above
+B. To compress the data for faster transmission
+C. Headers are only added at the physical layer
+D. To convert the data into a different number system
+ANSWER: A
+EXPLAIN: Mỗi tầng trong mô hình TCP/IP thêm phần header riêng chứa thông tin điều khiển cần thiết cho chức năng của tầng đó, "đóng gói" (encapsulate) dữ liệu nhận được từ tầng phía trên (A).
+
+Q33. What is the fundamental difference between wired Ethernet and Wi-Fi (Wireless Ethernet, IEEE 802.11) at the physical/data-link level?
+A. Wi-Fi transmits data using radio waves through open air rather than a physical cable, introducing challenges such as interference and a shared collision domain that wired connections handle differently
+B. Wi-Fi cannot use the TCP/IP protocol suite
+C. Ethernet cannot support multiple devices on the same network
+D. Wi-Fi only operates at the application layer
+ANSWER: A
+EXPLAIN: Khác biệt cơ bản là Wi-Fi truyền dữ liệu bằng sóng radio qua không khí thay vì dây cáp vật lý, dẫn tới các thách thức như nhiễu tín hiệu và vùng đụng độ (collision domain) dùng chung mà mạng dây xử lý theo cách khác (A).
+
+Q34. Why can a time-sharing operating system create the illusion that multiple users are simultaneously running programs on a single CPU?
+A. The OS divides CPU time into small time slices and rapidly switches between processes, making any switching delay imperceptible to human users
+B. Each user actually has a dedicated separate CPU behind the scenes
+C. Time-sharing systems only support one user at a time
+D. The CPU physically splits into multiple smaller CPUs
+ANSWER: A
+EXPLAIN: Hệ điều hành chia sẻ thời gian (time-sharing) chia thời gian CPU thành các lát nhỏ (time slice) và chuyển đổi rất nhanh giữa các tiến trình, khiến độ trễ chuyển đổi này nhỏ đến mức con người không nhận ra, tạo cảm giác nhiều người dùng chạy cùng lúc (A).
+
+Q35. Under multiprogramming, what specific CPU-related benefit results from keeping multiple programs in memory at once?
+A. When one program is waiting for I/O, the CPU can switch to executing another ready program already in memory, avoiding idle CPU time
+B. Programs run faster individually due to parallel execution
+C. It eliminates the need for a process manager
+D. It removes the need for virtual memory entirely
+ANSWER: A
+EXPLAIN: Trong đa chương trình (multiprogramming), khi một chương trình đang chờ vào/ra (I/O), CPU có thể chuyển sang chạy một chương trình khác đã sẵn sàng trong bộ nhớ, tránh để CPU rảnh rỗi vô ích (A).
+
+Q36. What is the fundamental difference between a "program" and a "process"?
+A. A program is a static, passive set of instructions stored on disk, while a process is that program actively executing in memory with its own runtime state
+B. They are exactly the same thing with different names
+C. A process is stored permanently, while a program only exists temporarily
+D. A program can only run once, while a process can run multiple times
+ANSWER: A
+EXPLAIN: Chương trình (program) là một tập lệnh tĩnh, thụ động được lưu trên đĩa; còn tiến trình (process) chính là chương trình đó đang được thực thi trong bộ nhớ, có trạng thái chạy (runtime state) riêng của nó (A).
+
+Q37. In demand paging, what specifically triggers a "page fault"?
+A. A process requesting access to a page that has not yet been loaded into physical memory, requiring the OS to fetch it from disk
+B. The CPU attempting to execute an invalid instruction
+C. Two processes requesting the same page at the same time
+D. A page being deleted from the hard disk
+ANSWER: A
+EXPLAIN: "Lỗi trang" (page fault) xảy ra khi một tiến trình cố truy cập vào một trang (page) chưa được nạp vào bộ nhớ vật lý, buộc hệ điều hành phải lấy trang đó từ đĩa lên (A).
+
+Q38. How does virtual memory allow a program larger than the available physical RAM to run successfully?
+A. It uses secondary storage (disk) as an extension of RAM, loading only the needed portions (pages or segments) into memory at any given time
+B. It compresses the program to fit entirely in RAM
+C. It automatically deletes unused parts of the program
+D. It increases the actual physical RAM capacity
+ANSWER: A
+EXPLAIN: Bộ nhớ ảo (virtual memory) dùng bộ nhớ phụ (đĩa) như một phần mở rộng của RAM, chỉ nạp những phần cần thiết (trang hoặc đoạn) vào bộ nhớ tại mỗi thời điểm, nhờ đó chương trình lớn hơn RAM thực tế vẫn chạy được (A).
+
+Q39. What is the key difference between deadlock and starvation as resource-allocation problems?
+A. Deadlock involves multiple processes mutually and indefinitely blocking each other (circular waiting), while starvation is a single process being perpetually denied resources it needs
+B. They are two names for the same exact problem
+C. Deadlock only happens with a single process
+D. Starvation can only occur in batch systems
+ANSWER: A
+EXPLAIN: Bế tắc (deadlock) là khi nhiều tiến trình chặn lẫn nhau vô thời hạn theo kiểu vòng tròn (circular waiting); còn đói tài nguyên (starvation) là khi một tiến trình duy nhất liên tục bị từ chối cấp tài nguyên mà nó cần (A).
+
+Q40. Which memory management technique divides physical memory into fixed-size frames and logical memory into equal-sized pages to avoid needing contiguous allocation?
+A. Paging
+B. Partitioning
+C. Segmentation
+D. Direct hashing
+ANSWER: A
+EXPLAIN: Phân trang (paging) chia bộ nhớ vật lý thành các khung (frame) kích thước cố định và bộ nhớ logic thành các trang (page) bằng nhau, giúp không cần cấp phát bộ nhớ liền kề (contiguous) (A).
+
+Q41. Why might a batch operating system be poorly suited for interactive applications that require immediate user input during execution?
+A. Jobs in a batch system are collected and processed as a group without interaction during execution, so there is no built-in mechanism for real-time input/output while a job is running
+B. Batch systems can only run one job total, ever
+C. Batch systems cannot use punched cards
+D. Batch systems always require a graphical user interface
+ANSWER: A
+EXPLAIN: Hệ thống xử lý theo lô (batch) gom các công việc lại và xử lý theo nhóm mà không tương tác trong lúc chạy, nên không có cơ chế sẵn để nhập/xuất dữ liệu theo thời gian thực khi công việc đang chạy — vì vậy không phù hợp với ứng dụng tương tác (A).
+
+Q42. Why must the steps of a well-formed algorithm be unambiguous and the algorithm itself finite?
+A. So the sequence of operations can be executed reliably by a machine (or person) without needing further interpretation, and will terminate with a result rather than running forever
+B. So the algorithm can be memorized more easily
+C. Because all algorithms must use decision constructs
+D. Because unambiguous steps use less memory
+ANSWER: A
+EXPLAIN: Các bước của một giải thuật (algorithm) tốt phải rõ ràng và hữu hạn để máy (hoặc con người) có thể thực hiện đúng mà không cần suy diễn thêm, và để đảm bảo nó sẽ dừng lại với một kết quả thay vì chạy mãi mãi (A).
+
+Q43. Which of the three basic algorithmic constructs allows execution to follow different paths depending on a condition?
+A. Decision (selection)
+B. Sequence
+C. Repetition
+D. Translation
+ANSWER: A
+EXPLAIN: Cấu trúc rẽ nhánh/lựa chọn (decision/selection) cho phép chương trình đi theo các hướng khác nhau tùy vào điều kiện, khác với tuần tự (sequence, chạy lần lượt) hay lặp (repetition, lặp lại) (A).
+
+Q44. Why is binary search significantly faster than linear search on large, sorted datasets?
+A. Binary search eliminates roughly half of the remaining search space with each comparison (O(log n)), while linear search checks elements one at a time from the start (O(n))
+B. Binary search checks every element but does so faster per check
+C. Linear search cannot be used on numeric data
+D. Binary search does not require any comparisons
+ANSWER: A
+EXPLAIN: Tìm kiếm nhị phân nhanh hơn nhiều vì mỗi lần so sánh nó loại bỏ khoảng một nửa phạm vi tìm kiếm còn lại (độ phức tạp O(log n)), trong khi tìm kiếm tuần tự phải kiểm tra từng phần tử một từ đầu (O(n)) (A).
+
+Q45. Why must a list be sorted before binary search can produce correct results?
+A. Binary search relies on comparing the middle element and eliminating one half of the list based on ordering; on an unsorted list, this elimination logic no longer guarantees the target isn't in the discarded half
+B. Sorting is not actually required for binary search to work
+C. Sorting increases the number of comparisons needed
+D. Binary search only works on lists of even length
+ANSWER: A
+EXPLAIN: Tìm kiếm nhị phân dựa vào việc so sánh phần tử ở giữa rồi loại bỏ một nửa danh sách dựa trên thứ tự sắp xếp; nếu danh sách chưa sắp xếp, việc loại bỏ này không còn đảm bảo là phần tử cần tìm không nằm trong nửa bị loại (A).
+
+Q46. Bubble sort and selection sort are both generally O(n²) in the worst case, but bubble sort is often considered less efficient in practice because:
+A. Bubble sort typically performs more swaps overall, repeatedly swapping adjacent out-of-order pairs across multiple passes, while selection sort performs at most one swap per pass
+B. Selection sort cannot handle duplicate values
+C. Bubble sort requires a sorted input to begin with
+D. Selection sort always uses recursion, making it faster
+ANSWER: A
+EXPLAIN: Sắp xếp nổi bọt (bubble sort) thường thực hiện nhiều lần hoán đổi (swap) hơn, vì nó liên tục đổi chỗ các cặp phần tử liền kề bị sai thứ tự qua nhiều lượt; còn sắp xếp chọn (selection sort) chỉ hoán đổi tối đa một lần mỗi lượt (A).
+
+Q47. Why do programmers commonly write pseudocode before implementing an algorithm in a specific programming language?
+A. It allows the algorithm's logic to be planned and communicated in a readable, language-independent way before dealing with a specific language's syntax
+B. Pseudocode can be directly executed by any compiler
+C. Pseudocode is required by law for all software projects
+D. It eliminates the need for testing later
+ANSWER: A
+EXPLAIN: Mã giả (pseudocode) giúp lập kế hoạch và trao đổi logic của giải thuật theo cách dễ đọc, không phụ thuộc vào ngôn ngữ lập trình cụ thể, trước khi phải lo tới cú pháp của một ngôn ngữ nào đó (A).
+
+Q48. When finding the maximum value in a list, why does the algorithm typically initialize a variable with the first element before the main loop begins?
+A. To provide a starting baseline for comparison, so each subsequent element can be compared against the current maximum and update it if a larger value is found
+B. To reduce the total number of list elements needed
+C. Because the first element is always the maximum
+D. To avoid using any comparison operators
+ANSWER: A
+EXPLAIN: Việc khởi tạo biến bằng phần tử đầu tiên tạo ra một mốc so sánh ban đầu, để mỗi phần tử tiếp theo có thể được so sánh với giá trị lớn nhất hiện tại và cập nhật nếu tìm thấy giá trị lớn hơn (A).
+
+Q49. What is the primary purpose of using flowcharts or UML diagrams when designing an algorithm or system?
+A. To visually represent the logic or structure of a process/system in a standardized way, improving communication and design verification before implementation
+B. To make the algorithm run faster
+C. To replace the need for pseudocode entirely
+D. To directly generate machine code
+ANSWER: A
+EXPLAIN: Sơ đồ khối (flowchart) hay biểu đồ UML giúp thể hiện logic hoặc cấu trúc của một quy trình/hệ thống một cách trực quan, theo chuẩn thống nhất, giúp trao đổi và kiểm tra thiết kế dễ dàng hơn trước khi bắt tay vào lập trình (A).
+
+Q50. Why can't a CPU directly execute a program written in a high-level language like Python or C?
+A. The CPU only understands machine language (binary instructions specific to its architecture), so high-level source code must first be translated into machine code
+B. High-level languages are too slow for CPUs to process
+C. High-level languages do not use variables
+D. CPUs can execute high-level code directly without translation
+ANSWER: A
+EXPLAIN: CPU chỉ hiểu được ngôn ngữ máy (các lệnh nhị phân riêng cho từng kiến trúc), nên mã nguồn viết bằng ngôn ngữ bậc cao như Python hay C phải được dịch sang mã máy trước khi chạy được (A).
+
+Q51. What is the main tradeoff between using a compiler versus an interpreter to translate a program?
+A. A compiler translates the entire program before execution (errors are caught upfront, but there's an extra compile step), while an interpreter translates and executes line-by-line (immediate execution and easier debugging, but generally slower overall runtime)
+B. Compilers cannot detect any errors, while interpreters catch all errors before running
+C. Interpreters always produce faster-running programs than compilers
+D. Compilers can only be used with assembly language
+ANSWER: A
+EXPLAIN: Trình biên dịch (compiler) dịch toàn bộ chương trình trước khi chạy (phát hiện lỗi ngay từ đầu, nhưng tốn thêm bước biên dịch); còn trình thông dịch (interpreter) dịch và chạy từng dòng một (chạy ngay, dễ gỡ lỗi hơn, nhưng thường chạy chậm hơn về tổng thể) (A).
+
+Q52. In the translation process, why must lexical analysis occur before syntax analysis?
+A. The lexical analyzer first breaks raw source code into meaningful tokens, which the syntax analyzer then needs as structured input to check grammatical correctness
+B. Syntax analysis is optional and rarely used
+C. Lexical analysis generates the final machine code directly
+D. Syntax analysis must always run before any tokens exist
+ANSWER: A
+EXPLAIN: Bộ phân tích từ vựng (lexical analyzer) phải chạy trước để tách mã nguồn thô thành các token có ý nghĩa, và bộ phân tích cú pháp (syntax analyzer) cần những token đã có cấu trúc này làm đầu vào để kiểm tra tính đúng đắn về ngữ pháp (A).
+
+Q53. If a program is grammatically correct but assigns a value of the wrong data type to a variable (a type mismatch), which phase of translation would typically catch this error?
+A. Semantic analysis
+B. Lexical analysis
+C. Syntax analysis
+D. Code generation
+ANSWER: A
+EXPLAIN: Lỗi sai kiểu dữ liệu (type mismatch) dù câu lệnh đúng ngữ pháp sẽ được phát hiện ở giai đoạn phân tích ngữ nghĩa (semantic analysis), vì đây là bước kiểm tra ý nghĩa chứ không chỉ cấu trúc câu (A).
+
+Q54. Why is assembly language considered "low-level" even though it uses readable mnemonics (like ADD, MOV) instead of pure binary?
+A. Assembly instructions correspond closely to a specific CPU architecture's actual machine instructions, making it hardware-dependent and non-portable, unlike high-level languages
+B. Assembly language cannot be translated into machine code
+C. Assembly language is only used for writing operating systems
+D. Assembly language does not require a translator
+ANSWER: A
+EXPLAIN: Hợp ngữ (assembly) vẫn được coi là ngôn ngữ "bậc thấp" vì các lệnh của nó gắn chặt với tập lệnh máy thực tế của một kiến trúc CPU cụ thể, khiến nó phụ thuộc phần cứng và không thể mang sang máy khác dễ dàng như ngôn ngữ bậc cao (A).
+
+Q55. The functional programming paradigm tends to avoid changing shared program state. What is a practical benefit of this compared to typical procedural programming?
+A. Functions with no side effects (same input always produces the same output) can be easier to reason about, test, and potentially run in parallel
+B. Functional programs always run faster than procedural ones
+C. Functional programming eliminates the need for input data
+D. Functional programs cannot use variables at all
+ANSWER: A
+EXPLAIN: Các hàm không có tác dụng phụ (side effect) — tức cùng một đầu vào luôn cho cùng một đầu ra — sẽ dễ suy luận, dễ kiểm thử hơn, và có tiềm năng chạy song song được, đây là lợi ích thực tế của lập trình hàm (A).
+
+Q56. Why can declarative programming (such as SQL) simplify certain tasks compared to procedural programming?
+A. The programmer specifies the desired result, and the underlying system determines how to achieve it, reducing the need to manually write step-by-step control logic
+B. Declarative languages cannot express complex logic
+C. Declarative programs always run without a translator
+D. Declarative languages only work with numeric data
+ANSWER: A
+EXPLAIN: Lập trình khai báo (declarative, ví dụ SQL) đơn giản hóa công việc vì lập trình viên chỉ cần nêu ra kết quả mong muốn, còn hệ thống bên dưới tự quyết định cách thực hiện, giảm bớt việc phải viết logic điều khiển từng bước một (A).
+
+Q57. Why is object-oriented programming often preferred for large, complex systems compared to purely procedural programming?
+A. It bundles data and the operations on that data into objects, promoting modularity, reusability (through inheritance), and easier long-term maintenance
+B. It requires fewer lines of code in every situation
+C. It eliminates the need for a compiler or interpreter
+D. It can only be used for web development
+ANSWER: A
+EXPLAIN: Lập trình hướng đối tượng gộp dữ liệu và các thao tác trên dữ liệu đó vào chung một đối tượng, giúp tăng tính module hóa, khả năng tái sử dụng (qua kế thừa - inheritance), và dễ bảo trì lâu dài hơn — phù hợp cho hệ thống lớn, phức tạp (A).
+
+Q58. Why is the waterfall model considered risky for projects with unclear or frequently evolving requirements?
+A. Each phase must be fully completed before the next begins, so requirement changes discovered late are costly and disruptive to accommodate, unlike more iterative models
+B. It allows requirements to change at any phase without cost
+C. It skips the testing phase entirely
+D. It requires no initial planning phase
+ANSWER: A
+EXPLAIN: Mô hình thác nước (waterfall) rủi ro với các dự án có yêu cầu chưa rõ ràng vì mỗi giai đoạn phải hoàn thành xong hết mới được chuyển sang giai đoạn tiếp theo, nên nếu phát hiện cần thay đổi yêu cầu muộn thì sẽ rất tốn kém và gây xáo trộn, khác với các mô hình lặp (iterative) (A).
+
+Q59. How does the incremental model reduce project risk compared to the waterfall model?
+A. It delivers the system in smaller functional portions across multiple iterations, allowing early feedback and course correction rather than waiting until the entire system is complete
+B. It removes the need for any testing
+C. It only produces documentation, not working software
+D. It requires the entire system to be designed before any coding begins
+ANSWER: A
+EXPLAIN: Mô hình tăng dần (incremental) giảm rủi ro dự án vì nó giao phần mềm theo từng phần nhỏ qua nhiều đợt (iteration), cho phép nhận phản hồi sớm và điều chỉnh kịp thời thay vì phải chờ đến khi toàn bộ hệ thống hoàn tất (A).
+
+Q60. Why is the analysis phase in the SDLC considered critical to a project's overall success?
+A. It establishes what the system must do (requirements), which all later phases (design, implementation, testing) depend on; errors here are typically the most costly to fix if found late
+B. It is the only phase that involves writing code
+C. It occurs after the software has already been deployed
+D. It focuses only on hardware specifications
+ANSWER: A
+EXPLAIN: Giai đoạn phân tích quan trọng vì nó xác định hệ thống cần làm gì (yêu cầu - requirements), là nền tảng cho tất cả các giai đoạn sau (thiết kế, lập trình, kiểm thử); nếu lỗi ở đây bị phát hiện muộn thì thường tốn kém nhất để sửa (A).
+
+Q61. In object-oriented design, compared to procedure-oriented design, what is the primary organizing unit of the overall system?
+A. Objects/classes that bundle related data and behavior together, rather than separate functions connected by data flow (as in structure charts)
+B. Independent functions with no shared data
+C. Flat files with no internal structure
+D. Individual machine instructions
+ANSWER: A
+EXPLAIN: Trong thiết kế hướng đối tượng, đơn vị tổ chức chính của hệ thống là các đối tượng/lớp (object/class) gộp chung dữ liệu và hành vi liên quan, khác với thiết kế hướng thủ tục vốn dùng các hàm riêng lẻ kết nối qua luồng dữ liệu (A).
+
+Q62. Why is the testing & integration phase considered distinct from the implementation phase in SDLC?
+A. Implementation focuses on writing code based on the design, while testing focuses on verifying that the implemented code meets requirements and works correctly once components are combined
+B. They are always performed by the same person at the same time
+C. Testing occurs before any code is written
+D. Implementation cannot begin until testing is finished
+ANSWER: A
+EXPLAIN: Giai đoạn lập trình (implementation) tập trung vào việc viết code dựa trên thiết kế, còn giai đoạn kiểm thử & tích hợp (testing & integration) tập trung vào việc kiểm tra xem code đã viết có đáp ứng yêu cầu và hoạt động đúng khi các thành phần được ghép lại hay không — đây là lý do hai giai đoạn được tách biệt (A).
+
+Q63. Why might software require updates during the maintenance phase even if no bugs are ever found?
+A. To accommodate evolving requirements, changing user needs, new hardware/OS environments, or necessary security updates
+B. Maintenance is only needed to fix defects, never anything else
+C. Maintenance only involves rewriting the original design documents
+D. Software never needs to change once released
+ANSWER: A
+EXPLAIN: Phần mềm có thể cần cập nhật trong giai đoạn bảo trì dù không có lỗi nào, vì nhu cầu người dùng thay đổi, yêu cầu mới xuất hiện, môi trường phần cứng/hệ điều hành thay đổi, hoặc cần cập nhật bảo mật (A).
+
+Q64. What is a key difference in how testing is approached between procedure-oriented and object-oriented systems?
+A. Procedure-oriented testing focuses on verifying individual functions/modules in isolation, while object-oriented testing must also verify interactions and dependencies between objects/classes
+B. Object-oriented systems never require testing
+C. Procedure-oriented testing only occurs after deployment
+D. There is no meaningful difference between the two approaches
+ANSWER: A
+EXPLAIN: Kiểm thử hệ thống hướng thủ tục tập trung vào việc kiểm tra từng hàm/module riêng lẻ; còn kiểm thử hệ thống hướng đối tượng còn phải kiểm tra cả sự tương tác và phụ thuộc giữa các đối tượng/lớp với nhau, phức tạp hơn (A).
+
+Q65. Why is a feasibility study during the planning phase considered essential before a software project begins?
+A. It assesses whether the project is technically, financially, and operationally achievable, helping avoid wasted resources on an infeasible or unprofitable project
+B. It guarantees the software will have no bugs
+C. It replaces the need for a design phase
+D. It is only relevant for hardware projects, not software
+ANSWER: A
+EXPLAIN: Nghiên cứu khả thi (feasibility study) đánh giá xem dự án có khả thi về mặt kỹ thuật, tài chính và vận hành hay không, giúp tránh lãng phí nguồn lực vào một dự án không khả thi hoặc không sinh lời (A).
+
+Q66. Why can arrays support O(1) constant-time access to any element by index, while linked lists typically require O(n) time to reach an arbitrary element?
+A. Array elements are stored in contiguous memory, so an element's address can be calculated directly from its index, while linked list nodes are scattered in memory and can only be reached by following pointers sequentially from the head
+B. Arrays are always smaller in size than linked lists
+C. Linked lists cannot store more than a few elements
+D. Arrays use pointers, while linked lists use direct indexing
+ANSWER: A
+EXPLAIN: Mảng (array) lưu các phần tử liền kề nhau trong bộ nhớ, nên địa chỉ của một phần tử có thể tính trực tiếp từ chỉ số (index) của nó — truy cập O(1); còn danh sách liên kết có các node nằm rải rác, chỉ có thể tới được bằng cách đi theo con trỏ lần lượt từ đầu danh sách — mất O(n) (A).
+
+Q67. Why is inserting or deleting an element generally faster in a linked list than in an array (excluding operations at the very end of an array)?
+A. Inserting/deleting in the middle of an array requires shifting all subsequent elements to keep them contiguous, while a linked list only needs to update a few pointers, without moving other elements
+B. Linked lists do not need to maintain any references between elements
+C. Arrays cannot be modified after creation under any circumstances
+D. Linked lists always have unlimited free memory
+ANSWER: A
+EXPLAIN: Thêm/xóa phần tử ở giữa mảng đòi hỏi phải dịch chuyển tất cả phần tử phía sau để giữ chúng liền kề nhau; còn với danh sách liên kết chỉ cần cập nhật vài con trỏ, không cần di chuyển các phần tử khác — vì vậy nhanh hơn (A).
+
+Q68. What key property distinguishes a Record from an Array?
+A. A record groups fields that can be of DIFFERENT data types under one structure, while an array stores elements that must all be of the SAME data type
+B. A record can only store one field, while an array stores many
+C. Arrays cannot be indexed by position
+D. Records cannot be used inside other data structures
+ANSWER: A
+EXPLAIN: Bản ghi (record) gộp nhiều trường có thể thuộc các kiểu dữ liệu KHÁC NHAU vào một cấu trúc, còn mảng (array) yêu cầu tất cả các phần tử phải cùng một kiểu dữ liệu (A).
+
+Q69. Why would repeatedly calling Pop() on a stack without first checking if it is empty be a risky programming practice?
+A. It can cause an "underflow" error, attempting to remove an element from an already empty stack, which is invalid/undefined behavior
+B. Pop() always returns 0 when the stack is empty, causing silent errors
+C. Pop() automatically refills the stack when empty
+D. It will convert the stack into a queue
+ANSWER: A
+EXPLAIN: Liên tục gọi Pop() mà không kiểm tra ngăn xếp có rỗng hay không có thể gây ra lỗi "underflow" — cố lấy phần tử ra khỏi một ngăn xếp đã rỗng, đây là hành vi không hợp lệ/không xác định (A).
+
+Q70. Why does a queue typically require tracking two separate references (front and rear) instead of just one?
+A. Because insertion (enqueue) happens at the rear while removal (dequeue) happens at the front, so the queue must independently track both ends to maintain correct FIFO order
+B. Because queues can only hold two elements at a time
+C. Because queues are implemented only with arrays, never linked lists
+D. Because front and rear always point to the same element
+ANSWER: A
+EXPLAIN: Vì việc thêm vào (enqueue) diễn ra ở cuối hàng đợi trong khi việc lấy ra (dequeue) diễn ra ở đầu hàng đợi, nên hàng đợi cần theo dõi riêng cả hai đầu để giữ đúng thứ tự FIFO (A).
+
+Q71. Assuming a roughly balanced Binary Search Tree (BST), why is searching typically more efficient than searching a plain linked list of the same size?
+A. A balanced BST allows the search space to be roughly halved at each step by comparing against a node's key (O(log n)), while a linked list must generally be traversed sequentially (O(n))
+B. A BST always stores fewer total elements than a linked list
+C. Linked lists cannot store numeric data
+D. A BST does not require any comparisons to search
+ANSWER: A
+EXPLAIN: Với cây tìm kiếm nhị phân (BST) cân bằng, mỗi bước so sánh có thể loại bỏ khoảng một nửa không gian tìm kiếm (độ phức tạp O(log n)), trong khi danh sách liên kết thường phải duyệt tuần tự từng phần tử (O(n)) — vì vậy BST tìm nhanh hơn (A).
+
+Q72. What defines a "leaf" node within a tree data structure?
+A. A node that has no children, positioned at the end of a branch
+B. The single node at the very top of the tree with no parent
+C. Any node that has exactly two children
+D. A node that stores the smallest value in the tree
+ANSWER: A
+EXPLAIN: "Nút lá" (leaf) trong cây là nút không có con nào cả, nằm ở cuối một nhánh của cây (A).
+
+Q73. What is the fundamental structural difference between a tree and a general graph?
+A. A tree is a special, hierarchical case of a graph with exactly one path between any two nodes and no cycles, while a general graph can contain cycles and multiple connections between nodes
+B. Trees can contain cycles, while graphs cannot
+C. Graphs can only have one root node, like trees
+D. Trees and graphs are exactly the same data structure
+ANSWER: A
+EXPLAIN: Cây (tree) là một trường hợp đặc biệt, có tính phân cấp của đồ thị (graph), chỉ có đúng một đường đi giữa hai nút bất kỳ và không có chu trình (cycle); còn đồ thị nói chung có thể chứa chu trình và nhiều kết nối giữa các nút (A).
+
+Q74. Why does a directed graph better model a one-way relationship (such as one webpage linking to another) than an undirected graph would?
+A. In a directed graph, edges have a direction, so a connection from A to B does not necessarily imply a connection from B to A, correctly capturing asymmetrical relationships; undirected edges always imply a mutual, two-way connection
+B. Directed graphs cannot represent relationships between more than two nodes
+C. Undirected graphs are always more memory-efficient
+D. Directed graphs can only represent numerical data
+ANSWER: A
+EXPLAIN: Trong đồ thị có hướng (directed graph), các cạnh có chiều, nên một liên kết từ A đến B không nhất thiết có nghĩa là có liên kết ngược từ B đến A — điều này mô tả đúng các mối quan hệ một chiều (bất đối xứng); còn cạnh vô hướng luôn ngụ ý quan hệ hai chiều (A).
+
+Q75. Why is direct/random access to a specific record impossible in a purely sequential file without an accompanying index?
+A. Records must be read strictly in the order they were stored, so accessing a specific record requires reading through all preceding records first
+B. Sequential files are always stored in RAM, not on disk
+C. Sequential files can only store one record total
+D. Sequential access is actually faster than any other access method
+ANSWER: A
+EXPLAIN: Trong tệp tuần tự (sequential file) thuần túy, các bản ghi phải được đọc đúng theo thứ tự lưu trữ, nên muốn truy cập một bản ghi cụ thể thì phải đọc qua hết các bản ghi phía trước nó — đây là lý do không thể truy cập trực tiếp/ngẫu nhiên nếu không có chỉ mục đi kèm (A).
+
+Q76. What advantage does an indexed file provide over a plain sequential file?
+A. It maintains a separate index table mapping keys to record locations, allowing faster lookups without scanning the entire file sequentially
+B. It eliminates the need to store any keys
+C. It removes the need for any file organization at all
+D. It guarantees that no two records can ever have the same key
+ANSWER: A
+EXPLAIN: Tệp có chỉ mục (indexed file) duy trì một bảng chỉ mục riêng ánh xạ từ khóa tới vị trí bản ghi, giúp tra cứu nhanh hơn mà không cần quét toàn bộ tệp theo thứ tự (A).
+
+Q77. Why can a hashed file achieve very fast direct access to records, often faster than an indexed file?
+A. A hash function computes a record's storage address directly from its key, avoiding the need to search an index table or scan records sequentially
+B. Hashed files store all records in alphabetical order
+C. Hashed files never need to handle duplicate keys
+D. Hashed files always store fewer records than indexed files
+ANSWER: A
+EXPLAIN: Tệp băm (hashed file) dùng một hàm băm để tính trực tiếp ra địa chỉ lưu trữ của bản ghi từ khóa của nó, tránh phải tìm trong bảng chỉ mục hay quét tuần tự các bản ghi — vì vậy thường nhanh hơn cả tệp có chỉ mục (A).
+
+Q78. What underlying problem does "collision resolution" in a hashed file need to solve?
+A. The situation where the hash function produces the same computed address for two different keys, meaning both records cannot occupy that single location without a resolution strategy
+B. Two different keys physically colliding during file transfer
+C. A hash function producing a different address every time for the same key
+D. Records being stored in the wrong file format
+ANSWER: A
+EXPLAIN: "Giải quyết đụng độ" (collision resolution) cần xử lý tình huống khi hàm băm tính ra cùng một địa chỉ cho hai khóa khác nhau, nghĩa là cả hai bản ghi không thể cùng chiếm một vị trí nếu không có chiến lược xử lý phù hợp (A).
+
+Q79. Why might a poorly chosen modulus in modulo-division hashing lead to more collisions?
+A. If the modulus shares common factors with many key values or the key distribution isn't uniform relative to it, many different keys can map to the same remainder (address), increasing collisions
+B. Because larger moduli always cause more collisions
+C. Modulo division hashing never produces collisions by design
+D. The modulus has no effect on the number of collisions
+ANSWER: A
+EXPLAIN: Nếu số chia (modulus) có chung ước số với nhiều giá trị khóa, hoặc phân bố khóa không đồng đều so với số chia đó, nhiều khóa khác nhau có thể cho cùng một số dư (địa chỉ), làm tăng số lần đụng độ (A).
+
+Q80. What is the main practical difference between a text file and a binary file in terms of how their contents should be interpreted?
+A. A text file stores data as human-readable character codes (like ASCII/Unicode) that can be opened directly, while a binary file stores raw encoded data meant for specific programs to interpret, appearing as unreadable symbols if opened as plain text
+B. Text files can only store numbers, while binary files store letters
+C. Binary files are always smaller than text files containing the same information
+D. Text files cannot be stored on a hard disk
+ANSWER: A
+EXPLAIN: Tệp văn bản (text file) lưu dữ liệu dưới dạng mã ký tự con người đọc được (như ASCII/Unicode) và có thể mở trực tiếp; còn tệp nhị phân (binary file) lưu dữ liệu mã hóa thô, chỉ chương trình cụ thể mới hiểu được, nếu mở bằng trình xem văn bản thường sẽ thấy toàn ký hiệu lạ (A).
+
+Q81. Why does a "flat file" system typically suffer from more data redundancy compared to a well-structured relational database?
+A. A flat file lacks relational structure to link related data, so the same information often must be duplicated across multiple files/records instead of being referenced through relationships
+B. Flat files always compress data automatically
+C. Flat files can only store one type of data at a time
+D. Relational databases cannot store duplicate values under any circumstance
+ANSWER: A
+EXPLAIN: Hệ thống tệp phẳng (flat file) thiếu cấu trúc quan hệ để liên kết dữ liệu, nên cùng một thông tin thường phải được lặp lại (duplicate) ở nhiều tệp/bản ghi khác nhau thay vì chỉ cần tham chiếu qua quan hệ — đây là nguyên nhân gây dư thừa dữ liệu (A).
+
+Q82. Why does the three-level (internal, conceptual, external) database architecture provide "data independence"?
+A. Each level abstracts away the details of the level below it (for example, the conceptual level hides physical storage details, and the external level hides the full conceptual schema), so changes at one level don't necessarily require changes at other levels or in application programs
+B. Each level stores a completely separate, unrelated copy of the data
+C. Only the internal level is ever actually used by real DBMSs
+D. The three levels must always be identical to each other
+ANSWER: A
+EXPLAIN: Kiến trúc ba mức (trong, khái niệm, ngoài) tạo ra "tính độc lập dữ liệu" (data independence) vì mỗi mức ẩn đi chi tiết của mức bên dưới nó (ví dụ mức khái niệm ẩn chi tiết lưu trữ vật lý), nên thay đổi ở một mức không nhất thiết bắt buộc phải thay đổi ở các mức khác hay trong chương trình ứng dụng (A).
+
+Q83. Why is a well-designed relational database generally preferred over a flat file for managing related data?
+A. It reduces data redundancy by storing related data in separate linked tables and enforces consistency/integrity through defined relationships, unlike flat files which duplicate data across records
+B. Relational databases cannot enforce any data integrity rules
+C. Flat files always process queries faster than relational databases
+D. Relational databases eliminate the need for any keys
+ANSWER: A
+EXPLAIN: Cơ sở dữ liệu quan hệ được thiết kế tốt giúp giảm dư thừa dữ liệu vì dữ liệu liên quan được lưu ở các bảng riêng có liên kết với nhau, và đảm bảo tính nhất quán/toàn vẹn qua các mối quan hệ đã định nghĩa — khác với tệp phẳng vốn phải lặp lại dữ liệu (A).
+
+Q84. What problem does database normalization primarily aim to solve?
+A. Insertion, deletion, and update anomalies caused by poor table design, by organizing data to reduce redundancy and dependency issues
+B. Increasing the total physical storage space required
+C. Making every table have exactly the same number of columns
+D. Removing the need for primary keys entirely
+ANSWER: A
+EXPLAIN: Chuẩn hóa cơ sở dữ liệu (normalization) chủ yếu nhằm giải quyết các bất thường khi thêm, xóa, sửa dữ liệu (insertion/deletion/update anomalies) do thiết kế bảng chưa tốt, bằng cách tổ chức lại dữ liệu để giảm dư thừa và các vấn đề phụ thuộc (A).
+
+Q85. Why does 1NF (First Normal Form) require that every column hold only atomic (single, indivisible) values?
+A. Storing multiple values in a single field makes it difficult to search, sort, and maintain consistency, and violates the principle that each cell should represent one fact
+B. Because atomic values always take up less storage
+C. Because atomic values cannot be updated once entered
+D. Because non-atomic values cannot be stored in any database at all
+ANSWER: A
+EXPLAIN: Dạng chuẩn 1 (1NF) yêu cầu mỗi cột chỉ chứa giá trị nguyên tố (atomic) vì nếu lưu nhiều giá trị trong một trường sẽ gây khó khăn cho việc tìm kiếm, sắp xếp và giữ tính nhất quán, đồng thời vi phạm nguyên tắc mỗi ô chỉ nên đại diện cho một sự kiện (A).
+
+Q86. What does 2NF (Second Normal Form) add on top of the requirements already satisfied by 1NF?
+A. In addition to being in 1NF, every non-key attribute must depend on the ENTIRE primary key, not just part of a composite key (removing partial dependency)
+B. Every table must have exactly one column
+C. All tables must be merged into a single flat file
+D. No table may contain more than one foreign key
+ANSWER: A
+EXPLAIN: Ngoài việc đã đạt 1NF, dạng chuẩn 2 (2NF) còn yêu cầu mọi thuộc tính không phải khóa phải phụ thuộc vào TOÀN BỘ khóa chính, chứ không chỉ một phần của khóa gộp (composite key) — tức là loại bỏ phụ thuộc bộ phận (partial dependency) (A).
+
+Q87. In relational algebra, what is the key difference between the Select and Project operations?
+A. Select filters rows (tuples) based on a condition, while Project filters columns (attributes), keeping only the specified fields
+B. Select filters columns, while Project filters rows
+C. They perform exactly the same function under different names
+D. Select can only be used with numeric data
+ANSWER: A
+EXPLAIN: Phép Select lọc các dòng (bộ - tuple) dựa trên một điều kiện, còn phép Project lọc các cột (thuộc tính), chỉ giữ lại những trường được chỉ định (A).
+
+Q88. Why does the Join operation require some common attribute (or matching condition) between two relations to combine them meaningfully?
+A. Without a shared attribute or matching condition, there would be no logical basis for determining which rows from each table correspond to the same real-world entity or relationship, resulting in a meaningless combination
+B. Join operations do not actually require any shared attribute
+C. Common attributes are only needed for the Union operation
+D. Join always requires both tables to have identical column names
+ANSWER: A
+EXPLAIN: Nếu không có thuộc tính chung hoặc điều kiện khớp nào, sẽ không có cơ sở logic nào để xác định các dòng từ hai bảng nào tương ứng với cùng một thực thể/mối quan hệ trong thực tế, dẫn tới việc kết hợp trở nên vô nghĩa (A).
+
+Q89. In the Entity-Relationship Model (ERM), why is it important to distinguish between an "entity" and a "relationship set"?
+A. Entities represent the actual objects/things being stored (such as a Student), while relationship sets represent how entities are logically connected (such as a Student "enrolls in" a Course); confusing the two can lead to a poorly structured schema
+B. They are interchangeable terms with no practical difference
+C. Only relationship sets can have attributes
+D. Entities can never be related to more than one other entity
+ANSWER: A
+EXPLAIN: "Thực thể" (entity) đại diện cho các đối tượng/thứ thực sự được lưu trữ (ví dụ Sinh viên), còn "tập quan hệ" (relationship set) mô tả cách các thực thể liên kết logic với nhau (ví dụ Sinh viên "đăng ký học" Môn học); nhầm lẫn hai khái niệm này có thể dẫn đến thiết kế lược đồ (schema) kém (A).
+
+Q90. Why is the network database model considered more flexible than the hierarchical model?
+A. The network model allows a child record to have multiple parent records (many-to-many relationships), while the hierarchical model restricts each child to exactly one parent (strict tree structure)
+B. The network model does not allow any relationships between records
+C. The hierarchical model supports many-to-many relationships, unlike the network model
+D. The network model was developed after the relational model
+ANSWER: A
+EXPLAIN: Mô hình mạng (network) linh hoạt hơn mô hình phân cấp (hierarchical) vì nó cho phép một bản ghi con có nhiều bản ghi cha (quan hệ nhiều-nhiều), trong khi mô hình phân cấp bắt buộc mỗi con chỉ có đúng một cha (cấu trúc cây chặt chẽ) (A).
+
+Q91. Why is confidentiality alone not sufficient to guarantee full information security?
+A. Security also requires integrity (data isn't improperly modified) and availability (authorized access when needed); protecting information from unauthorized viewing doesn't prevent it from being altered or made inaccessible
+B. Confidentiality already includes both integrity and availability
+C. Confidentiality is not actually part of the CIA security triad
+D. Only availability matters for real-world security
+ANSWER: A
+EXPLAIN: Chỉ có tính bảo mật (confidentiality) thôi là chưa đủ, vì bảo mật thông tin đầy đủ còn cần cả tính toàn vẹn (integrity — dữ liệu không bị sửa đổi trái phép) và tính sẵn sàng (availability — người được phép có thể truy cập khi cần); bảo vệ khỏi bị xem trái phép không có nghĩa là dữ liệu không bị thay đổi hay bị chặn truy cập (A).
+
+Q92. What is a key limitation of steganography compared to encryption, if the hidden message is ever discovered?
+A. Once discovered, the hidden data in steganography is typically readable as-is (it isn't scrambled), whereas encrypted data still requires the correct key to be understood even if intercepted
+B. Steganography cannot hide any type of file
+C. Steganography always requires a public/private key pair
+D. Encryption is a form of steganography
+ANSWER: A
+EXPLAIN: Nếu dữ liệu ẩn giấu bằng kỹ thuật giấu tin (steganography) bị phát hiện, nó thường có thể đọc được ngay vì không bị xáo trộn (mã hóa); còn dữ liệu đã mã hóa (encryption) dù bị chặn được vẫn cần đúng khóa mới hiểu được — đây là hạn chế của steganography so với mã hóa (A).
+
+Q93. Why is symmetric-key encryption generally faster than asymmetric-key encryption, yet harder to distribute securely between parties?
+A. Symmetric encryption uses simpler operations with a single shared key (faster), but that same key must somehow be securely exchanged beforehand, creating a key-distribution challenge that asymmetric encryption avoids by using separate public/private keys (at a higher computational cost)
+B. Symmetric encryption does not actually require any key at all
+C. Asymmetric encryption never requires a private key
+D. Symmetric encryption is always less secure than asymmetric encryption
+ANSWER: A
+EXPLAIN: Mã hóa đối xứng dùng phép toán đơn giản với một khóa dùng chung nên nhanh hơn, nhưng chính khóa đó lại phải được trao đổi an toàn từ trước, gây ra bài toán phân phối khóa mà mã hóa bất đối xứng tránh được nhờ dùng cặp khóa công khai/riêng tư (dù tốn nhiều tính toán hơn) (A).
+
+Q94. What ethical distinction separates a White Hat hacker from a Grey Hat hacker?
+A. A White Hat hacker has explicit authorization to test a system's security, while a Grey Hat hacker probes systems without permission (though not necessarily with malicious intent), which is still generally considered unauthorized
+B. White Hat hackers always work for criminal organizations
+C. Grey Hat hackers are always more skilled than White Hat hackers
+D. There is no meaningful ethical difference between the two
+ANSWER: A
+EXPLAIN: Hacker mũ trắng (White Hat) có sự cho phép rõ ràng để kiểm tra bảo mật hệ thống, còn hacker mũ xám (Grey Hat) dò xét hệ thống mà không xin phép (dù không hẳn có ý đồ xấu) — hành động này vẫn thường bị coi là trái phép (A).
+
+Q95. Why is a Non-Disclosure Agreement (NDA) relevant to protecting data privacy in professional settings?
+A. It creates a legally binding obligation for a party not to disclose confidential information they've been given access to, providing a formal mechanism to enforce privacy commitments
+B. NDAs automatically encrypt any data they cover
+C. NDAs are only used in government agencies
+D. NDAs prevent any data breaches from ever occurring
+ANSWER: A
+EXPLAIN: Thỏa thuận bảo mật (NDA) tạo ra ràng buộc pháp lý buộc một bên không được tiết lộ thông tin bảo mật mà họ được tiếp cận, là một cơ chế chính thức để thực thi cam kết bảo vệ quyền riêng tư (A).
+
+Q96. According to utilitarian ethical reasoning, how is an action judged, and what is a common criticism of this approach?
+A. An action is judged by whether its consequences produce the greatest overall benefit for society; a common criticism is that it can justify harming a minority if doing so benefits the majority, since it focuses on outcomes rather than rules or individual rights
+B. An action is judged solely by whether it follows a fixed universal rule, regardless of outcome; critics say it ignores context entirely
+C. An action is judged only by the intent of the person performing it
+D. Utilitarianism has no known criticisms
+ANSWER: A
+EXPLAIN: Theo chủ nghĩa vị lợi (utilitarian), một hành động được đánh giá dựa trên việc hậu quả của nó có mang lại lợi ích lớn nhất cho xã hội hay không; một chỉ trích phổ biến là cách tiếp cận này có thể biện minh cho việc gây hại cho thiểu số nếu điều đó có lợi cho đa số, vì nó chỉ tập trung vào kết quả chứ không phải quy tắc hay quyền cá nhân (A).
+
+Q97. Why can state-sponsored hacking be considered ethically and legally different from ordinary criminal hacking motivated by financial gain?
+A. It is conducted or backed by a government for political, military, or intelligence objectives rather than personal financial gain, raising different legal and geopolitical considerations (such as international law) compared to typical cybercrime
+B. State-sponsored hacking is always legal in every country
+C. State-sponsored hackers never target other countries' infrastructure
+D. There is no meaningful distinction between the two
+ANSWER: A
+EXPLAIN: Hack do nhà nước bảo trợ được thực hiện hoặc hậu thuẫn bởi một chính phủ vì mục tiêu chính trị, quân sự hay tình báo chứ không phải để trục lợi cá nhân, dẫn tới những cân nhắc pháp lý và địa chính trị khác biệt (như luật quốc tế) so với tội phạm mạng thông thường (A).
+
+Q98. Why does RSA's security specifically depend on the difficulty of factoring large numbers into their prime components?
+A. The public key is derived from the product of two large prime numbers, and without knowing those original primes (which requires factoring the large product), it is computationally infeasible to derive the private key
+B. RSA does not actually use prime numbers
+C. Factoring large numbers is trivially easy, which is why RSA is secure
+D. RSA relies on symmetric-key principles, not prime factorization
+ANSWER: A
+EXPLAIN: Khóa công khai của RSA được tạo ra từ tích của hai số nguyên tố lớn; nếu không biết hai số nguyên tố gốc đó (đòi hỏi phải phân tích thừa số của tích lớn này), việc suy ra khóa riêng tư là gần như bất khả thi về mặt tính toán — đây là lý do bảo mật của RSA phụ thuộc vào độ khó của bài toán phân tích thừa số (A).
+
+Q99. Why does the "social contract" ethical perspective justify following data protection rules even when there's no direct personal benefit in a specific situation?
+A. Individuals implicitly agree to follow shared societal rules that maintain order and mutual trust, and following such data protection norms preserves the broader social good, even if a specific rule doesn't personally benefit an individual every time
+B. Social contract theory only applies to government employees
+C. Social contract theory states that rules only apply when they are personally beneficial
+D. It is identical to utilitarianism with no meaningful differences
+ANSWER: A
+EXPLAIN: Theo góc nhìn "khế ước xã hội" (social contract), mỗi cá nhân ngầm đồng ý tuân theo các quy tắc chung của xã hội để duy trì trật tự và sự tin tưởng lẫn nhau; việc tuân thủ các quy tắc bảo vệ dữ liệu giúp giữ gìn lợi ích chung, ngay cả khi một quy tắc cụ thể không mang lại lợi ích trực tiếp cho cá nhân đó trong một tình huống nào đó (A).
+
+Q100. A company adopts strong Confidentiality and Integrity controls but neglects Availability. What is the most likely consequence, based on the CIA security triad?
+A. Data could remain private and unaltered, but still become inaccessible to legitimate/authorized users when needed (e.g., during an outage or denial-of-service attack)
+B. Data will be more likely to be viewed by unauthorized users
+C. Data will automatically become public
+D. The company's data will be permanently corrupted
+ANSWER: A
+EXPLAIN: Nếu công ty áp dụng tốt tính bảo mật (confidentiality) và toàn vẹn (integrity) nhưng bỏ quên tính sẵn sàng (availability), dữ liệu vẫn có thể được giữ kín và không bị sửa đổi, nhưng lại không thể truy cập được bởi người dùng hợp lệ khi cần (ví dụ trong lúc hệ thống gặp sự cố hoặc bị tấn công từ chối dịch vụ - DoS) (A).

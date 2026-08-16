@@ -1,0 +1,464 @@
+[SUBJECT: MAE101]
+
+Q1. Find the domain of the function f(x) = ln(3x+6)
+A. (-2,∞)
+B. [-2,∞)
+C. [-6,∞)
+D. (6,∞)
+E. (-∞,∞)
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: 3x+6>0 gives x>-2, so the domain is (-2,∞), which is (A).
+
+Q2. Describe how the graph of y = f(3x) + 1 is obtained from the graph of y = f(x)
+A. Compress horizontally by a factor of 3, and then shift 1 unit upward
+B. Compress vertically by a factor of 3, and then shift 1 unit upward
+C. Stretch horizontally by a factor of 3, and then shift 1 unit upward
+D. Stretch vertically by a factor of 3, and then shift 1 unit upward
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Replacing x by 3x compresses the graph horizontally by a factor of 3, and adding 1 shifts it up 1 unit, so the answer is (A).
+
+Q3. Find lim(x→3) [√(x+13) - 10] / (x+3)
+A. -1
+B. 1
+C. 2
+D. 1/2
+E. 1/4
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: At x=3 the denominator x+3=6≠0, so this is direct substitution: √(3+13)-10 = 4-10 = -6, and -6/6 = -1, so the answer is -1 (A).
+
+Q4. Write ONE equation that expresses the fact that a function f is continuous at the number 4.
+A. lim(x→4) f(x) = f(4)
+B. lim(x→4⁻) f(x) = -f(4)
+C. lim(x→4⁻) f(x) = f(4)
+D. lim(x→4⁺) f(x) = lim(x→4⁻) f(x)
+E. lim(x→4⁺) f(x) = f(4)
+ANSWER: A
+EXPLAIN: By definition, f is continuous at 4 exactly when lim(x→4) f(x) = f(4), requiring the two-sided limit (not one-sided) to equal the function value, so the answer is (A).
+
+Q5. Simplify the expression [f(x+h) - f(x)] / h for f(x) = x² + 5x
+A. h+2x+5
+B. 2h+x+5
+C. h+2x-5
+D. 2h+x-5
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: [f(x+h)-f(x)]/h = [(x+h)²+5(x+h)-x²-5x]/h = [2xh+h²+5h]/h = 2x+h+5, so the answer is h+2x+5 (A).
+
+Q6. Find y'(1) for y = (x²+2x-8)/(3x+9)
+A. 63/144
+B. 61/144
+C. 33/72
+D. 31/72
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: By the quotient rule y' = [(2x+2)(3x+9)-(x²+2x-8)(3)]/(3x+9)²; at x=1 this is [4·12-(-5)(3)]/12² = (48+15)/144 = 63/144, so the answer is (A).
+
+Q7. A rocket is fired vertically upward from the ground. The distance s in feet that the rocket travels from the ground after t seconds is given by s(t) = -16t² + 560t. Find the acceleration (ft/s²) of the rocket 2 seconds after being fired.
+A. -32
+B. 1077
+C. 496
+D. -496
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: s(t)=-16t²+560t gives v(t)=-32t+560 and a(t)=v'(t)=-32, a constant, so at t=2 the acceleration is -32 ft/s², the answer is (A).
+
+Q8. Find d³y/dx³ for y = 1/(x+1)
+A. -6(x+1)⁻⁴
+B. (x+1)⁻⁴
+C. 6(x+1)⁻⁴
+D. -(x+1)⁻⁴
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: y=(x+1)⁻¹, y'=-(x+1)⁻², y''=2(x+1)⁻³, y'''=-6(x+1)⁻⁴, so the answer is (A).
+
+Q9. Find dy/dx by implicit differentiation: 2y - x + xy = 6.
+A. (1-y)/(2+x)
+B. (y-1)/(2+x)
+C. (y+1)/(x+2)
+D. None of the other choices is correct
+E. -(y+1)/(x+2)
+ANSWER: A
+EXPLAIN: Differentiating 2y-x+xy=6 implicitly: 2y'-1+y+xy'=0, so y'(2+x)=1-y, giving y'=(1-y)/(2+x), the answer is (A).
+
+Q10. Volume of a spherical balloon is decreasing at rate 9 cm³/s. How fast is its diameter decreasing when the volume is 6 cm³?
+A. 1.127 cm/s
+B. 2.127 cm/s
+C. 3.127 cm/s
+D. 0.127 cm/s
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: V=(4/3)πr³ with V=6 gives r=(4.5/π)^(1/3)≈1.127; dV/dt=4πr²(dr/dt) with dV/dt=-9 gives dr/dt≈-0.564, so the diameter rate dd/dt=2dr/dt≈-1.127 cm/s, the answer is (A).
+
+Q11. Let y = ax + b be the linear approximation for f(x) = x^(2/3) at x = 1. Find b.
+A. 1/3
+B. -1/3
+C. 2/3
+D. -2/3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: For f(x)=x^(2/3), f(1)=1 and f'(1)=(2/3)(1)^(-1/3)=2/3, so L(x)=1+(2/3)(x-1)=(2/3)x+1/3, giving b=1/3, the answer is (A).
+
+Q12. Find the critical numbers of the function y = x⁵/5 - 2x³/3 - 3x + 2
+A. √3; -√3
+B. -1; 1
+C. -1; -√3
+D. √3; 1
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: y'=x⁴-2x²-3; setting u=x² gives u²-2u-3=(u-3)(u+1)=0, so u=3 (u=-1 rejected), meaning x=±√3, the answer is (A).
+
+Q13. Determine where the function is increasing and where it is decreasing: f(x) = x³ - 12x - 1
+A. Increasing on (-∞,-2) and (2,∞), decreasing on (-2,2)
+B. Increasing on (-∞,-4) and (4,∞), decreasing on (-4,4)
+C. Decreasing on (-∞,-2) and (2,∞), increasing on (-2,2)
+D. Decreasing on (-∞,-4) and (4,∞), increasing on (-2,2)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f'(x)=3x²-12=3(x-2)(x+2) is positive for |x|>2 and negative for |x|<2, so f increases on (-∞,-2) and (2,∞) and decreases on (-2,2), the answer is (A).
+
+Q14. Find the limit: lim(x→∞) [3x√(x+2) + 5] / [(4x-1)√x]
+A. 3/4
+B. 4/3
+C. 0
+D. infinity
+E. 5/4
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Dividing numerator and denominator by x^(3/2): the numerator behaves like 3x^(3/2) and the denominator like 4x^(3/2), so the ratio tends to 3/4, the answer is (A).
+
+Q15. Find the minimum of the sum of two positive numbers whose product is 324.
+A. 36
+B. 24
+C. 42
+D. 20
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: For xy=324 with x,y>0, minimize S=x+324/x; S'=1-324/x²=0 gives x=18=y, so the minimum sum is 18+18=36, the answer is (A).
+
+Q16. Use Newton's method with the specified initial approximation x1=2 to find x3 of the following equation: ln(x²+4) - 2x = 0
+A. 0.76054
+B. 0.71963
+C. 0.76070
+D. 0.71696
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With f(x)=ln(x²+4)-2x, f'(x)=2x/(x²+4)-2: x1=2 gives f=-1.9206, f'=-1.5, so x2=0.7196; then f(x2)≈0.0689, f'(x2)≈-1.6814, so x3=x2-f/f'≈0.7606, matching (A).
+
+Q17. Estimate the area under the graph of f(x) = 25 - x² on [0,5] using 5 rectangles and right endpoints.
+A. 70
+B. 55
+C. 50
+D. None of the other choices is correct
+E. 60
+ANSWER: A
+EXPLAIN: With Δx=1 and right endpoints 1,2,3,4,5, f(x)=25-x² gives 24,21,16,9,0, summing to 70, the answer is (A).
+
+Q18. Express the following limit as a definite integral: lim(n→∞) Σ[i=1 to n] [(2+4i/n) / (1+(2+4i/n)⁵)] · (4/n)
+A. ∫[2,6] x/(1+x⁵) dx
+B. ∫[2,6] (2+4x)/(1+(2+4x)⁵) dx
+C. ∫[2,6] (2+x)/(1+(2+x)⁵) dx
+D. ∫[1,4] (2+x)/(1+(2+x)⁵) dx
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With Δx=4/n and right endpoints x_i=2+4i/n ranging up to 6, the sum is exactly the right-Riemann sum for ∫[2,6] x/(1+x⁵) dx, so the answer is (A); option (D) instead uses the interval [1,4], which is a different region and does not equal this limit.
+
+Q19. Find dy/dx for y = ∫[1 to 2x] t dt
+A. 4x
+B. 3x
+C. 2x
+D. x
+E. 1
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: By the Fundamental Theorem of Calculus with upper limit 2x, dy/dx = (2x)·d/dx(2x) = 2x·2 = 4x, the answer is (A).
+
+Q20. Evaluate ∫[1 to 3] (x⁵ - x⁻¹)/x² dx
+A. 176/9
+B. 731/36
+C. 704/9
+D. None of the other choices is correct
+E. 1403/72
+ANSWER: A
+EXPLAIN: (x⁵-x⁻¹)/x²=x³-x⁻³, whose antiderivative is x⁴/4+1/(2x²); evaluating from 1 to 3 gives (81/4+1/18)-(1/4+1/2)=176/9, the answer is (A).
+
+Q21. Evaluate ∫ t·e⁻⁷ᵗ² dt
+A. -(1/14)e⁻⁷ᵗ² + C
+B. None of the other choices is correct
+C. -(1/14)te⁻⁷ᵗ² + C
+D. -7e⁻⁷ᵗ² + C
+E. -e⁻⁷ᵗ² + C
+ANSWER: A
+EXPLAIN: Substituting u=-7t² (du=-14t dt) gives ∫t e⁻⁷ᵗ²dt = -(1/14)∫eᵘ du = -(1/14)e⁻⁷ᵗ²+C, the answer is (A).
+
+Q22. Find ∫ 4x·ln(2x) dx
+A. x²(2ln(2x)-1)+C
+B. x²(ln(2x)+1)+C
+C. 2x²(ln(2x)-1)+C
+D. 2x²(ln(2x)+1)+C
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Integrating by parts with u=ln(2x), dv=4x dx (v=2x²): ∫4x ln(2x)dx = 2x²ln(2x)-∫2x dx = 2x²ln(2x)-x² = x²(2ln(2x)-1)+C, the answer is (A).
+
+Q23. Use Midpoint Rule with n=4 to approximate ∫[0 to 8] f(x) dx, given the table:
+
+x:    0  1  2  3  4  5  6  7  8
+f(x): 3  1  2  5  3  8  7  6  2
+A. 40
+B. 20
+C. 30
+D. 34
+E. 28
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With Δx=2 and midpoints 1,3,5,7, f values are 1,5,8,6, summing to 20 and multiplying by Δx=2 gives 40, the answer is (A).
+
+Q24. Calculate the following integral (if it converges): ∫[2 to ∞] 1/x² dx
+A. 0.5
+B. -0.5
+C. 0.25
+D. It is divergent
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: ∫[2,∞) x⁻² dx = [-1/x] from 2 to ∞ = 0-(-1/2) = 0.5, the answer is (A).
+
+Q25. For a system of 4 equations in 4 unknowns, which of the following statements are true?
+(i) The system can be inconsistent.
+(ii) The system can have a unique solution.
+(iii) The system can have infinitely many solutions.
+A. All of (i), (ii) and (iii)
+B. (i), (ii)
+C. (iii)
+D. (i), (iii)
+E. (ii), (iii)
+ANSWER: A
+EXPLAIN: A 4x4 system can be inconsistent, can have a unique solution, or can have infinitely many solutions depending on the coefficients, so all of (i), (ii), (iii) are possible, the answer is (A).
+
+Q26. Find conditions on (a,b,c) such that the following system is inconsistent:
+
+x + 2y - z = a
+2x + y + 3z = b
+x - 4y + 9z = c
+A. c - (2b-3a) is nonzero
+B. 2c - (2b-3a) is nonzero
+C. c = 2b - 3a
+D. 2c = b - 3a
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Row-reducing the augmented matrix gives the last row [0,0,0 | 3a-2b+c], so the system is inconsistent exactly when 3a-2b+c≠0, i.e. c-(2b-3a)≠0, the answer is (A).
+
+Q27. Consider a homogeneous system of 5 linear equations in 6 unknowns. Which of the following is true?
+A. The system always has infinitely many solutions.
+B. The system has only the trivial solution, or infinitely many solutions.
+C. The system has between 0 and 5 solutions.
+D. The system has only the trivial solution.
+E. The system can have no solution.
+ANSWER: A
+EXPLAIN: A homogeneous system with more unknowns (6) than equations (5) always has rank ≤5, so nullity=6-rank≥1, meaning there is always a free variable and hence infinitely many solutions, the answer is (A).
+
+Q28. Let x = [2,1]ᵀ and y = [4,3]ᵀ. Assume that 2x + z = 5y. Find z.
+A. [16, 13]ᵀ
+B. [24, 17]ᵀ
+C. [-24, -17]ᵀ
+D. [-16, -13]ᵀ
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: z=5y-2x=5[4,3]ᵀ-2[2,1]ᵀ=[20,15]ᵀ-[4,2]ᵀ=[16,13]ᵀ, the answer is (A).
+
+Q29. Which statements are TRUE?
+(i) [-2,3] is a linear combination of [0,1] and [1,0].
+(ii) If x1 and x2 are solutions to the system Ax=b, then x1-x2 is a solution to Ax=0.
+A. (i) and (ii)
+B. (i)
+C. (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: [-2,3]=3[0,1]-2[1,0] shows (i) is true, and A(x1-x2)=Ax1-Ax2=b-b=0 shows (ii) is true, so both hold, the answer is (A).
+
+Q30. Find the (2,3)-entry of the product [[1],[-2],[3]] · [0, 5, -4]
+A. 8
+B. -14
+C. 15
+D. -22
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The outer product [1,-2,3]ᵀ[0,5,-4] has (2,3) entry equal to (row-2 factor)(col-3 factor)=(-2)(-4)=8, the answer is (A).
+
+Q31. Let A, B be 2x2 matrices with A⁻¹ = [[1,3],[2,-1]], B⁻¹ = [[2,0],[1,3]]. Find the (1,1)-entry of the matrix (ABᵀ)⁻¹.
+A. 4
+B. 5
+C. -2
+D. 2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: (ABᵀ)⁻¹=(Bᵀ)⁻¹A⁻¹=(B⁻¹)ᵀA⁻¹=[[2,1],[0,3]]·[[1,3],[2,-1]]; the (1,1) entry is 2·1+1·2=4, the answer is (A).
+
+Q32. Let A = (a_ij) be the matrix of rotation in the plane through π/3. Find a12.
+A. -√3/2
+B. 1/2
+C. -1/2
+D. √3/2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The rotation matrix is [[cosθ,-sinθ],[sinθ,cosθ]], so a12=-sinθ; at θ=π/3, sin(π/3)=√3/2, giving a12=-√3/2, the answer is (A).
+
+Q33. Let A = [[2,*,*,*],[0,-3,*,*],[0,0,5,*],[0,0,0,6]], where (*) denotes any number. Find det(4A).
+A. -46080
+B. -46800
+C. -720
+D. 720
+E. None of the others
+ANSWER: A
+EXPLAIN: The matrix is upper triangular with diagonal 2,-3,5,6, so det(A)=2(-3)(5)(6)=-180, and det(4A)=4⁴det(A)=256(-180)=-46080, the answer is (A).
+
+Q34. If A is 3x3 and det(2A⁻¹) = -4, then det(A) is...
+A. -2
+B. 2
+C. -1/2
+D. 1/2
+E. None of the others
+ANSWER: A
+EXPLAIN: det(2A⁻¹)=2³det(A⁻¹)=8/det(A)=-4 gives det(A)=8/(-4)=-2, the answer is (A).
+
+Q35. Find A when (A⁻¹ - 2I)ᵀ = -2·[[2,3],[1,1]]
+A. [[0,-1/6],[-1/2,1/6]]
+B. [[0,1/6],[1/2,1/6]]
+C. [[0,-1/6],[-1/2,-1/6]]
+D. [[0,1/6],[1/2,-1/6]]
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: (A⁻¹-2I)ᵀ=[[-4,-6],[-2,-2]] gives A⁻¹-2I=[[-4,-2],[-6,-2]], so A⁻¹=[[-2,-2],[-6,0]]; inverting (det=-12) gives A=[[0,-1/6],[-1/2,1/6]], the answer is (A).
+
+Q36. Given that λ=0 is an eigenvalue of the matrix [[1,1,0],[1,1,2],[1,1,2]]. Find a set of basic eigenvectors corresponding to this eigenvalue 0.
+A. [1, -1, 0]ᵀ
+B. [1, 1, 0]ᵀ
+C. [1, 0, -1]ᵀ
+D. [1, -1, 0]ᵀ and [1, 0, -1]ᵀ
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Solving Av=0 for [[1,1,0],[1,1,2],[1,1,2]] gives x+y=0 and z=0, so eigenvectors have the form x[1,-1,0]ᵀ, the answer is (A).
+
+Q37. Let A = [[2,-4],[-1,-1]]. Find a diagonal form D of the matrix A (if exists)
+A. [[-2,0],[0,3]]
+B. None of the other choices is correct
+C. [[2,0],[0,-3]]
+D. [[2,0],[0,3]]
+ANSWER: A
+EXPLAIN: The characteristic polynomial of A=[[2,-4],[-1,-1]] is λ²-λ-6=(λ-3)(λ+2), giving eigenvalues 3 and -2, so a diagonal form is [[-2,0],[0,3]], the answer is (A).
+
+Q38. Let A(3,-1,-1), B(1,-2,0), C(1,-1,2) be three vertices of the parallelogram with two adjacent sides AB and AC. Find the fourth vertex.
+A. (-1, -2, 3)
+B. (-1, 2, 3)
+C. None of the other choices is correct
+D. (-1, -2, -3)
+E. (1, -2, 3)
+ANSWER: A
+EXPLAIN: With adjacent sides AB, AC from A, the fourth vertex is D=B+C-A=(1+1-3,-2-1+1,0+2+1)=(-1,-2,3), the answer is (A).
+
+Q39. Let A be the point on the line x=t, y=2t, z=t that is closest to the point (1,-2,3). Determine the first coordinate of A.
+A. 0
+B. 1
+C. None of the other choices is correct
+D. -1
+E. 3
+ANSWER: A
+EXPLAIN: Minimizing (t-1)²+(2t+2)²+(t-3)² gives derivative 12t=0, so t=0 and the first coordinate is 0, the answer is (A).
+
+Q40. Find the second coordinate of the projection of the vector u=[1,2,-1]ᵀ on the vector v=[0,2,1]ᵀ
+A. 6/5
+B. 2/5
+C. All of the other choices are incorrect
+D. 3/5
+ANSWER: A
+EXPLAIN: proj_v(u)=(u·v/v·v)v with u·v=3, v·v=5 gives (3/5)[0,2,1]=[0,6/5,3/5], so the second coordinate is 6/5, the answer is (A).
+
+Q41. Find the volume of the tetrahedron with vertices (0,0,0), (1,2,3), (2,1,3), and (3,1,2).
+A. 1
+B. 6
+C. 7/3
+D. 14
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Volume=(1/6)|det[v1,v2,v3]| with v1=(1,2,3),v2=(2,1,3),v3=(3,1,2) gives det=6, so volume=6/6=1, the answer is (A).
+
+Q42. Which of the followings are subspaces of R³?
+(i) U = {(x, y, 1) | x, y in R}
+(ii) U = {(x, y, z) | x + 2y - 3z = 0}
+(iii) U = {(x, y, z) | x² + y² + z² = 1}
+A. (ii)
+B. (i)
+C. (ii) and (iii)
+D. (i) and (ii)
+ANSWER: A
+EXPLAIN: The set {(x,y,1)} doesn't contain the zero vector so it's not a subspace, and the unit sphere {x²+y²+z²=1} also excludes the origin and isn't closed under addition; only {x+2y-3z=0}, a plane through the origin, is a subspace, the answer is (A).
+
+Q43. Find the dimension of the subspace spanned by the set {(1,-1,2), (0,2,-3), (1,-3,5), (1,1,-1)}
+A. 2
+B. 1
+C. 3
+D. 0
+E. 4
+ANSWER: A
+EXPLAIN: Since (1,-3,5)=(1,-1,2)-(0,2,-3) and (1,1,-1)=(1,-1,2)+(0,2,-3), the span reduces to {(1,-1,2),(0,2,-3)}, which are independent, so the dimension is 2, the answer is (A).
+
+Q44. Let U = {(a,b,c,d) | a+2d = 3b+c} be a subspace in R⁴. Find the dimension of U.
+A. 3
+B. 0
+C. 1
+D. 2
+E. 4
+ANSWER: A
+EXPLAIN: U is defined by the single linear equation a-3b-c+2d=0 in R⁴, so its dimension is 4-1=3, the answer is (A).
+
+Q45. Find a-2b if the set {[1,0,1], [-2,1,2], [1,a,b]} is orthogonal.
+A. 6
+B. 1
+C. 3
+D. 4
+ANSWER: A
+EXPLAIN: [1,0,1]·[1,a,b]=1+b=0 gives b=-1, and [-2,1,2]·[1,a,b]=-2+a+2b=0 gives a=4, so a-2b=4-2(-1)=6, the answer is (A).
+
+Q46. Let A be a 30 x 70 matrix having rank A = 20. Find dim(Col(A)), dim(Row(A)) and dim(Null(A)).
+A. None of the other choices is correct
+B. 70, 30, 20
+C. 20, 20, 40
+D. 20, 30, 50
+ANSWER: A
+EXPLAIN: For a 30×70 matrix of rank 20: dim(Row(A))=rank=20, dim(Col(A))=rank=20, and dim(Null(A))=70-20=50 by rank-nullity; the correct triple (20,20,50) is not listed among the other options, the answer is (A).
+
+Q47. Find c such that the graph of y = a + bx + cx² passes through (0,5), (-1,-7), (2,11).
+A. -3
+B. 3
+C. -9
+D. 9
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: From (0,5): a=5. From (-1,-7): 5-b+c=-7. From (2,11): 5+2b+4c=11. Solving gives c=b-12 and b+2c=3, so 3b-24=3, b=9, c=-3, the answer is (A).
+
+Q48. Let T: R³ → R² be a linear transformation such that T(1,1,1)=(0,1), T(1,1,0)=(1,0) and T(1,0,0)=(1,1). Find T(3,2,1).
+A. (2,2)
+B. (1,1)
+C. (1,2)
+D. (2,1)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Using e1=(1,0,0), e2=(0,1,0)=(1,1,0)-(1,0,0), e3=(0,0,1)=(1,1,1)-(1,1,0): T(e1)=(1,1), T(e2)=(0,-1), T(e3)=(-1,1); T(3,2,1)=3(1,1)+2(0,-1)+(-1,1)=(2,2), the answer is (A).
+
+Q49. Find a parametric equation of the line which goes through P(2,3,5) and perpendicular to the plane 2x + 4y + 6z - 7 = 0.
+A. x=2+t, y=3+2t, z=5+3t
+B. x=2+2t, y=4+3t, z=6+5t
+C. x=2t, y=4t, z=6t-7
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: A line perpendicular to the plane 2x+4y+6z-7=0 has direction parallel to the normal (2,4,6), i.e. (1,2,3); through P(2,3,5) this gives x=2+t, y=3+2t, z=5+3t, the answer is (A).
+
+Q50. Let U=[1,1,1], V=[0,1,2], W=[2,0,3] and K=[0,0,1]. The vector K can be written uniquely as K = aU + bV + cW where a, b, c are numbers. Find a.
+A. -2/5
+B. 2/5
+C. -1/5
+D. 1/5
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Solving aU+bV+cW=K componentwise: a+2c=0, a+b=0, a+2b+3c=1; substituting a=-2c, b=2c gives 5c=1, so c=1/5 and a=-2/5, the answer is (A).

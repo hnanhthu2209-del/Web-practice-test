@@ -1,0 +1,2344 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÔnThi — FPT Quiz Practice Trainer</title>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg: #eef2f4;
+    --surface: #ffffff;
+    --surface-sunken: #f4f7f8;
+    --border: #d7e0e4;
+    --border-soft: #e4eaec;
+    --ink-900: #16232a;
+    --ink-700: #33454e;
+    --ink-500: #5b7078;
+    --ink-400: #7c8f96;
+    --accent-700: #204a6e;
+    --accent-600: #2b5f8c;
+    --accent-500: #3d78a8;
+    --accent-100: #dce9f2;
+    --accent-050: #eef4f9;
+    --success-700: #1c6e42;
+    --success-100: #d9efe0;
+    --danger-700: #ad2c22;
+    --danger-100: #f7dfdb;
+    --warning-700: #a15a12;
+    --warning-100: #f6e3c9;
+    --shadow-sm: 0 1px 2px rgba(20,32,38,0.06), 0 1px 1px rgba(20,32,38,0.04);
+    --shadow-md: 0 6px 20px -6px rgba(20,32,38,0.18), 0 2px 6px -2px rgba(20,32,38,0.08);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-display: Charter, "Iowan Old Style", "Georgia", "Noto Serif", serif;
+    --font-ui: -apple-system, "Segoe UI", "Helvetica Neue", "Inter", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0e1519;
+      --surface: #161f25;
+      --surface-sunken: #121a1e;
+      --border: #2a3941;
+      --border-soft: #222f36;
+      --ink-900: #ecf2f4;
+      --ink-700: #c2ced2;
+      --ink-500: #93a5ac;
+      --ink-400: #718389;
+      --accent-700: #bcdcf7;
+      --accent-600: #86bde3;
+      --accent-500: #6aabd7;
+      --accent-100: #1f3949;
+      --accent-050: #182833;
+      --success-700: #7fd8a4;
+      --success-100: #16332322;
+      --danger-700: #f0968a;
+      --danger-100: #3a2220;
+      --warning-700: #f0bd7a;
+      --warning-100: #3a2c15;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
+      --shadow-md: 0 10px 30px -8px rgba(0,0,0,0.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #0e1519; --surface: #161f25; --surface-sunken: #121a1e;
+    --border: #2a3941; --border-soft: #222f36;
+    --ink-900: #ecf2f4; --ink-700: #c2ced2; --ink-500: #93a5ac; --ink-400: #718389;
+    --accent-700: #bcdcf7; --accent-600: #86bde3; --accent-500: #6aabd7;
+    --accent-100: #1f3949; --accent-050: #182833;
+    --success-700: #7fd8a4; --success-100: #16332322;
+    --danger-700: #f0968a; --danger-100: #3a2220;
+    --warning-700: #f0bd7a; --warning-100: #3a2c15;
+  }
+  :root[data-theme="light"]{
+    --bg: #eef2f4; --surface: #ffffff; --surface-sunken: #f4f7f8;
+    --border: #d7e0e4; --border-soft: #e4eaec;
+    --ink-900: #16232a; --ink-700: #33454e; --ink-500: #5b7078; --ink-400: #7c8f96;
+    --accent-700: #204a6e; --accent-600: #2b5f8c; --accent-500: #3d78a8;
+    --accent-100: #dce9f2; --accent-050: #eef4f9;
+    --success-700: #1c6e42; --success-100: #d9efe0;
+    --danger-700: #ad2c22; --danger-100: #f7dfdb;
+    --warning-700: #a15a12; --warning-100: #f6e3c9;
+  }
+
+  /* ============ RESET / BASE ============ */
+  *,*::before,*::after{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink-900);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; color: var(--ink-900); }
+  p{ margin: 0; }
+  button{ font-family: inherit; }
+  input,select,textarea{ font-family: inherit; font-size: inherit; color: inherit; }
+  ::selection{ background: var(--accent-100); }
+  :focus-visible{ outline: 2px solid var(--accent-500); outline-offset: 2px; }
+  .num{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+  /* ============ SHELL ============ */
+  .app-shell{ min-height: 100vh; display:flex; flex-direction:column; }
+  .topbar{
+    position: sticky; top:0; z-index: 40;
+    display:flex; align-items:center; justify-content: space-between;
+    gap: 16px; padding: 12px 24px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; }
+  .brand-mark{ font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: 0.01em; }
+  .brand-tag{ font-size: 12px; color: var(--ink-500); letter-spacing: 0.02em; }
+  .topbar-right{ display:flex; align-items:center; gap: 14px; }
+  .unsaved-note{
+    display:flex; align-items:center; gap:6px;
+    font-size: 12.5px; color: var(--warning-700);
+    background: var(--warning-100); border: 1px solid color-mix(in srgb, var(--warning-700) 25%, transparent);
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .unsaved-note svg{ flex: none; }
+  .unsaved-note-text{ white-space: nowrap; }
+  @media (max-width: 640px){
+    .topbar{ padding: 10px 14px; gap:8px; }
+    .brand-tag{ display:none; }
+    .unsaved-note{ padding: 5px 8px; }
+    .unsaved-note-text{ display:none; }
+  }
+  .stage{ flex:1; width:100%; max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+  @media (max-width: 640px){ .stage{ padding: 20px 16px 48px; } }
+  .view{ display:none; }
+  .view.active{ display:block; }
+
+  /* ============ TYPOGRAPHY BLOCKS ============ */
+  .view-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .view-head h1{ font-size: 26px; font-family: var(--font-ui); }
+  .view-head .sub{ color: var(--ink-500); font-size: 14px; margin-top: 4px; max-width: 60ch; }
+  .eyebrow{ font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent-600); font-weight: 700; margin-bottom: 6px; }
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer;
+    font-weight: 600; font-size: 13.5px; padding: 9px 15px; line-height: 1;
+    transition: background-color .12s ease, border-color .12s ease, transform .04s ease, color .12s ease;
+    white-space: nowrap;
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn-primary{ background: var(--accent-600); color: #fff; border-color: var(--accent-600); }
+  .btn-primary:hover{ background: var(--accent-700); border-color: var(--accent-700); }
+  .btn-secondary{ background: var(--surface); color: var(--ink-900); border-color: var(--border); }
+  .btn-secondary:hover{ background: var(--surface-sunken); }
+  .btn-ghost{ background: transparent; color: var(--accent-600); border-color: transparent; padding: 9px 10px; }
+  .btn-ghost:hover{ background: var(--accent-050); }
+  .btn-danger{ background: transparent; color: var(--danger-700); border-color: var(--border); }
+  .btn-danger:hover{ background: var(--danger-100); border-color: var(--danger-700); }
+  .btn-sm{ padding: 6px 11px; font-size: 12.5px; }
+  .btn[disabled]{ opacity: .45; cursor: not-allowed; }
+  .btn-block{ width: 100%; }
+
+  /* ============ CARD ============ */
+  .card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+  .card-pad{ padding: 22px; }
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state{ text-align:center; padding: 56px 24px; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+  .empty-state h2{ font-size: 19px; margin-bottom: 6px; }
+  .empty-state p{ color: var(--ink-500); font-size: 14px; max-width: 46ch; margin: 0 auto 18px; }
+  .empty-actions{ display:flex; gap:10px; justify-content:center; flex-wrap: wrap; }
+  .try-link{ display:block; margin-top: 14px; font-size: 12.5px; color: var(--ink-500); }
+  .try-link button{ background:none; border:none; padding:0; color: var(--accent-600); font-weight:600; cursor:pointer; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ============ BANK LIBRARY ============ */
+  .bank-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 16px; }
+  .bank-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display:flex; flex-direction:column; gap: 12px; box-shadow: var(--shadow-sm); }
+  .bank-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .bank-name{ font-family: var(--font-ui); font-size: 17px; font-weight: 700; }
+  .bank-tag{ font-size: 11px; letter-spacing:0.04em; text-transform:uppercase; font-weight:700; color: var(--accent-600); background: var(--accent-050); border:1px solid var(--accent-100); padding: 3px 8px; border-radius: 999px; white-space:nowrap; }
+  .bank-meta{ font-size: 12.5px; color: var(--ink-500); display:flex; gap:14px; }
+  .bank-meta b{ color: var(--ink-700); font-weight: 700; }
+  .bank-actions{ display:flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+  .library-toolbar{ display:flex; gap:10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .inline-add{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .inline-add .input{ max-width: 260px; }
+
+  .term-section{ margin-bottom: 30px; }
+  .term-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 13px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+  .term-title{ font-family: var(--font-ui); font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-500); }
+  .term-title .count{ font-weight: 600; color: var(--ink-400); text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+  .subject-empty{ font-size:12.5px; color: var(--ink-400); }
+
+  .exam-tag{ font-size:10px; font-weight:800; letter-spacing:0.05em; padding: 2px 7px; border-radius:999px; text-transform:uppercase; }
+  .exam-tag.FE{ background: var(--accent-100); color: var(--accent-700); }
+  .exam-tag.PT{ background: var(--warning-100); color: var(--warning-700); }
+
+  .add-subject-tile{ border:1.5px dashed var(--border); border-radius: var(--radius-md); display:flex; align-items:center; justify-content:center; min-height:120px; color: var(--ink-500); font-weight:700; font-size:13.5px; cursor:pointer; background: transparent; }
+  .add-subject-tile:hover{ border-color: var(--accent-500); color: var(--accent-600); background: var(--accent-050); }
+  .add-subject-form{ display:flex; flex-direction:column; gap:10px; justify-content:center; }
+
+  /* ============ FORM ELEMENTS ============ */
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field-label{ font-size: 12.5px; font-weight: 700; color: var(--ink-700); }
+  .field-hint{ font-size: 12px; color: var(--ink-400); }
+  .input, textarea.input, select.input{
+    width:100%; background: var(--surface-sunken); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 9px 11px; color: var(--ink-900); font-size: 14px;
+  }
+  .input:focus{ background: var(--surface); border-color: var(--accent-500); }
+  textarea.input{ resize: vertical; min-height: 90px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; }
+  .form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px){ .form-grid{ grid-template-columns: 1fr; } }
+  .manual-actions{ display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+  /* ============ IMPORT PREVIEW TABLE ============ */
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius: var(--radius-md); }
+  table.preview{ width:100%; border-collapse: collapse; min-width: 640px; }
+  table.preview th{ text-align:left; font-size: 11.5px; text-transform:uppercase; letter-spacing:0.05em; color: var(--ink-500); background: var(--surface-sunken); padding: 10px 12px; border-bottom:1px solid var(--border); position:sticky; top:0; }
+  table.preview td{ padding: 10px 12px; border-bottom:1px solid var(--border-soft); font-size: 13.5px; vertical-align: top; }
+  table.preview tr:last-child td{ border-bottom:none; }
+  .preview-q{ max-width: 340px; white-space: pre-wrap; }
+  .preview-image{ display:block; max-width: 220px; max-height: 140px; margin-top:8px; border-radius: var(--radius-sm); border:1px solid var(--border-soft); }
+  .preview-opts{ color: var(--ink-500); font-size: 12.5px; white-space: pre-line; }
+  .answer-pill{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background: var(--success-100); color: var(--success-700); font-weight:700; font-size:12px; }
+  .parse-errors{ margin-top: 14px; border:1px solid var(--danger-700); background: var(--danger-100); border-radius: var(--radius-md); padding: 14px 16px; }
+  .parse-errors h4{ color: var(--danger-700); font-size: 13.5px; margin-bottom:6px; }
+  .parse-errors ul{ margin:0; padding-left: 18px; font-size: 12.5px; color: var(--ink-700); }
+  .parse-errors li{ margin-bottom: 3px; }
+
+  /* ============ CHIPS / SWITCH ============ */
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-sunken); font-size: 13px; font-weight:600; cursor:pointer; color: var(--ink-700); }
+  .chip:hover{ border-color: var(--accent-500); }
+  .chip.selected{ background: var(--accent-600); border-color: var(--accent-600); color:#fff; }
+  .switch{ position:relative; width: 42px; height:24px; flex:none; }
+  .switch input{ opacity:0; width:100%; height:100%; margin:0; position:absolute; cursor:pointer; z-index:1; }
+  .switch-track{ position:absolute; inset:0; background: var(--border); border-radius:999px; transition: background-color .15s ease; }
+  .switch-thumb{ position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow: var(--shadow-sm); transition: transform .15s ease; }
+  .switch input:checked ~ .switch-track{ background: var(--accent-600); }
+  .switch input:checked ~ .switch-thumb{ transform: translateX(18px); }
+  .switch-row{ display:flex; align-items:center; gap:12px; }
+  .switch-row-label{ font-size: 14px; font-weight:600; }
+  .switch-row-hint{ font-size: 12px; color: var(--ink-500); }
+
+  /* ============ SETUP VIEW ============ */
+  .setup-card{ max-width: 640px; margin: 0 auto; }
+  .setup-section{ padding: 20px 22px; border-bottom: 1px solid var(--border-soft); display:flex; flex-direction:column; gap:12px; }
+  .setup-section:last-of-type{ border-bottom:none; }
+  .setup-section-title{ font-size: 14px; font-weight:700; }
+  .radio-line{ display:flex; align-items:center; gap:8px; font-size:14px; }
+  .radio-line input{ accent-color: var(--accent-600); width:16px; height:16px; }
+  .count-input-wrap{ display:flex; align-items:center; gap:8px; }
+  .count-input-wrap .input{ width: 90px; }
+  .custom-minutes{ display:flex; align-items:center; gap:8px; margin-top:2px; }
+  .custom-minutes .input{ width: 90px; }
+  .setup-footer{ padding: 18px 22px; display:flex; justify-content:flex-end; gap:10px; }
+  .threshold-wrap{ display:flex; align-items:center; gap:8px; }
+  .threshold-wrap .input{ width:70px; }
+
+  /* ============ TEST VIEW ============ */
+  .test-topbar{ position:sticky; top: 53px; z-index: 30; background: var(--bg); padding: 14px 0 10px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom: 1px solid var(--border-soft); margin-bottom: 20px; }
+  .test-topbar-left{ display:flex; flex-direction:column; gap:2px; }
+  .test-topbar-title{ font-size:13px; font-weight:700; color: var(--ink-700); }
+  .test-progress{ font-size:12px; color: var(--ink-500); }
+  .timer-display{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight:700; padding: 6px 14px; border-radius: var(--radius-sm); background: var(--surface); border:1px solid var(--border); color: var(--ink-900); }
+  .timer-display.warning{ color: var(--warning-700); border-color: var(--warning-700); background: var(--warning-100); }
+  .timer-display.critical{ color: var(--danger-700); border-color: var(--danger-700); background: var(--danger-100); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+
+  .test-layout{ display:grid; grid-template-columns: 1fr 260px; gap: 22px; align-items:start; }
+  @media (max-width: 800px){ .test-layout{ grid-template-columns: 1fr; } }
+
+  .question-card{ padding: 26px; }
+  .question-index{ font-size:12.5px; font-weight:700; color: var(--accent-600); letter-spacing:0.03em; margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+  .question-text{ font-family: var(--font-ui); font-size: 18px; line-height:1.5; white-space: pre-wrap; color: var(--ink-900); margin-bottom: 22px; }
+  .question-image{ display:block; max-width: 100%; max-height: 420px; margin: 0 0 22px; border-radius: var(--radius-md); border:1px solid var(--border-soft); }
+  .options-list{ display:flex; flex-direction:column; gap:10px; }
+  .option-btn{ display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; padding: 13px 15px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); cursor:pointer; font-size: 14.5px; color: var(--ink-900); }
+  .option-btn:hover{ border-color: var(--accent-500); background: var(--accent-050); }
+  .option-btn .opt-letter{ flex:none; width:24px; height:24px; border-radius:50%; border: 1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color: var(--ink-500); }
+  .option-btn.selected{ border-color: var(--accent-600); background: var(--accent-050); }
+  .option-btn.selected .opt-letter{ background: var(--accent-600); border-color: var(--accent-600); color:#fff; }
+  .option-btn .opt-text{ white-space: pre-wrap; padding-top:1px; }
+
+  .question-footer{ display:flex; align-items:center; justify-content:space-between; margin-top:24px; gap:10px; flex-wrap:wrap; }
+  .flag-btn{ display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius: var(--radius-sm); border:1px solid var(--border); background: var(--surface); color: var(--ink-500); font-size:13px; font-weight:600; cursor:pointer; }
+  .flag-btn.active{ background: var(--warning-100); border-color: var(--warning-700); color: var(--warning-700); }
+  .nav-btns{ display:flex; gap:8px; }
+
+  .qgrid-card{ padding: 16px; position: sticky; top: 128px; }
+  .qgrid-title{ font-size:12px; font-weight:700; color: var(--ink-500); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; }
+  .qgrid{ display:grid; grid-template-columns: repeat(6, 1fr); gap:7px; }
+  @media (max-width: 800px){ .qgrid{ grid-template-columns: repeat(10, 1fr); } }
+  @media (max-width: 480px){ .qgrid{ grid-template-columns: repeat(6, 1fr); } }
+  .qgrid-btn{ position:relative; aspect-ratio: 1; border-radius:7px; border:1px solid var(--border); background: var(--surface); font-size:12px; font-weight:700; color: var(--ink-500); cursor:pointer; font-family: var(--font-mono); }
+  .qgrid-btn.answered{ background: var(--accent-100); border-color: var(--accent-500); color: var(--accent-700); }
+  .qgrid-btn.current{ outline: 2px solid var(--accent-600); outline-offset: 2px; }
+  .qgrid-btn.flagged{ border: 2px solid var(--warning-700); }
+  .qgrid-legend{ display:flex; flex-direction:column; gap:6px; margin-top:14px; font-size:11.5px; color: var(--ink-500); }
+  .qgrid-legend-item{ display:flex; align-items:center; gap:7px; }
+  .legend-swatch{ width:11px; height:11px; border-radius:3px; border:1px solid var(--border); flex:none; }
+  .legend-swatch.answered{ background: var(--accent-100); border-color: var(--accent-500); }
+  .legend-swatch.flag{ background: transparent; border: 2px solid var(--warning-700); }
+  .submit-bar{ margin-top: 16px; }
+
+  /* ============ RESULTS VIEW ============ */
+  .results-summary{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+  @media (max-width: 720px){ .results-summary{ grid-template-columns: repeat(2, 1fr); } }
+  .stat-card{ padding: 18px; }
+  .stat-label{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color: var(--ink-500); font-weight:700; margin-bottom:8px; }
+  .stat-value{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 26px; font-weight:700; color: var(--ink-900); }
+  .stat-value.pass{ color: var(--success-700); }
+  .stat-value.fail{ color: var(--danger-700); }
+  .stat-sub{ font-size:12px; color: var(--ink-500); margin-top:4px; }
+  .pass-chip{ display:inline-flex; align-items:center; gap:6px; padding: 4px 11px; border-radius:999px; font-size:12.5px; font-weight:700; margin-top:6px; }
+  .pass-chip.pass{ background: var(--success-100); color: var(--success-700); }
+  .pass-chip.fail{ background: var(--danger-100); color: var(--danger-700); }
+
+  .results-toolbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .review-list{ display:flex; flex-direction:column; gap:12px; }
+  .review-item{ padding: 18px 20px; border-left: 4px solid var(--border); }
+  .review-item.correct{ border-left-color: var(--success-700); }
+  .review-item.incorrect{ border-left-color: var(--danger-700); }
+  .review-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .review-num{ font-family: var(--font-mono); font-size:12px; font-weight:700; color: var(--ink-500); }
+  .review-result-pill{ font-size:11.5px; font-weight:700; padding:2px 9px; border-radius:999px; }
+  .review-result-pill.correct{ background: var(--success-100); color: var(--success-700); }
+  .review-result-pill.incorrect{ background: var(--danger-100); color: var(--danger-700); }
+  .review-flag{ font-size:11.5px; color: var(--warning-700); font-weight:700; display:inline-flex; align-items:center; gap:4px; }
+  .review-q{ font-family: var(--font-ui); font-size:15.5px; white-space:pre-wrap; margin-bottom:12px; }
+  .review-image{ display:block; max-width: 100%; max-height: 320px; margin: 0 0 12px; border-radius: var(--radius-md); border:1px solid var(--border-soft); }
+  .review-answers{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .review-answer-line{ font-size:13.5px; display:flex; gap:8px; }
+  .review-answer-line .lbl{ color: var(--ink-500); flex:none; width: 92px; font-size:12px; text-transform:uppercase; letter-spacing:0.03em; padding-top:1px; }
+  .review-answer-line .val.correct{ color: var(--success-700); font-weight:600; }
+  .review-answer-line .val.incorrect{ color: var(--danger-700); font-weight:600; }
+  .review-explain{ font-size:13px; color: var(--ink-700); background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 10px 12px; border:1px solid var(--border-soft); }
+  .review-explain b{ color: var(--ink-900); }
+  .copy-textarea{ margin-top:10px; width:100%; min-height:120px; font-family: var(--font-mono); font-size:12px; }
+
+  /* ============ MODAL / TOAST ============ */
+  .modal-overlay{ position:fixed; inset:0; background: color-mix(in srgb, var(--ink-900) 55%, transparent); display:flex; align-items:center; justify-content:center; z-index:100; padding: 20px; }
+  .modal{ background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 24px; max-width: 420px; width:100%; }
+  .modal h3{ font-size:17px; margin-bottom:8px; }
+  .modal p{ font-size:13.5px; color: var(--ink-700); margin-bottom: 18px; line-height:1.55; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; }
+  .toast{ position:fixed; bottom:22px; left:50%; transform: translateX(-50%) translateY(0); background: var(--ink-900); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size:13px; font-weight:600; box-shadow: var(--shadow-md); z-index:200; opacity:0; pointer-events:none; transition: opacity .18s ease, transform .18s ease; }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(-6px); }
+
+  .hint-banner{ display:flex; gap:10px; align-items:flex-start; background: var(--accent-050); border:1px solid var(--accent-100); border-radius: var(--radius-md); padding: 12px 14px; font-size:13px; color: var(--ink-700); margin-bottom:20px; }
+  .hint-banner b{ color: var(--accent-700); }
+  .section-title{ font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color: var(--ink-500); margin: 26px 0 12px; }
+  .section-title:first-child{ margin-top:0; }
+  .dropzone{ border:1.5px dashed var(--border); border-radius: var(--radius-md); padding: 22px; text-align:center; font-size:13px; color: var(--ink-500); background: var(--surface-sunken); }
+  .dropzone input[type=file]{ font-size:13px; margin-top:8px; }
+</style>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark">Ôn Thi</span>
+      <span class="brand-tag">FPT practice-test trainer</span>
+    </div>
+    <div class="topbar-right">
+      <div class="unsaved-note" title="Your terms, subjects, and banks are saved automatically in this browser. A test in progress is not saved if you leave it before submitting.">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>
+        <span class="unsaved-note-text">Saved in this browser</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- ===================== LIBRARY ===================== -->
+    <section class="view" id="view-library">
+      <div class="view-head">
+        <div>
+          <h1>Question banks</h1>
+          <div class="sub">Organized by term. Each subject gets its own window — import a bank into it, tag it FE or PT, and it's numbered automatically. Saved automatically in this browser, so it's still here next time you open this file.</div>
+        </div>
+      </div>
+      <div id="library-body"></div>
+    </section>
+
+    <!-- ===================== IMPORT ===================== -->
+    <section class="view" id="view-import">
+      <div class="view-head">
+        <div>
+          <h1>Import a bank</h1>
+          <div class="sub">Upload a <span class="num">.txt</span> or <span class="num">.json</span> file you or Claude drafted. Nothing is added until you review the preview and confirm.</div>
+        </div>
+        <button class="btn btn-secondary" data-action="go-library">← Back to banks</button>
+      </div>
+      <div id="import-body"></div>
+    </section>
+
+    <!-- ===================== SETUP ===================== -->
+    <section class="view" id="view-setup">
+      <div class="view-head">
+        <div>
+          <h1>Set up your test</h1>
+          <div class="sub">Configured fresh every time — nothing here is remembered between tests except within this browser tab.</div>
+        </div>
+        <button class="btn btn-secondary" data-action="go-library">← Back to banks</button>
+      </div>
+      <div id="setup-body"></div>
+    </section>
+
+    <!-- ===================== TEST ===================== -->
+    <section class="view" id="view-test">
+      <div id="test-body"></div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section class="view" id="view-results">
+      <div id="results-body"></div>
+    </section>
+
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     SAMPLE BANK — MAD101 (Discrete Mathematics), text-only subset
+     of a real FPT final-exam question set, used to exercise the
+     import → test → results loop with real content.
+     ============================================================ */
+  var MAD101_POOL = "[SUBJECT: MAD101]\n" +
+"\n" +
+"Q1. Given the binary search algorithm:\n" +
+"\n" +
+"Procedure Binarysearch(a₁ < a₂ < ... < aₙ, x: integer)\n" +
+"i := 1\n" +
+"j := n\n" +
+"while (i < j)\n" +
+"    m := ⌊(i + j) / 2⌋\n" +
+"    if x > aₘ then i := m + 1\n" +
+"    else j := m\n" +
+"if x = aᵢ then location := i\n" +
+"else location := 0\n" +
+"\n" +
+"If input = 2, 4, 5, 7, 8, 9, 10, 13 and x = 6, after the third time of dividing into sublists, the sublist to be considered is ____\n" +
+"A. 7\n" +
+"B. 7, 8\n" +
+"C. 5, 7\n" +
+"D. 5\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Each pass compares x=6 to the midpoint (a₄=7, then a₂=4, then a₃=5), narrowing i..j until only a₄=7 remains (A); B and C are earlier, wider sublists and D keeps the wrong lone element.\n" +
+"\n" +
+"Q2. Given f(n) = 3f(n/2) + 1, f(1) = 1. Find f(32).\n" +
+"A. 364\n" +
+"B. 278\n" +
+"C. 156\n" +
+"D. 428\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Unrolling the recurrence gives f(2)=4, f(4)=13, f(8)=40, f(16)=121, f(32)=364 (A); the other options don't satisfy f(n)=3f(n/2)+1 at any step.\n" +
+"\n" +
+"Q3. Let a = 296 div 19, b = -125 div 19. Find a - b.\n" +
+"A. 20\n" +
+"B. 22\n" +
+"C. 21\n" +
+"D. 23\n" +
+"E. None of the other choices\n" +
+"ANSWER: B\n" +
+"EXPLAIN: div rounds toward negative infinity, so a = 15 (296 = 19·15 + 11) and b = -7 (-125 = 19·(-7) + 8), giving a - b = 22 (B); truncating instead of flooring produces the other options.\n" +
+"\n" +
+"Q4. Find the output of the recursive algorithm if input n = 5.\n" +
+"\n" +
+"procedure TT(n: integer);\n" +
+"If n=1 then f(1):=0\n" +
+"else f(n):=f(n-1)*n;\n" +
+"A. -120\n" +
+"B. -240\n" +
+"C. 0\n" +
+"D. 120\n" +
+"E. 240\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Because f(1) = 0, every later term multiplies by that zero (f(2)=0*2, f(3)=0*3, ...), so f(5) stays 0 (C) no matter what the multiplying n values suggest.\n" +
+"\n" +
+"Q5. Find the binary expansion of (204)₅\n" +
+"A. 1110100\n" +
+"B. 11101110\n" +
+"C. 110110\n" +
+"D. 1101110\n" +
+"E. None of the other choices\n" +
+"ANSWER: C\n" +
+"EXPLAIN: (204)₅ converts to decimal as 2·25 + 0·5 + 4 = 54, and 54 in binary is 110110 (C); the other options mis-convert the base-5 digits straight into binary.\n" +
+"\n" +
+"Q6. How many functions are O(x³)?\n" +
+"(i) f(x) = (2x + 1)(x² + 1)\n" +
+"(ii) g(x) = ⌊x⌋⌈x⌉log x\n" +
+"(iii) h(x) = x⁴ + 2x\n" +
+"A. 0\n" +
+"B. 1\n" +
+"C. 2\n" +
+"D. 3\n" +
+"ANSWER: C\n" +
+"EXPLAIN: f(x) is degree 3 and g(x) grows like x²log x, both bounded above by x³, while h(x) is degree 4 and is not — so exactly 2 (C) qualify.\n" +
+"\n" +
+"Q7. Given the universal set U = {1,2,3,4,5,6,7,8,9,10}. Represent the subset {1,2,5,7,8,10} by a bit string whose i-th bit is 1 if i belongs to that subset, and is 0 otherwise. What is that bit string?\n" +
+"A. 1100101101\n" +
+"B. 0011010010\n" +
+"C. 0110100110\n" +
+"D. 1001011001\n" +
+"E. None of the other choices\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Marking a 1 at positions 1,2,5,7,8,10 and 0 elsewhere gives 1100101101 (A); the other strings mark the complement or shift the positions.\n" +
+"\n" +
+"Q8. Find 7⁷ mod 41.\n" +
+"A. None of the other choices is correct\n" +
+"B. 16\n" +
+"C. 17\n" +
+"D. 15\n" +
+"E. 18\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Successive squaring gives 7²≡8, 7⁴≡23, 7⁶≡20 (mod 41), so 7⁷ = 7⁶·7 ≡ 20·7 ≡ 17 (mod 41) (C); the other values come from an arithmetic slip in that chain.\n" +
+"\n" +
+"Q9. The number n = 326700000 can be written uniquely as a product of powers of distinct primes, n = aˣ bʸ cᶻ dᵗ, where a, b, c, d are primes. Find x+y+z+t.\n" +
+"A. 11\n" +
+"B. 15\n" +
+"C. 17\n" +
+"D. 13\n" +
+"ANSWER: B\n" +
+"EXPLAIN: Factoring gives n = 2⁵·3³·5⁵·11², so the exponents sum to 5+3+5+2 = 15 (B); the other totals come from mis-factoring one of the primes.\n" +
+"\n" +
+"Q10. How many edges in a tree of 10000 vertices?\n" +
+"A. 10002\n" +
+"B. 10001\n" +
+"C. 9999\n" +
+"D. 10000\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Every tree has exactly one fewer edge than its vertex count, so 10000 vertices give 9999 edges (C).\n" +
+"\n" +
+"Q11. What is the value of the following postfix expression?\n" +
+"\n" +
+"3 2 * 2 ↑ 5 3 - 8 4 / * -\n" +
+"A. 18\n" +
+"B. 22\n" +
+"C. None of the choices is correct\n" +
+"D. 32\n" +
+"E. 16\n" +
+"ANSWER: D\n" +
+"EXPLAIN: Evaluating left to right: 3 2 * = 6, 6 2 ↑ = 36, 5 3 - = 2, 8 4 / = 2, 2 2 * = 4, then 36 - 4 = 32 (D).\n" +
+"\n" +
+"Q12. To encode a message consisting of only the letters {a, b, i, n, s, t}, we want to use the following prefix coding scheme\n" +
+"a: 10, b: 01, i: 001, n: 110, s: 1111, t: (to be determined)\n" +
+"Which of the following bit string could be used to encode the letter t?\n" +
+"A. 0001\n" +
+"B. 111\n" +
+"C. 100\n" +
+"D. None of the other choices is correct\n" +
+"E. 1\n" +
+"ANSWER: A\n" +
+"EXPLAIN: 0001 doesn't sit on the same branch as any assigned codeword, so it stays prefix-free (A); 111 is a prefix of s's code 1111, and 100 shares the prefix 10 already used by a, so both break the prefix-free rule.\n" +
+"\n" +
+"Q13. Let a₁, a₂, ... be the sequence\n" +
+"1, 0, 0, 1, 1, 1, 0, 0, 0, 0, ...\n" +
+"Find a₁₀₀ and a₂₀₁.\n" +
+"A. 1 and 1\n" +
+"B. 0 and 1\n" +
+"C. 0 and 0\n" +
+"D. 1 and 0\n" +
+"ANSWER: C\n" +
+"EXPLAIN: The blocks (alternating 1s and 0s) end at triangular numbers 1, 3, 6, 10, ...; working out which block contains index 100 and which contains 201 places both inside a \"0\" block (C).\n" +
+"\n" +
+"Q14. To prove that P(n) is true for all positive integers n, where P(n) is a propositional function, we can apply \"Mathematical Induction\". What is basis step?\n" +
+"(i) Verify that P(k+1) is true for some positive integer k.\n" +
+"(ii) Prove that P(0) is true.\n" +
+"(iii) Show that the conditional statement P(k) → P(k+1) is true for all positive integers k.\n" +
+"(iv) Verify that P(1) is true.\n" +
+"A. (ii)\n" +
+"B. (iv)\n" +
+"C. (iii)\n" +
+"D. (i)\n" +
+"ANSWER: B\n" +
+"EXPLAIN: The basis step only needs to confirm the smallest case, P(1) (B); checking P(0) applies to induction starting at 0, and (i)/(iii) both describe the inductive step, not the basis.\n" +
+"\n" +
+"Q15. Given X = {∅, {∅}, {a, c}}, Y = {y, {z, z}, y}.\n" +
+"How many functions are there from Y to X?\n" +
+"A. None of the other choices is correct\n" +
+"B. 8\n" +
+"C. 16\n" +
+"D. 9\n" +
+"E. 12\n" +
+"ANSWER: D\n" +
+"EXPLAIN: As sets, duplicates collapse: Y has only 2 distinct elements (y and {z}) and X has 3 (∅, {∅}, {a,c}), so the function count is 3² = 9 (D).\n" +
+"\n" +
+"Q16. Find a recursive definition for the set of all integers not divisible by 3.\n" +
+"(i) 1 ∈ S, if a ∈ S then a+3 ∈ S, a-3 ∈ S\n" +
+"(ii) 1 ∈ S, if a ∈ S then a+3 ∈ S\n" +
+"(iii) 1,2 ∈ S, if a ∈ S then a+3 ∈ S\n" +
+"(iv) 1, 2 ∈ S, if a ∈ S then a+3 ∈ S, a-3 ∈ S\n" +
+"A. (ii)\n" +
+"B. None of the other choices is correct\n" +
+"C. (iv)\n" +
+"D. (iii)\n" +
+"E. (i)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Both residues 1 and 2 (mod 3) must seed the set, and stepping by ±3 in both directions keeps every generated value off multiples of 3 — that's exactly (iv) (C); the others miss a starting residue or only step in one direction.\n" +
+"\n" +
+"Q17. Let p, q be the propositions\n" +
+"p = \"She is out of work\"\n" +
+"q = \"She spends less on clothes\"\n" +
+"Translate the sentence into logical expression\n" +
+"\"Although she is out of work, she doesn't spend less on clothes.\"\n" +
+"(i) p → ¬q\n" +
+"(ii) p ∧ ¬q\n" +
+"(iii) p ∨ ¬q\n" +
+"(iv) p ↔ ¬q\n" +
+"(v) ¬q → p\n" +
+"A. (i)\n" +
+"B. (v)\n" +
+"C. (ii)\n" +
+"D. (iii)\n" +
+"E. (iv)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: \"Although X, Y\" asserts both X and Y are true at once, so it's a conjunction, p ∧ ¬q (C), not a conditional like (i) or (v).\n" +
+"\n" +
+"Q18. Give a big-O estimate for the number of multiplications and additions used in the following algorithm.\n" +
+"\n" +
+"procedure Horner(c, a₀, a₁, a₂, ..., aₙ: real numbers)\n" +
+"y := aₙ\n" +
+"for i := 1 to n\n" +
+"    y := y*c + aₙ₋ᵢ\n" +
+"(i) O(n)\n" +
+"(ii) O(1)\n" +
+"(iii) O(√n)\n" +
+"(iv) O(log n)\n" +
+"A. None of the other choices is correct\n" +
+"B. (i)\n" +
+"C. (iv)\n" +
+"D. (ii)\n" +
+"E. (iii)\n" +
+"ANSWER: B\n" +
+"EXPLAIN: The loop runs exactly n times with one multiplication and one addition each iteration, so the cost is linear, O(n), matching (i) (B).\n" +
+"\n" +
+"Q19. A soccer tournament has 20 teams. Each team plays each other twice (first leg and second leg). How many games are there in the tournament?\n" +
+"A. 40\n" +
+"B. 400\n" +
+"C. 380\n" +
+"D. 190\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: C\n" +
+"EXPLAIN: There are C(20,2) = 190 distinct pairings, and each pairing plays twice, giving 380 games (C).\n" +
+"\n" +
+"Q20. Let A = {0,2,4,6,8,10}, B = {1,2,3,4,5,6}, C = {1,2,3,4,5,7,8,9}.\n" +
+"Find (A ∪ B) ∩ C.\n" +
+"A. {0,1,2,3,4,5,6}\n" +
+"B. {1,2,3,4,5}\n" +
+"C. {1,2,3,4,5,6,8}\n" +
+"D. {1,2,3,4,5,8}\n" +
+"ANSWER: D\n" +
+"EXPLAIN: A ∪ B = {0,1,2,3,4,5,6,8,10}; intersecting with C keeps only the shared elements {1,2,3,4,5,8} (D), dropping 0, 6 and 10 which aren't in C.\n" +
+"\n" +
+"Q21. Which integer is congruent to 5 mod 17?\n" +
+"A. -29\n" +
+"B. 80\n" +
+"C. -122\n" +
+"D. 103\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: -29 = 17·(-2) + 5, so -29 ≡ 5 (mod 17) (A); the other options leave a different remainder when divided by 17.\n" +
+"\n" +
+"Q22. Find the composite function (f ∘ g)(x) = f(g(x)) given that f(x) = 2x and g(x) = x².\n" +
+"(i) 2x²\n" +
+"(ii) x²\n" +
+"(iii) 4x²\n" +
+"(iv) 3x²\n" +
+"A. (iii)\n" +
+"B. (ii)\n" +
+"C. (i)\n" +
+"D. None of the other choices is correct\n" +
+"E. (iv)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Substituting g(x) into f gives f(x²) = 2·x² = 2x² (C); the other options either skip the substitution or double an extra factor.\n" +
+"\n" +
+"Q23. Find a proposition with the given truth table:\n" +
+"\n" +
+"p  q  ?\n" +
+"T  T  T\n" +
+"T  F  F\n" +
+"F  T  T\n" +
+"F  F  F\n" +
+"\n" +
+"(i) ¬p ∧ q\n" +
+"(ii) q ∨ (¬p ∧ q)\n" +
+"A. Only (i)\n" +
+"B. Only (ii)\n" +
+"C. Both (i) and (ii)\n" +
+"D. None of the other choices is correct\n" +
+"ANSWER: B\n" +
+"EXPLAIN: Checking row by row, q ∨ (¬p ∧ q) reproduces the table exactly (B); ¬p ∧ q alone gives false on the first row, where the table says true.\n" +
+"\n" +
+"Q24. Find the value of the expression\n" +
+"\n" +
+"(101101 ∨ 110001) ⊕ 001101\n" +
+"A. 101100\n" +
+"B. 110000\n" +
+"C. 001101\n" +
+"D. 111101\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: B\n" +
+"EXPLAIN: 101101 ∨ 110001 gives 111101, and 111101 ⊕ 001101 gives 110000 (B).\n" +
+"\n" +
+"Q25. Find a proposition that is logically equivalent to\n" +
+"\n" +
+"(p → q) ∨ (¬p → q)\n" +
+"A. q\n" +
+"B. F\n" +
+"C. p\n" +
+"D. T\n" +
+"ANSWER: D\n" +
+"EXPLAIN: If p is false, p → q is automatically true; if p is true, ¬p → q is automatically true — one side always holds, so the disjunction is a tautology, T (D).\n" +
+"\n" +
+"Q26. Let C(x) be the statement \"x is a student in your school\",\n" +
+"     P(x) the statement \"x plays badminton\"\n" +
+"     J(x) the statement \"x knows the computer language Java.\"\n" +
+"The domain for quantifiers consists of all people.\n" +
+"\n" +
+"Express the sentence\n" +
+"\"All students at your school either play badminton or know Java, but not both.\"\n" +
+"in terms of C(x), P(x), J(x), quantifiers, and logical connectives.\n" +
+"\n" +
+"(i) ∀x (C(x) ∧ (P(x) ∨ J(x)))\n" +
+"(ii) ∀x (C(x) → (P(x) ∨ J(x)))\n" +
+"(iii) ∀x (C(x) → (P(x)⊕J(x)))\n" +
+"(iv) ∀x (C(x) ∧ (P(x)⊕J(x)))\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: \"Either...but not both\" is exclusive-or, and the sentence only constrains students via an implication rather than claiming everyone is a student, matching (iii) (C).\n" +
+"\n" +
+"Q27. Consider two following propositional functions with a domain containing all people in Vietnam.\n" +
+"\n" +
+"P(x) = \"x was born in Hanoi\"\n" +
+"Q(x) = \"x has visited the Temple of Literature\".\n" +
+"\n" +
+"Which of the following statements means\n" +
+"\"Every people in Hanoi has visited the Temple of Literature\"?\n" +
+"\n" +
+"(i) ∃x(P(x) ∧ Q(x))\n" +
+"(ii) ∀x (P(x) → Q(x))\n" +
+"(iii) ∃x (P(x) → Q(x))\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. None of the other choices is correct\n" +
+"ANSWER: B\n" +
+"EXPLAIN: \"Every person in Hanoi visited...\" is a universal implication, ∀x (P(x) → Q(x)) (B); (i) only claims some overlap exists, and (iii) is trivially satisfied by anyone not born in Hanoi.\n" +
+"\n" +
+"Q28. Let P(x,y) = \"x and y are integer numbers such that x + 2y = 5\".\n" +
+"Which of the following propositions is true?\n" +
+"\n" +
+"(i) ∃y P(2, y)\n" +
+"(ii) ∀x ∃y P(x, y)\n" +
+"(iii) ∀y ∃x P(x, y)\n" +
+"(iv) ∀x ∀y P(x, y)\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: For any y, x = 5 - 2y is always an integer, so ∀y ∃x P(x,y) holds (C); (i) fails since 2 + 2y = 5 has no integer solution, and (ii) fails whenever x is even.\n" +
+"\n" +
+"Q29. Which statement is the negation of\n" +
+"\n" +
+"∃x∃y (F(x,y) ∧ ∀z L(y,z))?\n" +
+"(i) ∃x∃y (¬F(x,y) ∨ ¬∀z L(y,z))\n" +
+"(ii) ∀x∀y (¬F(x,y) ∧ ∃z ¬L(y,z))\n" +
+"(iii) ∀x∀y (¬F(x,y) ∨ ∃z ¬L(y,z))\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. None of the other choices is correct\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Negating flips both existential quantifiers to universal and turns the inner ∧ into an ∨ of negations, matching (iii); (i) keeps the wrong quantifiers and (ii) wrongly keeps ∧.\n" +
+"\n" +
+"Q30. Which arguments are valid?\n" +
+"(i) If Andy gets sick, she will not go to the class. She didn't go to the class yesterday. Therefore, she got sick yesterday.\n" +
+"(ii) If Andy gets sick, she will not go to the class. She do not get sick today. Therefore, she will go to the class today.\n" +
+"(iii) If Andy gets sick, she will not go to the class. She went to the class yesterday. Therefore, she did not get sick yesterday.\n" +
+"A. Only (i)\n" +
+"B. Only (ii)\n" +
+"C. Only (iii)\n" +
+"D. None of the other answers are correct\n" +
+"E. All of (i), (ii), (iii)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: (iii) is modus tollens on \"sick → ¬class\" (valid); (i) affirms the consequent and (ii) denies the antecedent, both classic fallacies.\n" +
+"\n" +
+"Q31. Which of the following sets is the power set of A = {∅, a}?\n" +
+"(i) {∅,{a},{∅,a}}\n" +
+"(ii) {∅,{a},{∅},{a,∅}}\n" +
+"(iii) {∅,{a},{∅},{a,{∅}}}\n" +
+"(iv) {∅,{a,∅}}\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: B\n" +
+"EXPLAIN: A has 2 elements, so its power set needs exactly 4 subsets: ∅, {a}, {∅}, and {a, ∅} — that's exactly (ii); (i) is missing {∅} as a subset in its own right.\n" +
+"\n" +
+"Q32. Let U = {a, b, c, d, e, f, g, h, i, j}.\n" +
+"The bit string representing the subset {a, c, d, g, h, i} is ____\n" +
+"A. 10 1110 1110\n" +
+"B. 10 1101 1110\n" +
+"C. 10 1100 1011\n" +
+"D. 10 1100 1110\n" +
+"E. None of the other choices\n" +
+"ANSWER: D\n" +
+"EXPLAIN: Marking 1 for a, c, d, g, h, i and 0 for b, e, f, j in order gives 1011001110, grouped as 10 1100 1110 (D).\n" +
+"\n" +
+"Q33. Let X = {1, 2, 3, 4, 5}, Y = {0, 3, 6, 9}.\n" +
+"Which of the following sets has the minimal cardinality?\n" +
+"(i) X ∩ Y\n" +
+"(ii) X − Y\n" +
+"(iii) Y − X\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"ANSWER: A\n" +
+"EXPLAIN: X ∩ Y = {3}, size 1; X − Y = {1,2,4,5}, size 4; Y − X = {0,6,9}, size 3 — the intersection is smallest (A).\n" +
+"\n" +
+"Q34. Which of the following rules defines a function from the set of real numbers to the set of integers?\n" +
+"\n" +
+"f(x)= 1 / ⌊x⌋\n" +
+"g(x)= ⌈x + π⌉\n" +
+"h(x)= √(x² + 1)\n" +
+"A. g\n" +
+"B. f\n" +
+"C. h\n" +
+"D. f, g and h\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: ⌈x+π⌉ always returns an integer for every real input, so g is a valid function into Z (A); f is undefined when ⌊x⌋=0, and h generally isn't an integer.\n" +
+"\n" +
+"Q35. Which proposition is FALSE for any real number x?\n" +
+"(i) ⌊⌈x⌉⌋ = ⌈x⌉\n" +
+"(ii) ⌈⌊x⌋⌉ = ⌊x⌋\n" +
+"(iii) ⌊xy⌋ = ⌊x⌋⌊y⌋\n" +
+"A. None of the other choices is correct\n" +
+"B. (i)\n" +
+"C. (ii)\n" +
+"D. (iii)\n" +
+"ANSWER: D\n" +
+"EXPLAIN: (i) and (ii) hold because ⌈x⌉ and ⌊x⌋ are already integers, so the outer function does nothing; (iii) fails in general, e.g. x=y=1.5 gives ⌊2.25⌋=2 but ⌊1.5⌋⌊1.5⌋=1 (D).\n" +
+"\n" +
+"Q36. List the first 5 terms of the sequence whose nᵗʰ term is 2ⁿ - n! for n = 0, 1, 2, ...\n" +
+"A. 0, 1, 2, 2, -18\n" +
+"B. 0, 1, 2, 3, -8\n" +
+"C. 1, 1, 2, 2, -8\n" +
+"D. 0, 1, 2, 2, -8\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: D\n" +
+"EXPLAIN: 2⁰-0!=0, 2¹-1!=1, 2²-2!=2, 2³-3!=2, 2⁴-4!=-8, giving 0, 1, 2, 2, -8 (D).\n" +
+"\n" +
+"Q37. Which of the following procedures is algorithm?\n" +
+"\n" +
+"procedure TT1(n: integer)\n" +
+"x:= 0\n" +
+"while n > 0 do (n:= n+1, x:=nx)\n" +
+"\n" +
+"procedure TT2(n: integer)\n" +
+"x:= 0\n" +
+"while n>0 do (n:= n-1, x:=x/n)\n" +
+"\n" +
+"procedure TT3(n: integer)\n" +
+"x:= 0\n" +
+"while n>0 do (x:=nx, n:= n+1)\n" +
+"\n" +
+"procedure TT4(n: integer)\n" +
+"x:= 0\n" +
+"while n > 0 do (x:=x/n, n:= n-1)\n" +
+"A. TT1\n" +
+"B. TT4\n" +
+"C. TT2\n" +
+"D. TT3\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: B\n" +
+"EXPLAIN: An algorithm must halt: TT4 decreases n each pass so its loop terminates (B); TT1 and TT3 increase n forever, and TT2 keeps dividing by a shrinking n, hitting a division by zero before it could stop.\n" +
+"\n" +
+"Q38. Given the Insertion sort algorithm (See picture)\n" +
+"\n" +
+"Procedure Insertionsort(a₁,a₂,...,aₙ: integer)\n" +
+"\n" +
+"for i = 2 to n do\n" +
+"    j := 1\n" +
+"    while aⱼ < aᵢ\n" +
+"        j := j+1\n" +
+"    temp := aᵢ\n" +
+"    for k := i down to j+1\n" +
+"        aₖ := aₖ₋₁\n" +
+"    aᵢ := temp\n" +
+"\n" +
+"If input = 7, 2, 4, 3, 1, 6, 5, after running the outer loop with i = 4, the order of the elements in the list is ____\n" +
+"A. 2, 3, 4, 7, 1, 6, 5\n" +
+"B. 2, 4, 7, 3, 1, 6, 5\n" +
+"C. 2, 4, 7, 1, 3, 6, 5\n" +
+"D. 1, 2, 3, 4, 7, 6, 5\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Each pass inserts aᵢ into its sorted position among the first i elements; after i=2,3,4 the first four elements settle into sorted order 2,3,4,7 while the rest stay untouched, giving 2, 3, 4, 7, 1, 6, 5 (A).\n" +
+"\n" +
+"Q39. Suppose that f(n) is O(log n), g(n) is O(1) and h(n) is O(n). Find the best big-O estimate of\n" +
+"\n" +
+"(f(n))³ + (g(n) + 2) * h(n)\n" +
+"(i) O(log n)\n" +
+"(ii) O(n)\n" +
+"(iii) O(n log n)\n" +
+"(iv) O(n²)\n" +
+"(v) O(n² log n)\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"E. (v)\n" +
+"ANSWER: B\n" +
+"EXPLAIN: (f(n))³ is O((log n)³), which grows slower than n, and (g(n)+2)*h(n) is O(n); the sum is dominated by the O(n) term (B).\n" +
+"\n" +
+"Q40. What is the largest n for which one can solve within one second using an algorithm that requires f(n) = 2^(n²) bit operations, where each bit operation is carried out in 10⁻¹² seconds?\n" +
+"A. 6\n" +
+"B. 7\n" +
+"C. 39\n" +
+"D. 40\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Solvable in one second means 2^(n²)·10⁻¹² ≤ 1, i.e. n² ≤ log₂(10¹²), about 39.9, so n ≤ 6.3 — the largest integer n is 6 (A).\n" +
+"\n" +
+"Q41. A sequence of pseudorandom numbers is generated as follows\n" +
+"\n" +
+"x₀ = 3\n" +
+"xₙ = 5xₙ₋₁ + 4 mod 7, for n > 0\n" +
+"Find x₄.\n" +
+"A. 6\n" +
+"B. 4\n" +
+"C. 2\n" +
+"D. 0\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: D\n" +
+"EXPLAIN: Stepping through gives x₁=5, x₂=1, x₃=2, x₄=(5·2+4) mod 7 = 14 mod 7 = 0 (D).\n" +
+"\n" +
+"Q42. The prime factorization of 1025 is p²q. Find q − p.\n" +
+"A. 36\n" +
+"B. 46\n" +
+"C. 11\n" +
+"D. 66\n" +
+"ANSWER: A\n" +
+"EXPLAIN: 1025 = 5²·41, so p=5 and q=41, giving q − p = 36 (A).\n" +
+"\n" +
+"Q43. Find the greatest common divisor of 2³·3²·5·7 and 2⁴·5²·11³\n" +
+"A. 2310\n" +
+"B. 40\n" +
+"C. 120\n" +
+"D. 360\n" +
+"ANSWER: B\n" +
+"EXPLAIN: The gcd takes the lowest power of each shared prime: 2³ (lower than 2⁴) and 5¹ (lower than 5²); 3, 7, and 11 aren't shared, so gcd = 2³·5 = 40 (B).\n" +
+"\n" +
+"Q44. Convert (2BE0)₁₆ into binary expansion.\n" +
+"(i) 0011101111100000\n" +
+"(ii) 0010101011100000\n" +
+"(iii) 0010101111100000\n" +
+"A. (iii)\n" +
+"B. None of the other choices is correct\n" +
+"C. (i)\n" +
+"D. (ii)\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Each hex digit expands to 4 bits: 2=0010, B=1011, E=1110, 0=0000; concatenating gives 0010 1011 1110 0000, matching (iii) (A).\n" +
+"\n" +
+"Q45. Find gcd(899, 941).\n" +
+"A. 13\n" +
+"B. 17\n" +
+"C. 29\n" +
+"D. 31\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: E\n" +
+"EXPLAIN: The Euclidean algorithm gives 941=899·1+42, 899=42·21+17, 42=17·2+8, 17=8·2+1, so gcd(899,941)=1, matching none of the listed numbers (E).\n" +
+"\n" +
+"Q46. A formula for the sum of the first n even positive integers is ____\n" +
+"(i) n(n+1)\n" +
+"(ii) (n+1)²\n" +
+"(iii) (n-1)²\n" +
+"(iv) 2n²\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: A\n" +
+"EXPLAIN: 2+4+...+2n = 2·(1+2+...+n) = 2·n(n+1)/2 = n(n+1) (A).\n" +
+"\n" +
+"Q47. Suppose that f is defined recursively by f(0) = 2 and\n" +
+"\n" +
+"f(n+1) = f(n)² + 2f(n) − 3 for n ≥ 0.\n" +
+"Find f(3).\n" +
+"A. 32\n" +
+"B. 15\n" +
+"C. 1085\n" +
+"D. 93\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: C\n" +
+"EXPLAIN: f(1) = 4+4-3 = 5, f(2) = 25+10-3 = 32, f(3) = 1024+64-3 = 1085 (C).\n" +
+"\n" +
+"Q48. Let S be the subset of the set of ordered pairs of integers defined recursively by\n" +
+"\n" +
+"Basis step: (0, 0) ∈ S.\n" +
+"Recursive step: If (a, b) ∈ S, then (a+2, b+3) ∈ S and\n" +
+"                                  (a+3, b+2) ∈ S.\n" +
+"\n" +
+"Which element is in S?\n" +
+"A. (7, 8)\n" +
+"B. (6, 7)\n" +
+"C. (8, 9)\n" +
+"D. (5, 10)\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Taking two (a+2,b+3) steps and one (a+3,b+2) step from (0,0) reaches exactly (7,8) (A); the other options either break the coordinate-sum-of-5-per-step pattern or can't be reached with a whole number of each step type.\n" +
+"\n" +
+"Q49. Given the recursive algorithm\n" +
+"\n" +
+"procedure T(n: integer)\n" +
+"if n < 3 then\n" +
+"    return 3\n" +
+"else if (n mod 2 = 0) then\n" +
+"    return n\n" +
+"else\n" +
+"    return 3*T(n-1) - 2\n" +
+"\n" +
+"Find output if n = 9.\n" +
+"A. 22\n" +
+"B. 25\n" +
+"C. 27\n" +
+"D. 9\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: T(3)=3T(2)-2=3·3-2=7, T(4)=4, T(5)=3·4-2=10, T(6)=6, T(7)=3·6-2=16, T(8)=8, T(9)=3·8-2=22 (A).\n" +
+"\n" +
+"Q50. Find the output of the recursive algorithm if input n = 5.\n" +
+"\n" +
+"procedure TT(n: integer);\n" +
+"If n=1 then f(1):=4\n" +
+"else f(n):=f(n-1)*n;\n" +
+"A. 120\n" +
+"B. 240\n" +
+"C. 360\n" +
+"D. 480\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: D\n" +
+"EXPLAIN: f(1)=4, f(2)=8, f(3)=24, f(4)=96, f(5)=480 (D).\n" +
+"\n" +
+"Q51. How many one-to-one functions from a set of 5 elements to a set of 4 elements?\n" +
+"A. 0\n" +
+"B. 24\n" +
+"C. 120\n" +
+"D. 20\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: An injective function can't exist when the domain is larger than the codomain, so there are 0 (A).\n" +
+"\n" +
+"Q52. How many positive integers not exceeding 200 and divisible by 5 or 7?\n" +
+"A. 65\n" +
+"B. 64\n" +
+"C. 66\n" +
+"D. 63\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: D\n" +
+"EXPLAIN: There are ⌊200/5⌋=40 multiples of 5, ⌊200/7⌋=28 multiples of 7, and ⌊200/35⌋=5 multiples of both; by inclusion-exclusion, 40+28-5=63 (D).\n" +
+"\n" +
+"Q53. Suppose that a person deposits $16,000 in a savings account at a bank yielding 12% per year with interest compounded annually. How much will be in the account after 20 years? Round to the nearest dollar.\n" +
+"A. $154,341\n" +
+"B. $160,001\n" +
+"C. $179,200\n" +
+"D. $192,000\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Compounding gives 16000 · 1.12²⁰, which rounds to $154,341 (A).\n" +
+"\n" +
+"Q54. What of the following is a form of a divide-and-conquer recurrence relation?\n" +
+"(i) f(n) = 2f(n − 1) + 1;\n" +
+"(ii) f(n) = f(n − 1) + n;\n" +
+"(iii) f(n) = f(n − 1) + f(n − 2);\n" +
+"(iv) f(n) = af(n/b) + g(n).\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: D\n" +
+"EXPLAIN: Divide-and-conquer recurrences shrink the problem by a factor n/b, which only (iv) does — the others all recurse on n-1 or n-2, one step smaller at a time (D).\n" +
+"\n" +
+"Q55. Does there exist a simple graph with 5 vertices whose degrees are\n" +
+"(i) 3, 3, 3, 3, 2\n" +
+"(ii) 1, 2, 3, 4, 4\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (i) and (ii)\n" +
+"D. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: (i) has an even degree sum (14) and can be realized; (ii) forces both degree-4 vertices to connect to everyone else including each other and the lone degree-1 vertex, which no 5-vertex graph can satisfy consistently, so only (i) works (A).\n" +
+"\n" +
+"Q56. How many rows are there in the adjacency matrix of W₅?\n" +
+"A. 6\n" +
+"B. 7\n" +
+"C. 8\n" +
+"D. 9\n" +
+"E. 10\n" +
+"ANSWER: A\n" +
+"EXPLAIN: The wheel graph W₅ has 5 outer vertices plus 1 hub, 6 vertices total, so its adjacency matrix has 6 rows (A).\n" +
+"\n" +
+"Q57. Let G be an undirected graph of four vertices A, B, C, D with the incidence matrix\n" +
+"\n" +
+"[1 0 1 1 0 0 0]\n" +
+"[1 1 1 0 0 1 0]\n" +
+"[0 1 0 1 0 0 1]\n" +
+"[0 0 0 0 1 0 1]\n" +
+"\n" +
+"Which of the following statements is true?\n" +
+"A. G is a simple graph.\n" +
+"B. G is a multigraph.\n" +
+"C. G has no multiple edges.\n" +
+"D. G has loops.\n" +
+"ANSWER: D\n" +
+"EXPLAIN: A column with a single 1 (edge 5, touching only D) represents a loop at that vertex in an incidence matrix, so G has loops (D); that alone rules out G being simple.\n" +
+"\n" +
+"Q58. Let G be an undirected graph with 3 vertices A, B, C and the incident matrix (in that order of vertices)\n" +
+"\n" +
+"[1 1 1 1]\n" +
+"[1 1 1 0]\n" +
+"[0 0 0 1]\n" +
+"\n" +
+"How many paths of length 2 from B to C?\n" +
+"A. 3\n" +
+"B. 2\n" +
+"C. 1\n" +
+"D. 4\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Reading the incidence matrix off as three parallel A-B edges plus one A-C edge and a loop at C, a length-2 walk from B to C must go B-A-C, giving 3 such walks through the 3 parallel A-B edges (A).\n" +
+"\n" +
+"Q59. Let G be an undirected graph with 3 vertices A, B, C. Assume that the adjacency matrix of G (in that order of vertices) is\n" +
+"\n" +
+"[1 2 0]\n" +
+"[2 0 2]\n" +
+"[0 2 2]\n" +
+"\n" +
+"How many paths of length 3 from B to C?\n" +
+"A. 24\n" +
+"B. 4\n" +
+"C. 12\n" +
+"D. 16\n" +
+"E. None of the other choices is correct\n" +
+"ANSWER: A\n" +
+"EXPLAIN: Cubing the adjacency matrix and reading the (B,C) entry counts every length-3 walk from B to C, which comes out to 24 (A).\n" +
+"\n" +
+"Q60. For which values of n does the graph Kₙ have NO Euler circuits?\n" +
+"A. Any n>2\n" +
+"B. n is odd\n" +
+"C. None of the other choices is correct\n" +
+"D. n is even\n" +
+"ANSWER: D\n" +
+"EXPLAIN: In Kₙ every vertex has degree n-1; an Euler circuit needs every vertex degree to be even, so n must be odd for a circuit to exist — Kₙ has NO Euler circuit whenever n is even (D).\n" +
+"\n" +
+"Q61. How many distinct Hamilton circuits does the complete graph K₄ have?\n" +
+"\n" +
+"Two circuits are considered the same (i.e., not distinct) if one is a rotation of the other (e.g., A-B-C-D-E-A is the same as B-C-D-E-A-B), or if one is a reversal of the other (i.e., traversed in the opposite direction, e.g., A-B-C-D-E-A is the same as A-E-D-C-B-A).\n" +
+"A. 3\n" +
+"B. 4\n" +
+"C. 6\n" +
+"D. None of the other choices is correct\n" +
+"E. 8\n" +
+"ANSWER: A\n" +
+"EXPLAIN: A complete graph Kₙ has (n-1)!/2 distinct Hamilton circuits under rotation and reversal; for n=4 that's 3!/2 = 3 (A).\n" +
+"\n" +
+"Q62. How many vertices in a full 3-ary tree with 101 leaves?\n" +
+"A. 304\n" +
+"B. None of the other choices is correct\n" +
+"C. 200\n" +
+"D. 151\n" +
+"ANSWER: D\n" +
+"EXPLAIN: In a full m-ary tree, internal vertices i and leaves L satisfy L = (m-1)i + 1, so i = (101-1)/2 = 50, giving 50 + 101 = 151 vertices total (D).\n" +
+"\n" +
+"Q63. How many leaves in a full binary tree with 61 vertices?\n" +
+"A. None of the other choices is correct\n" +
+"B. 31\n" +
+"C. 61\n" +
+"D. 30\n" +
+"E. 60\n" +
+"ANSWER: B\n" +
+"EXPLAIN: A full binary tree has vertices = 2·leaves - 1, so leaves = (61+1)/2 = 31 (B).\n" +
+"\n" +
+"Q64. Find the postfix notation for the expression\n" +
+"\n" +
+"(x-y)² + x(y+5)\n" +
+"(i) x y - 2 ↑ x y 5 + * +\n" +
+"(ii) + ↑ - x y 2 * x + 5 y\n" +
+"(iii) x - y ↑ 2 + x * y + 5\n" +
+"(iv) + ↑ - x y 2 * x + y 5\n" +
+"A. None of the other choices is correct\n" +
+"B. (i)\n" +
+"C. (ii)\n" +
+"D. (iii)\n" +
+"E. (iv)\n" +
+"ANSWER: B\n" +
+"EXPLAIN: Converting inside-out in postfix order — (x-y) becomes \"x y -\", squared becomes \"x y - 2 ↑\", and x(y+5) becomes \"x y 5 + *\" — then adding gives \"x y - 2 ↑ x y 5 + * +\" (B).\n" +
+"\n" +
+"Q65. Find the prefix form of the expression\n" +
+"\n" +
+"((x + y) ↑ 3) − 2\n" +
+"(i) - + ↑ x y 2 3\n" +
+"(ii) - x + y ↑ 2 3\n" +
+"(iii) - ↑ + x y 3 2\n" +
+"(iv) - x y + 2 ↑ 3\n" +
+"A. (i)\n" +
+"B. (ii)\n" +
+"C. (iii)\n" +
+"D. (iv)\n" +
+"ANSWER: C\n" +
+"EXPLAIN: Working outside-in in prefix order: the outer \"-\" comes first, then \"↑\" applied to (x+y) and 3, then \"+\" applied to x and y, giving \"- ↑ + x y 3 2\" (C).\n" +
+"\n" +
+"Q66. How many different spanning trees does K₂,₂ have?\n" +
+"A. 1\n" +
+"B. 2\n" +
+"C. 3\n" +
+"D. 4\n" +
+"ANSWER: D\n" +
+"EXPLAIN: K₂,₂ is a 4-cycle, and a cycle with n edges has exactly n spanning trees, one for each edge you remove — so it has 4 (D).\n";
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  var uidCounter = 1;
+  function uid(prefix){ return prefix + "_" + (uidCounter++) + "_" + Math.random().toString(36).slice(2,7); }
+
+  var STORAGE_KEY = "onthi_library_v1";
+  function saveState(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({ terms: State.terms, subjects: State.subjects })); }
+    catch(e){ /* storage unavailable or full — fail silently, in-memory state still works this session */ }
+  }
+  function loadSavedState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      var data = JSON.parse(raw);
+      if(!data || !Array.isArray(data.terms) || !Array.isArray(data.subjects) || !data.terms.length) return null;
+      return data;
+    }catch(e){ return null; }
+  }
+
+  var State = {
+    view: "library",
+    terms: [{ id: uid("term"), name: "Term 1" }],   // {id, name} — user-defined, e.g. "Term 1", "Summer 2026"
+    subjects: [],          // {id, name, termId, banks:[{id, number, examType:'FE'|'PT', questions:[...]}]}
+    importDraft: null,      // draft import state
+    setup: null,            // test configuration draft, keyed to {subjectId, bankId}
+    session: null,          // active test session
+    lastResults: null,
+    libraryUI: { addingTermOpen: false, newTermName: "", addingSubjectForTerm: null, newSubjectName: "" }
+  };
+
+  // One-time migration: older saves used exam types "PE" and "Practice" — both
+  // collapse into "PT" now. Renumber per subject so merged banks don't collide
+  // (e.g. an old "PE-01" and "Practice-01" in the same subject would otherwise
+  // both become "PT-01").
+  function migrateExamTypes(subjects){
+    var changed = false;
+    subjects.forEach(function(subj){
+      var hasLegacy = subj.banks.some(function(b){ return b.examType === "PE" || b.examType === "Practice"; });
+      if(!hasLegacy) return;
+      changed = true;
+      subj.banks.forEach(function(b){
+        if(b.examType === "PE" || b.examType === "Practice") b.examType = "PT";
+      });
+      var counter = 0;
+      subj.banks.forEach(function(b){
+        if(b.examType === "PT") b.number = ++counter;
+      });
+    });
+    return changed;
+  }
+
+  // Restore whatever was saved in this browser last time; first-ever run seeds the
+  // default MAD101 FE pool so the app isn't empty, then saves that as the starting point.
+  (function initData(){
+    var saved = loadSavedState();
+    if(saved){
+      State.terms = saved.terms;
+      State.subjects = saved.subjects;
+      if(migrateExamTypes(State.subjects)) saveState();
+      return;
+    }
+    var parsed = parseTextBank(MAD101_POOL);
+    var subj = { id: uid("subj"), name: parsed.subject, termId: State.terms[0].id, banks: [] };
+    var bank = { id: uid("bank"), number: nextBankNumber(subj, "FE"), examType: "FE", questions: parsed.questions };
+    subj.banks.push(bank);
+    State.subjects.push(subj);
+    saveState();
+  })();
+
+  /* ============================================================
+     PARSER — plain text bank format
+     ============================================================ */
+  function parseTextBank(raw){
+    var lines = raw.replace(/\r\n/g, "\n").split("\n");
+    var subject = "Untitled";
+    var questions = [];
+    var errors = [];
+    var cur = null; // {text, options:{}, order:[], answer, explain, startLine}
+    var state = "seek"; // seek | question | options | explain
+
+    function finalizeCurrent(lineNo){
+      if(!cur) return;
+      cur.text = cur.text.trim();
+      if(!cur.text){
+        errors.push("Line " + cur.startLine + ": question " + (questions.length+1) + " has no question text.");
+      } else if(cur.order.length < 2){
+        errors.push("Line " + cur.startLine + ": \"" + cur.text.slice(0,40) + "\" needs at least 2 options.");
+      } else if(!cur.answer || cur.order.indexOf(cur.answer) === -1){
+        errors.push("Line " + cur.startLine + ": \"" + cur.text.slice(0,40) + "\" has ANSWER \"" + (cur.answer||"(missing)") + "\" which doesn't match any option.");
+      } else {
+        var opts = {};
+        cur.order.forEach(function(letter){ opts[letter] = cur.options[letter].trim(); });
+        questions.push({
+          id: uid("q"),
+          text: cur.text,
+          image: cur.image || "",
+          options: opts,
+          order: cur.order.slice(),
+          answer: cur.answer,
+          explain: (cur.explain || "").trim()
+        });
+      }
+      cur = null;
+    }
+
+    for(var i=0; i<lines.length; i++){
+      var raw_ = lines[i];
+      var line = raw_.trim();
+      var lineNo = i+1;
+
+      var subjMatch = line.match(/^\[SUBJECT:\s*(.+?)\]$/i);
+      if(subjMatch){ subject = subjMatch[1].trim(); continue; }
+
+      var qMatch = line.match(/^Q\d*\.\s?(.*)$/);
+      if(qMatch){
+        finalizeCurrent(lineNo);
+        cur = { text: qMatch[1] || "", image: "", options: {}, order: [], answer: null, explain: "", startLine: lineNo };
+        state = "question";
+        continue;
+      }
+
+      if(line === ""){
+        if(cur && state === "explain"){ finalizeCurrent(lineNo); state = "seek"; }
+        else if(cur && state === "question"){ cur.text += "\n"; }
+        continue;
+      }
+
+      var optMatch = line.match(/^([A-Za-z])\.\s?(.*)$/);
+      var answerMatch = line.match(/^ANSWER:\s*([A-Za-z])\s*$/i);
+      var explainMatch = line.match(/^EXPLAIN:\s*(.*)$/i);
+      var imageMatch = line.match(/^IMAGE:\s*(.*)$/i);
+
+      if(!cur){
+        errors.push("Line " + lineNo + ": text found outside of a question block — \"" + line.slice(0,50) + "\".");
+        continue;
+      }
+
+      if(imageMatch){
+        if(imageMatch[1].trim()) cur.image = imageMatch[1].trim();
+      } else if(answerMatch){
+        cur.answer = answerMatch[1].toUpperCase();
+        state = "answer";
+      } else if(explainMatch){
+        cur.explain = explainMatch[1];
+        state = "explain";
+      } else if(state === "explain"){
+        cur.explain += " " + line;
+      } else if(optMatch && (state === "question" || state === "options")){
+        var letter = optMatch[1].toUpperCase();
+        if(cur.order.indexOf(letter) === -1) cur.order.push(letter);
+        cur.options[letter] = optMatch[2];
+        state = "options";
+      } else if(state === "question"){
+        cur.text += (cur.text ? "\n" : "") + raw_;
+      } else {
+        errors.push("Line " + lineNo + ": couldn't parse \"" + line.slice(0,50) + "\" — expected an option (A. ...), ANSWER:, or EXPLAIN:.");
+      }
+    }
+    finalizeCurrent(lines.length+1);
+
+    return { subject: subject, questions: questions, errors: errors };
+  }
+
+  function parseJsonBank(raw){
+    var errors = [];
+    var data;
+    try{ data = JSON.parse(raw); }
+    catch(e){ return { subject: "Untitled", questions: [], errors: ["Invalid JSON — " + e.message] }; }
+    if(!data || typeof data !== "object" || !Array.isArray(data.questions)){
+      return { subject: "Untitled", questions: [], errors: ["JSON must be an object with a \"questions\" array."] };
+    }
+    var questions = [];
+    data.questions.forEach(function(q, idx){
+      if(!q || !q.question || !q.options || !q.answer){
+        errors.push("Question " + (idx+1) + " is missing question/options/answer.");
+        return;
+      }
+      var order = Object.keys(q.options);
+      if(order.length < 2){ errors.push("Question " + (idx+1) + " needs at least 2 options."); return; }
+      if(order.indexOf(q.answer) === -1){ errors.push("Question " + (idx+1) + "'s answer \"" + q.answer + "\" doesn't match any option key."); return; }
+      questions.push({ id: uid("q"), text: String(q.question), image: q.image || "", options: q.options, order: order, answer: q.answer, explain: q.explain || "" });
+    });
+    return { subject: data.subject || "Untitled", questions: questions, errors: errors };
+  }
+
+  function showToast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[c];
+    });
+  }
+
+  function questionImageHtml(q, cls){
+    if(!q.image) return "";
+    return '<img class="' + cls + '" src="' + escapeHtml(q.image) + '" alt="Question diagram">';
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1; i>0; i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+
+  function fmtTime(totalSec){
+    totalSec = Math.max(0, Math.round(totalSec));
+    var m = Math.floor(totalSec/60), s = totalSec%60;
+    return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  }
+
+  /* ============================================================
+     ROUTER
+     ============================================================ */
+  function showView(name){
+    State.view = name;
+    ["library","import","setup","test","results"].forEach(function(v){
+      document.getElementById("view-"+v).classList.toggle("active", v===name);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    render();
+  }
+
+  function render(){
+    if(State.view === "library") renderLibrary();
+    else if(State.view === "import") renderImport();
+    else if(State.view === "setup") renderSetup();
+    else if(State.view === "test") renderTest();
+    else if(State.view === "results") renderResults();
+  }
+
+  /* ============================================================
+     LIBRARY VIEW — terms → subject windows → numbered banks
+     ============================================================ */
+  function findTerm(id){ return State.terms.filter(function(t){ return t.id===id; })[0]; }
+  function findSubject(id){ return State.subjects.filter(function(s){ return s.id===id; })[0]; }
+  function findBankIn(subjectId, bankId){
+    var subj = findSubject(subjectId);
+    if(!subj) return null;
+    var bank = subj.banks.filter(function(b){ return b.id===bankId; })[0];
+    return bank ? { subject: subj, bank: bank } : null;
+  }
+  function nextBankNumber(subject, examType){
+    var nums = subject.banks.filter(function(b){ return b.examType === examType; }).map(function(b){ return b.number; });
+    return nums.length ? Math.max.apply(null, nums) + 1 : 1;
+  }
+  function pad2(n){ return (n<10 ? "0" : "") + n; }
+  // Once a subject has more than one bank of the same exam type, distinguish
+  // them by topic instead of a serial number (e.g. "PT - Vector Space",
+  // "FE - Discrete Math") since a bare "FE-01"/"FE-02" doesn't say which
+  // content each bank covers.
+  function bankTag(bank, subject){
+    if(subject){
+      var sameTypeCount = subject.banks.filter(function(b){ return b.examType === bank.examType; }).length;
+      if(sameTypeCount > 1) return bank.examType + " - " + (bank.topic ? bank.topic : ("Bank " + pad2(bank.number)));
+    }
+    return bank.examType + "-" + pad2(bank.number);
+  }
+  function subjectQuestionCount(subject){
+    return subject.banks.reduce(function(sum, b){ return sum + b.questions.length; }, 0);
+  }
+
+  function renderLibrary(){
+    var el = document.getElementById("library-body");
+    var ui = State.libraryUI;
+
+    var html = '<div class="library-toolbar">' +
+      (ui.addingTermOpen
+        ? '<div class="inline-add"><input class="input" id="new-term-name" placeholder="e.g. Term 2, Summer 2026…" value="' + escapeHtml(ui.newTermName) + '"><button class="btn btn-primary btn-sm" data-action="confirm-add-term">Add term</button><button class="btn btn-secondary btn-sm" data-action="cancel-add-term">Cancel</button></div>'
+        : '<button class="btn btn-secondary" data-action="add-term"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add term</button>'
+      ) +
+    '</div>';
+
+    if(State.subjects.length === 0 && !ui.addingSubjectForTerm){
+      html +=
+        '<div class="empty-state">' +
+          '<h2>No subjects yet</h2>' +
+          '<p>Add a window for each course — MAD101, CSI106, whatever you’re studying this term — then import a bank into it.</p>' +
+          '<div class="empty-actions">' +
+            '<button class="btn btn-primary" data-action="add-subject" data-term="' + State.terms[0].id + '">Add a subject</button>' +
+          '</div>' +
+          '<div class="try-link">Just exploring? <button data-action="load-sample">Load the MAD101 FE question pool (66 Q)</button></div>' +
+        '</div>';
+      el.innerHTML = html;
+      return;
+    }
+
+    State.terms.forEach(function(term){
+      var subjects = State.subjects.filter(function(s){ return s.termId === term.id; });
+      html += '<div class="term-section">' +
+        '<div class="term-header"><span class="term-title">' + escapeHtml(term.name) +
+          (subjects.length ? ' <span class="count">· ' + subjects.length + ' subject' + (subjects.length>1?"s":"") + '</span>' : '') + '</span>' +
+          (subjects.length===0 && State.terms.length>1 ? '<button class="btn btn-ghost btn-sm" data-action="delete-term" data-term="' + term.id + '">Remove term</button>' : '') +
+        '</div>' +
+        '<div class="bank-grid">';
+
+      subjects.forEach(function(subj){ html += renderSubjectWindow(subj); });
+
+      if(ui.addingSubjectForTerm === term.id){
+        html += '<div class="bank-card add-subject-form">' +
+          '<div class="field-label">New subject in ' + escapeHtml(term.name) + '</div>' +
+          '<input class="input" id="new-subject-name" placeholder="e.g. MAD101" value="' + escapeHtml(ui.newSubjectName) + '">' +
+          '<div style="display:flex;gap:8px;"><button class="btn btn-primary btn-sm" data-action="confirm-add-subject" data-term="' + term.id + '">Add subject</button><button class="btn btn-secondary btn-sm" data-action="cancel-add-subject">Cancel</button></div>' +
+        '</div>';
+      } else {
+        html += '<button class="add-subject-tile" data-action="add-subject" data-term="' + term.id + '">+ Add subject</button>';
+      }
+
+      html += '</div></div>';
+    });
+
+    el.innerHTML = html;
+    var nt = document.getElementById("new-term-name");
+    if(nt){
+      nt.addEventListener("input", function(){ ui.newTermName = this.value; });
+      nt.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){ e.preventDefault(); document.querySelector('[data-action="confirm-add-term"]').click(); }
+        else if(e.key === "Escape"){ document.querySelector('[data-action="cancel-add-term"]').click(); }
+      });
+      nt.focus();
+    }
+    var ns = document.getElementById("new-subject-name");
+    if(ns){
+      ns.addEventListener("input", function(){ ui.newSubjectName = this.value; });
+      ns.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){ e.preventDefault(); document.querySelector('[data-action="confirm-add-subject"]').click(); }
+        else if(e.key === "Escape"){ document.querySelector('[data-action="cancel-add-subject"]').click(); }
+      });
+      ns.focus();
+    }
+  }
+
+  function renderSubjectWindow(subj){
+    var qCount = subjectQuestionCount(subj);
+    var hasBanks = subj.banks.length > 0;
+    var html = '<div class="bank-card">' +
+      '<div class="bank-card-top"><span class="bank-name">' + escapeHtml(subj.name) + '</span></div>' +
+      '<div class="bank-meta"><span>' + subj.banks.length + ' bank' + (subj.banks.length===1?"":"s") + ' · ' + qCount + ' question' + (qCount===1?"":"s") + ' total</span></div>';
+
+    if(!hasBanks){
+      html += '<div class="subject-empty">No banks imported yet.</div>';
+    }
+
+    html += '<div class="bank-actions">' +
+      (hasBanks ? '<button class="btn btn-primary btn-sm" data-action="start-setup" data-subject="' + subj.id + '">Take test</button>' : '') +
+      '<button class="btn btn-secondary btn-sm" data-action="go-import" data-subject="' + subj.id + '">+ Import bank</button>' +
+      '<button class="btn btn-danger btn-sm" data-action="delete-subject" data-subject="' + subj.id + '">Delete subject</button>' +
+    '</div></div>';
+    return html;
+  }
+
+  /* ============================================================
+     IMPORT VIEW
+     ============================================================ */
+  function newImportDraft(prefSubjectId){
+    var subj = prefSubjectId ? findSubject(prefSubjectId) : State.subjects[0];
+    return {
+      format: "txt", raw: "", parsed: null,
+      targetSubjectId: subj ? subj.id : "__new__",
+      newSubjectName: "", newSubjectTermId: State.terms[0] ? State.terms[0].id : null,
+      examType: "FE", topic: ""
+    };
+  }
+
+  function renderImport(){
+    if(!State.importDraft) State.importDraft = newImportDraft();
+    var d = State.importDraft;
+    var el = document.getElementById("import-body");
+
+    var subjectOptions = State.subjects.map(function(s){
+      return '<option value="' + s.id + '"' + (d.targetSubjectId===s.id ? " selected" : "") + '>' + escapeHtml(s.name) + '</option>';
+    }).join("") + '<option value="__new__"' + (d.targetSubjectId==="__new__" ? " selected" : "") + '>+ New subject…</option>';
+
+    var html = '<div class="card card-pad" style="margin-bottom:16px;"><div class="form-grid">' +
+      '<div class="field"><label class="field-label">Import into subject</label>' +
+        (State.subjects.length ? '<select class="input" id="import-subject-select">' + subjectOptions + '</select>' : '<div class="field-hint">No subjects yet — this will create one.</div>') +
+      '</div>';
+    if(d.targetSubjectId === "__new__" || !State.subjects.length){
+      html += '<div class="field"><label class="field-label">New subject name &amp; term</label><div style="display:flex;gap:8px;">' +
+        '<input class="input" id="import-new-subject" placeholder="e.g. CSI106 (leave blank to use the file’s own subject)" value="' + escapeHtml(d.newSubjectName) + '">' +
+        '<select class="input" id="import-new-subject-term" style="max-width:140px;">' +
+          State.terms.map(function(t){ return '<option value="' + t.id + '"' + (d.newSubjectTermId===t.id ? " selected" : "") + '>' + escapeHtml(t.name) + '</option>'; }).join("") +
+        '</select></div></div>';
+    }
+    html += '</div></div>';
+
+    html +=
+      '<div class="card card-pad">' +
+        '<div class="dropzone">' +
+          '<div>Choose a <span class="num">.txt</span> or <span class="num">.json</span> file exported from this app (or drafted the same way).</div>' +
+          '<input type="file" id="import-file" accept=".txt,.json,text/plain,application/json">' +
+        '</div>' +
+      '</div>';
+
+    if(d.parsed){
+      html += renderImportPreview(d);
+    }
+
+    el.innerHTML = html;
+
+    var subjSel = document.getElementById("import-subject-select");
+    if(subjSel) subjSel.addEventListener("change", function(){ d.targetSubjectId = this.value; renderImport(); });
+    var newSubjInp = document.getElementById("import-new-subject");
+    if(newSubjInp) newSubjInp.addEventListener("input", function(){ d.newSubjectName = this.value; });
+    var newSubjTerm = document.getElementById("import-new-subject-term");
+    if(newSubjTerm) newSubjTerm.addEventListener("change", function(){ d.newSubjectTermId = this.value; });
+    var topicInp = document.getElementById("import-topic");
+    if(topicInp) topicInp.addEventListener("input", function(){ d.topic = this.value; });
+    var fileInput = document.getElementById("import-file");
+    if(fileInput) fileInput.addEventListener("change", function(e){
+      var f = e.target.files[0];
+      if(!f) return;
+      var fromName = parseBankFilename(f.name);
+      if(fromName){ d.examType = fromName.examType; d.topic = fromName.topic; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        d.raw = String(reader.result);
+        d.format = /\.json$/i.test(f.name) ? "json" : "txt";
+        importParseNow();
+      };
+      reader.readAsText(f);
+    });
+  }
+
+  // Reads a "TYPE - topic" filename (e.g. "PT - Vector Space.txt") so importing a
+  // file already named that way pre-fills the tag and topic instead of retyping them.
+  function parseBankFilename(name){
+    var base = name.replace(/\.(txt|json)$/i, "");
+    var m = base.match(/^(FE|PT)\s*-\s*(.+)$/i);
+    if(!m) return null;
+    var topic = m[2].trim();
+    if(!topic) return null;
+    return { examType: m[1].toUpperCase(), topic: topic };
+  }
+
+  function renderImportPreview(d){
+    var parsed = d.parsed;
+    var html = '<div class="section-title">Preview — ' + escapeHtml(parsed.subject) + ' · ' + parsed.questions.length + ' question' + (parsed.questions.length===1?"":"s") + '</div>';
+
+    if(parsed.errors.length){
+      html += '<div class="parse-errors"><h4>' + parsed.errors.length + ' line' + (parsed.errors.length>1?"s":"") + ' couldn&#39;t be parsed</h4><ul>' +
+        parsed.errors.map(function(e){ return "<li>" + escapeHtml(e) + "</li>"; }).join("") +
+      '</ul></div>';
+    }
+
+    if(parsed.questions.length){
+      html += '<div class="table-wrap"><table class="preview"><thead><tr><th>#</th><th>Question</th><th>Options</th><th>Answer</th></tr></thead><tbody>';
+      parsed.questions.forEach(function(q, i){
+        html += '<tr><td class="num">' + (i+1) + '</td>' +
+          '<td class="preview-q">' + escapeHtml(q.text) + questionImageHtml(q, "preview-image") + '</td>' +
+          '<td class="preview-opts">' + q.order.map(function(l){ return l + ". " + q.options[l]; }).join("\n") + '</td>' +
+          '<td><span class="answer-pill">' + q.answer + '</span></td></tr>';
+      });
+      html += '</tbody></table></div>';
+
+      html += '<div class="manual-actions">' +
+        '<div class="field"><label class="field-label">Tag this bank</label><div class="chip-row">' +
+          ["FE","PT"].map(function(t){ return '<button class="chip' + (d.examType===t?" selected":"") + '" data-action="import-set-examtype" data-type="' + t + '">' + t + '</button>'; }).join("") +
+        '</div></div>' +
+        '<div class="field"><label class="field-label">Topic (optional)</label>' +
+          '<input class="input" id="import-topic" placeholder="e.g. Vector Space — used to tell multiple PT banks apart" value="' + escapeHtml(d.topic) + '"></div>' +
+        '<button class="btn btn-primary" data-action="import-confirm">Add as new bank (' + parsed.questions.length + ' Q)</button></div>';
+    }
+    return html;
+  }
+
+  function importParseNow(){
+    var d = State.importDraft;
+    var raw = d.raw.trim();
+    if(!raw){ showToast("Paste or choose a file first."); return; }
+    var looksJson = d.format === "json" || /^\s*\{/.test(raw);
+    d.parsed = looksJson ? parseJsonBank(raw) : parseTextBank(raw);
+    renderImport();
+  }
+
+  function importConfirm(){
+    var d = State.importDraft;
+    if(!d.parsed || !d.parsed.questions.length) return;
+
+    var subj;
+    if(d.targetSubjectId === "__new__" || !State.subjects.length){
+      var name = (d.newSubjectName || d.parsed.subject || "Untitled").trim() || "Untitled";
+      subj = { id: uid("subj"), name: name, termId: d.newSubjectTermId || State.terms[0].id, banks: [] };
+      State.subjects.push(subj);
+    } else {
+      subj = findSubject(d.targetSubjectId);
+    }
+
+    var examType = d.examType || "FE";
+    var bank = { id: uid("bank"), number: nextBankNumber(subj, examType), examType: examType, topic: (d.topic||"").trim(), questions: d.parsed.questions };
+    subj.banks.push(bank);
+
+    showToast(d.parsed.questions.length + " questions added to " + subj.name + " · " + bankTag(bank, subj));
+    State.importDraft = newImportDraft(subj.id);
+    showView("library");
+  }
+
+  /* ============================================================
+     SETUP VIEW
+     ============================================================ */
+  var TIMER_PRESETS = [15, 30, 45, 60, 90];
+
+  function renderSetup(subjectId, bankId){
+    if(!State.setup || (subjectId && (State.setup.subjectId !== subjectId || State.setup.bankId !== bankId))){
+      var found0 = subjectId ? findBankIn(subjectId, bankId) : null;
+      if(!found0 && subjectId){
+        var subjForSetup = findSubject(subjectId);
+        if(subjForSetup && subjForSetup.banks.length) found0 = { subject: subjForSetup, bank: subjForSetup.banks[0] };
+      }
+      if(!found0 && State.subjects.length && State.subjects[0].banks.length){
+        found0 = { subject: State.subjects[0], bank: State.subjects[0].banks[0] };
+      }
+      if(!found0){ showView("library"); return; }
+      State.setup = {
+        subjectId: found0.subject.id, bankId: found0.bank.id,
+        countMode: "all",
+        customCount: Math.min(10, found0.bank.questions.length),
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        timerOn: false,
+        timerMinutes: 45,
+        timerCustom: false,
+        passThreshold: 50,
+        editTopic: false,
+        topicDraft: ""
+      };
+    }
+    var s = State.setup;
+    var found = findBankIn(s.subjectId, s.bankId);
+    if(!found){ showView("library"); return; }
+    var subj = found.subject, bank = found.bank;
+    var el = document.getElementById("setup-body");
+
+    var presetsHtml = TIMER_PRESETS.map(function(m){
+      return '<button class="chip' + (!s.timerCustom && s.timerMinutes===m ? " selected" : "") + '" data-action="timer-preset" data-min="' + m + '">' + m + ' min</button>';
+    }).join("") + '<button class="chip' + (s.timerCustom ? " selected" : "") + '" data-action="timer-custom">Custom</button>';
+
+    var bankOptions = subj.banks.map(function(b){
+      return '<option value="' + b.id + '"' + (b.id===bank.id ? " selected" : "") + '>' + bankTag(b, subj) + ' · ' + b.questions.length + ' Q</option>';
+    }).join("");
+
+    el.innerHTML =
+      '<div class="card setup-card">' +
+        '<div class="setup-section">' +
+          '<div class="setup-section-title">Bank</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<span style="font-size:14px;font-weight:700;">' + escapeHtml(subj.name) + '</span>' +
+            (subj.banks.length > 1
+              ? '<select class="input" id="s-bank-select" style="max-width:200px;">' + bankOptions + '</select>'
+              : '<span class="exam-tag ' + bank.examType + '">' + bankTag(bank, subj) + '</span>'
+            ) +
+            '<span class="field-hint">' + bank.questions.length + ' questions</span>' +
+            '<button class="btn btn-danger btn-sm" data-action="setup-delete-bank" data-subject="' + subj.id + '" data-bank="' + bank.id + '">Delete bank</button>' +
+          '</div>' +
+          (s.editTopic
+            ? '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap;">' +
+                '<input class="input" id="s-topic-input" style="max-width:260px;" placeholder="e.g. Matrix and Determinant" value="' + escapeHtml(s.topicDraft) + '">' +
+                '<button class="btn btn-primary btn-sm" data-action="setup-save-topic">Save</button>' +
+                '<button class="btn btn-secondary btn-sm" data-action="setup-cancel-topic">Cancel</button>' +
+              '</div>'
+            : '<div style="margin-top:8px;"><button class="btn btn-secondary btn-sm" data-action="setup-edit-topic">' + (bank.topic ? "(" + escapeHtml(bank.topic) + ")" : "Set topic") + '</button></div>'
+          ) +
+        '</div>' +
+
+        '<div class="setup-section">' +
+          '<div class="setup-section-title">Question count</div>' +
+          '<label class="radio-line"><input type="radio" name="s-count" value="all" ' + (s.countMode==="all"?"checked":"") + '> All ' + bank.questions.length + ' questions</label>' +
+          '<label class="radio-line"><input type="radio" name="s-count" value="custom" ' + (s.countMode==="custom"?"checked":"") + '> Random subset of' +
+            '<span class="count-input-wrap"><input class="input" type="number" id="s-count-n" min="1" max="' + bank.questions.length + '" value="' + s.customCount + '"></span></label>' +
+        '</div>' +
+
+        '<div class="setup-section">' +
+          '<div class="setup-section-title">Shuffle</div>' +
+          '<div class="switch-row"><label class="switch"><input type="checkbox" id="s-shuf-q" ' + (s.shuffleQuestions?"checked":"") + '><span class="switch-track"></span><span class="switch-thumb"></span></label><div><div class="switch-row-label">Randomize question order</div></div></div>' +
+          '<div class="switch-row"><label class="switch"><input type="checkbox" id="s-shuf-o" ' + (s.shuffleOptions?"checked":"") + '><span class="switch-track"></span><span class="switch-thumb"></span></label><div><div class="switch-row-label">Randomize option order</div></div></div>' +
+        '</div>' +
+
+        '<div class="setup-section">' +
+          '<div class="switch-row"><label class="switch"><input type="checkbox" id="s-timer-on" ' + (s.timerOn?"checked":"") + '><span class="switch-track"></span><span class="switch-thumb"></span></label>' +
+            '<div><div class="switch-row-label">Timer</div><div class="switch-row-hint">Off by default — turn on to drill under real exam pressure.</div></div></div>' +
+          (s.timerOn ?
+            '<div id="s-timer-options" style="margin-top:6px;">' +
+              '<div class="chip-row">' + presetsHtml + '</div>' +
+              (s.timerCustom ? '<div class="custom-minutes"><input class="input" type="number" id="s-timer-custom-min" min="1" max="300" value="' + s.timerMinutes + '"> <span class="field-hint">minutes</span></div>' : '') +
+            '</div>' : ''
+          ) +
+        '</div>' +
+
+        '<div class="setup-section">' +
+          '<div class="setup-section-title">Pass threshold</div>' +
+          '<div class="threshold-wrap"><input class="input" type="number" id="s-threshold" min="0" max="100" value="' + s.passThreshold + '"> <span class="field-hint">% correct to pass</span></div>' +
+        '</div>' +
+
+        '<div class="setup-footer">' +
+          '<button class="btn btn-secondary" data-action="go-library">Cancel</button>' +
+          '<button class="btn btn-primary" data-action="start-test">Start test</button>' +
+        '</div>' +
+      '</div>';
+
+    var bankSel = document.getElementById("s-bank-select");
+    if(bankSel) bankSel.addEventListener("change", function(){
+      var newBank = findBankIn(subj.id, this.value).bank;
+      s.bankId = this.value;
+      s.customCount = Math.max(1, Math.min(s.customCount, newBank.questions.length));
+      renderSetup();
+    });
+    document.querySelectorAll('input[name="s-count"]').forEach(function(r){
+      r.addEventListener("change", function(){ s.countMode = this.value; renderSetup(); });
+    });
+    var countN = document.getElementById("s-count-n");
+    if(countN) countN.addEventListener("input", function(){ s.customCount = Math.max(1, Math.min(bank.questions.length, +this.value||1)); });
+    document.getElementById("s-shuf-q").addEventListener("change", function(){ s.shuffleQuestions = this.checked; });
+    document.getElementById("s-shuf-o").addEventListener("change", function(){ s.shuffleOptions = this.checked; });
+    document.getElementById("s-timer-on").addEventListener("change", function(){ s.timerOn = this.checked; renderSetup(); });
+    var thresh = document.getElementById("s-threshold");
+    if(thresh) thresh.addEventListener("input", function(){ s.passThreshold = Math.max(0, Math.min(100, +this.value||0)); });
+    var customMin = document.getElementById("s-timer-custom-min");
+    if(customMin) customMin.addEventListener("input", function(){ s.timerMinutes = Math.max(1, +this.value||1); });
+    var topicInp = document.getElementById("s-topic-input");
+    if(topicInp){
+      topicInp.addEventListener("input", function(){ s.topicDraft = this.value; });
+      topicInp.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){ e.preventDefault(); document.querySelector('[data-action="setup-save-topic"]').click(); }
+        else if(e.key === "Escape"){ document.querySelector('[data-action="setup-cancel-topic"]').click(); }
+      });
+      topicInp.focus();
+    }
+  }
+
+  function setupPickPreset(min){
+    State.setup.timerCustom = false;
+    State.setup.timerMinutes = min;
+    renderSetup();
+  }
+  function setupPickCustom(){
+    State.setup.timerCustom = true;
+    renderSetup();
+  }
+
+  /* ============================================================
+     TEST SESSION
+     ============================================================ */
+  function startTest(){
+    var s = State.setup;
+    var found = findBankIn(s.subjectId, s.bankId);
+    if(!found || !found.bank.questions.length) return;
+    var subj = found.subject, bank = found.bank;
+
+    var pool = bank.questions.slice();
+    var selected;
+    if(s.countMode === "custom" && s.customCount < pool.length){
+      selected = shuffle(pool).slice(0, s.customCount);
+    } else {
+      selected = pool.slice();
+    }
+    if(s.shuffleQuestions) selected = shuffle(selected);
+
+    var questions = selected.map(function(q){
+      var order = q.order.slice();
+      var optMap = order.map(function(l){ return { origLetter: l, text: q.options[l], isCorrect: l===q.answer }; });
+      if(s.shuffleOptions) optMap = shuffle(optMap);
+      var newOrder = [], newOptions = {}, correctLetter = null, letterMap = {};
+      optMap.forEach(function(o, idx){
+        var letter = String.fromCharCode(65+idx);
+        newOrder.push(letter);
+        newOptions[letter] = o.text;
+        letterMap[o.origLetter] = letter;
+        if(o.isCorrect) correctLetter = letter;
+      });
+      var remappedExplain = (q.explain || "").replace(/\(([A-Za-z])\)/g, function(m, letter){
+        var mapped = letterMap[letter.toUpperCase()];
+        return mapped ? "(" + mapped + ")" : m;
+      });
+      return { id: q.id, text: q.text, image: q.image || "", order: newOrder, options: newOptions, answer: correctLetter, explain: remappedExplain };
+    });
+
+    State.session = {
+      subjectId: subj.id, bankId: bank.id,
+      bankLabel: subj.name + " · " + bankTag(bank, subj),
+      questions: questions,
+      answers: {},
+      flags: {},
+      currentIndex: 0,
+      timerOn: s.timerOn,
+      timerTotalSec: s.timerOn ? s.timerMinutes*60 : null,
+      timeRemainingSec: s.timerOn ? s.timerMinutes*60 : null,
+      passThreshold: s.passThreshold,
+      startedAt: Date.now(),
+      autoSubmitted: false,
+      timerHandle: null
+    };
+    if(s.timerOn) startTimer();
+    showView("test");
+  }
+
+  function startTimer(){
+    stopTimer();
+    State.session.timerHandle = setInterval(function(){
+      var sess = State.session;
+      if(!sess) return;
+      sess.timeRemainingSec -= 1;
+      if(sess.timeRemainingSec <= 0){
+        sess.timeRemainingSec = 0;
+        sess.autoSubmitted = true;
+        stopTimer();
+        finishTest();
+        return;
+      }
+      updateTimerDisplayOnly();
+    }, 1000);
+  }
+  function stopTimer(){
+    if(State.session && State.session.timerHandle){
+      clearInterval(State.session.timerHandle);
+      State.session.timerHandle = null;
+    }
+  }
+  function updateTimerDisplayOnly(){
+    var elDisp = document.getElementById("t-timer");
+    if(!elDisp || !State.session) return;
+    var sec = State.session.timeRemainingSec;
+    elDisp.textContent = fmtTime(sec);
+    elDisp.className = "timer-display" + (sec <= 60 ? " critical" : sec <= 300 ? " warning" : "");
+    var pillsAnswered = document.getElementById("t-answered-count");
+    if(pillsAnswered) pillsAnswered.textContent = Object.keys(State.session.answers).length;
+  }
+
+  function renderTest(){
+    var sess = State.session;
+    if(!sess){ showView("library"); return; }
+    var el = document.getElementById("test-body");
+    var q = sess.questions[sess.currentIndex];
+    var total = sess.questions.length;
+    var answeredCount = Object.keys(sess.answers).length;
+
+    var timerHtml = sess.timerOn ? '<span class="timer-display' + (sess.timeRemainingSec<=60?" critical":sess.timeRemainingSec<=300?" warning":"") + '" id="t-timer">' + fmtTime(sess.timeRemainingSec) + '</span>' : '';
+
+    var optsHtml = q.order.map(function(letter){
+      var sel = sess.answers[q.id] === letter;
+      return '<button class="option-btn' + (sel?" selected":"") + '" data-action="answer" data-letter="' + letter + '">' +
+        '<span class="opt-letter">' + letter + '</span><span class="opt-text">' + escapeHtml(q.options[letter]) + '</span></button>';
+    }).join("");
+
+    var gridHtml = sess.questions.map(function(qq, i){
+      var cls = "qgrid-btn";
+      if(i===sess.currentIndex) cls += " current";
+      if(sess.answers[qq.id]) cls += " answered";
+      if(sess.flags[qq.id]) cls += " flagged";
+      return '<button class="' + cls + '" data-action="jump" data-idx="' + i + '">' + (i+1) + '</button>';
+    }).join("");
+
+    el.innerHTML =
+      '<div class="test-topbar">' +
+        '<div class="test-topbar-left"><span class="test-topbar-title">' + escapeHtml(sess.bankLabel) + '</span>' +
+          '<span class="test-progress"><span id="t-answered-count">' + answeredCount + '</span> / ' + total + ' answered</span></div>' +
+        timerHtml +
+        '<button class="btn btn-danger btn-sm" data-action="exit-test">Exit test</button>' +
+      '</div>' +
+      '<div class="test-layout">' +
+        '<div>' +
+          '<div class="card question-card">' +
+            '<div class="question-index">QUESTION ' + (sess.currentIndex+1) + ' OF ' + total + (sess.flags[q.id] ? ' <span style="color:var(--warning-700);">· flagged</span>' : '') + '</div>' +
+            '<div class="question-text">' + escapeHtml(q.text) + '</div>' +
+            questionImageHtml(q, "question-image") +
+            '<div class="options-list">' + optsHtml + '</div>' +
+            '<div class="question-footer">' +
+              '<button class="flag-btn' + (sess.flags[q.id]?" active":"") + '" data-action="toggle-flag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M5 4h11l-2.5 4L16 12H5"/></svg>' + (sess.flags[q.id]?"Flagged":"Flag for review") + '</button>' +
+              '<div class="nav-btns">' +
+                '<button class="btn btn-secondary" data-action="prev" ' + (sess.currentIndex===0?"disabled":"") + '>← Previous</button>' +
+                '<button class="btn btn-secondary" data-action="next" ' + (sess.currentIndex===total-1?"disabled":"") + '>Next →</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="submit-bar"><button class="btn btn-primary btn-block" data-action="submit-test">Submit test</button></div>' +
+        '</div>' +
+        '<div class="card qgrid-card">' +
+          '<div class="qgrid-title">Questions</div>' +
+          '<div class="qgrid">' + gridHtml + '</div>' +
+          '<div class="qgrid-legend">' +
+            '<div class="qgrid-legend-item"><span class="legend-swatch answered"></span> Answered</div>' +
+            '<div class="qgrid-legend-item"><span class="legend-swatch"></span> Unanswered</div>' +
+            '<div class="qgrid-legend-item"><span class="legend-swatch flag"></span> Flagged</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function testAnswer(letter){
+    var sess = State.session;
+    var q = sess.questions[sess.currentIndex];
+    sess.answers[q.id] = letter;
+    renderTest();
+  }
+  function testToggleFlag(){
+    var sess = State.session;
+    var q = sess.questions[sess.currentIndex];
+    sess.flags[q.id] = !sess.flags[q.id];
+    renderTest();
+  }
+  function testJump(idx){ State.session.currentIndex = idx; renderTest(); }
+  function testPrev(){ if(State.session.currentIndex>0){ State.session.currentIndex--; renderTest(); } }
+  function testNext(){ if(State.session.currentIndex < State.session.questions.length-1){ State.session.currentIndex++; renderTest(); } }
+
+  function requestSubmit(){
+    var sess = State.session;
+    var unanswered = sess.questions.length - Object.keys(sess.answers).length;
+    if(unanswered > 0){
+      openModal({
+        title: "Submit with " + unanswered + " unanswered?",
+        body: "You still have " + unanswered + " question" + (unanswered>1?"s":"") + " without an answer. They'll be marked wrong, same as a real exam.",
+        confirmLabel: "Submit anyway",
+        onConfirm: function(){ finishTest(); }
+      });
+    } else {
+      finishTest();
+    }
+  }
+
+  function requestExit(){
+    openModal({
+      title: "Leave this test?",
+      body: "Your answers so far won't be saved — this app doesn't keep anything after you leave test mode.",
+      confirmLabel: "Leave test",
+      danger: true,
+      onConfirm: function(){ stopTimer(); State.session = null; showView("library"); }
+    });
+  }
+
+  function finishTest(){
+    var sess = State.session;
+    stopTimer();
+    var correct = 0;
+    var review = sess.questions.map(function(q){
+      var given = sess.answers[q.id] || null;
+      var isCorrect = given === q.answer;
+      if(isCorrect) correct++;
+      return { q: q, given: given, isCorrect: isCorrect, flagged: !!sess.flags[q.id] };
+    });
+    var total = sess.questions.length;
+    var pct = total ? Math.round((correct/total)*100) : 0;
+    var points = total ? Math.round((correct/total)*100) / 10 : 0;
+    var timeUsedSec = sess.timerOn ? (sess.timerTotalSec - sess.timeRemainingSec) : Math.round((Date.now()-sess.startedAt)/1000);
+
+    State.lastResults = {
+      subjectId: sess.subjectId, bankId: sess.bankId,
+      subject: sess.bankLabel,
+      total: total, correct: correct, pct: pct, points: points,
+      pass: pct >= sess.passThreshold, threshold: sess.passThreshold,
+      timerOn: sess.timerOn, timeUsedSec: timeUsedSec, timeAllottedSec: sess.timerTotalSec,
+      autoSubmitted: sess.autoSubmitted,
+      review: review
+    };
+    State.session = null;
+    showView("results");
+  }
+
+  /* ============================================================
+     RESULTS VIEW
+     ============================================================ */
+  function renderResults(){
+    var r = State.lastResults;
+    if(!r){ showView("library"); return; }
+    var el = document.getElementById("results-body");
+
+    var timeLine = r.timerOn
+      ? fmtTime(r.timeUsedSec) + ' <span style="color:var(--ink-400);font-weight:400;">/ ' + fmtTime(r.timeAllottedSec) + '</span>'
+      : fmtTime(r.timeUsedSec) + ' <span style="color:var(--ink-400);font-weight:400;">(no timer)</span>';
+
+    var html =
+      '<div class="view-head">' +
+        '<div><h1>' + escapeHtml(r.subject) + ' — results</h1>' +
+          '<div class="sub">' + (r.autoSubmitted ? "Time ran out — submitted automatically with whatever was answered." : "Submitted manually.") + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<button class="btn btn-secondary" data-action="go-library">Back to banks</button>' +
+          '<button class="btn btn-secondary" data-action="go-setup-again">Change setup</button>' +
+          '<button class="btn btn-primary" data-action="retake-same">New turn (reshuffled)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="results-summary">' +
+        '<div class="card stat-card"><div class="stat-label">Score</div><div class="stat-value">' + r.correct + ' / ' + r.total + '</div><div class="stat-sub">' + r.pct + '% correct · ' + r.points.toFixed(1) + ' / 10</div></div>' +
+        '<div class="card stat-card"><div class="stat-label">Result</div><div class="stat-value ' + (r.pass?"pass":"fail") + '">' + (r.pass?"Pass":"Fail") + '</div>' +
+          '<span class="pass-chip ' + (r.pass?"pass":"fail") + '">threshold ' + r.threshold + '%</span></div>' +
+        '<div class="card stat-card"><div class="stat-label">Time used</div><div class="stat-value">' + timeLine + '</div></div>' +
+        '<div class="card stat-card"><div class="stat-label">Flagged</div><div class="stat-value">' + r.review.filter(function(x){return x.flagged;}).length + '</div><div class="stat-sub">marked for review</div></div>' +
+      '</div>' +
+
+      '<div class="results-toolbar">' +
+        '<div class="section-title" style="margin:0;">Review</div>' +
+        '<div style="display:flex;gap:8px;"><button class="btn btn-secondary btn-sm" data-action="copy-results">Copy results as text</button></div>' +
+      '</div>' +
+      '<textarea class="input copy-textarea" id="copy-output" readonly style="display:none;"></textarea>' +
+      '<div class="review-list">';
+
+    r.review.forEach(function(item, i){
+      var q = item.q;
+      html += '<div class="card review-item ' + (item.isCorrect?"correct":"incorrect") + '">' +
+        '<div class="review-head"><span class="review-num">Q' + (i+1) + '</span>' +
+          '<span class="review-result-pill ' + (item.isCorrect?"correct":"incorrect") + '">' + (item.isCorrect?"Correct":(item.given?"Incorrect":"Unanswered")) + '</span>' +
+          (item.flagged ? '<span class="review-flag">⚑ flagged</span>' : '') +
+        '</div>' +
+        '<div class="review-q">' + escapeHtml(q.text) + '</div>' +
+        questionImageHtml(q, "review-image") +
+        '<div class="review-answers">' +
+          '<div class="review-answer-line"><span class="lbl">Your answer</span><span class="val ' + (item.isCorrect?"correct":"incorrect") + '">' + (item.given ? item.given + ". " + escapeHtml(q.options[item.given]) : "— not answered") + '</span></div>' +
+          (item.isCorrect ? '' : '<div class="review-answer-line"><span class="lbl">Correct answer</span><span class="val correct">' + q.answer + ". " + escapeHtml(q.options[q.answer]) + '</span></div>') +
+        '</div>' +
+        (q.explain ? '<div class="review-explain">' + escapeHtml(q.explain) + '</div>' : '') +
+      '</div>';
+    });
+
+    html += '</div>';
+    el.innerHTML = html;
+  }
+
+  function copyResultsAsText(){
+    var r = State.lastResults;
+    if(!r) return;
+    var lines = [];
+    lines.push(r.subject + " — practice test result");
+    lines.push("Score: " + r.correct + "/" + r.total + " (" + r.pct + "%, " + r.points.toFixed(1) + "/10) — " + (r.pass?"PASS":"FAIL") + " (threshold " + r.threshold + "%)");
+    lines.push("Time used: " + fmtTime(r.timeUsedSec) + (r.timerOn ? " / " + fmtTime(r.timeAllottedSec) : ""));
+    var missed = r.review.filter(function(x){ return !x.isCorrect; });
+    if(missed.length){
+      lines.push("");
+      lines.push("Missed questions:");
+      missed.forEach(function(item, idx){
+        var num = r.review.indexOf(item)+1;
+        lines.push("Q" + num + " — your answer: " + (item.given||"(none)") + ", correct: " + item.q.answer);
+      });
+    } else {
+      lines.push("");
+      lines.push("Perfect score — no missed questions.");
+    }
+    var text = lines.join("\n");
+    var ta = document.getElementById("copy-output");
+    ta.value = text;
+    ta.style.display = "block";
+    var done = function(){ showToast("Copied to clipboard"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ ta.select(); showToast("Couldn't auto-copy — text is selected below, press Ctrl/Cmd+C"); ta.focus(); ta.select(); });
+    } else {
+      ta.focus(); ta.select();
+      showToast("Text ready below — press Ctrl/Cmd+C to copy");
+    }
+  }
+
+  /* ============================================================
+     MODAL
+     ============================================================ */
+  function openModal(opts){
+    var root = document.getElementById("modal-root");
+    root.innerHTML =
+      '<div class="modal-overlay" data-action="modal-cancel">' +
+        '<div class="modal" role="dialog" aria-modal="true">' +
+          '<h3>' + escapeHtml(opts.title) + '</h3>' +
+          '<p>' + escapeHtml(opts.body) + '</p>' +
+          '<div class="modal-actions">' +
+            '<button class="btn btn-secondary" data-action="modal-cancel">Cancel</button>' +
+            '<button class="btn ' + (opts.danger ? "btn-danger" : "btn-primary") + '" data-action="modal-confirm">' + escapeHtml(opts.confirmLabel) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    root._onConfirm = opts.onConfirm;
+  }
+  function closeModal(){ document.getElementById("modal-root").innerHTML = ""; }
+
+  /* ============================================================
+     EVENT DELEGATION
+     ============================================================ */
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-action]");
+    if(!el) return;
+    var action = el.dataset.action;
+
+    switch(action){
+      case "go-library": showView("library"); break;
+      case "go-import": State.importDraft = newImportDraft(el.dataset.subject || null); showView("import"); break;
+      case "load-sample": {
+        var parsed = parseTextBank(MAD101_POOL);
+        var subj = State.subjects.filter(function(s){ return s.name===parsed.subject; })[0];
+        if(!subj){ subj = { id: uid("subj"), name: parsed.subject, termId: State.terms[0].id, banks: [] }; State.subjects.push(subj); }
+        var bank = { id: uid("bank"), number: nextBankNumber(subj, "FE"), examType: "FE", questions: parsed.questions };
+        subj.banks.push(bank);
+        showToast("MAD101 FE pool loaded — " + parsed.questions.length + " questions (" + bankTag(bank, subj) + ")");
+        renderLibrary();
+        break;
+      }
+      case "start-setup": State.setup = null; renderSetup(el.dataset.subject, el.dataset.bank); showView("setup"); break;
+      case "start-test": startTest(); break;
+      case "setup-delete-bank": {
+        var found = findBankIn(el.dataset.subject, el.dataset.bank);
+        if(!found) break;
+        openModal({
+          title: "Delete Bank " + bankTag(found.bank, found.subject) + "?",
+          body: "This removes " + found.bank.questions.length + " questions from " + found.subject.name + " — this can't be undone.",
+          confirmLabel: "Delete bank",
+          danger: true,
+          onConfirm: function(){
+            found.subject.banks = found.subject.banks.filter(function(b){ return b.id!==found.bank.id; });
+            showToast("Bank deleted");
+            if(found.subject.banks.length){
+              State.setup = null;
+              renderSetup(found.subject.id, found.subject.banks[0].id);
+              showView("setup");
+            } else {
+              State.setup = null;
+              showView("library");
+            }
+          }
+        });
+        break;
+      }
+      case "setup-edit-topic": {
+        var found = findBankIn(State.setup.subjectId, State.setup.bankId);
+        if(!found) break;
+        State.setup.editTopic = true;
+        State.setup.topicDraft = found.bank.topic || "";
+        renderSetup();
+        break;
+      }
+      case "setup-cancel-topic": State.setup.editTopic = false; renderSetup(); break;
+      case "setup-save-topic": {
+        var found = findBankIn(State.setup.subjectId, State.setup.bankId);
+        if(!found) break;
+        found.bank.topic = (State.setup.topicDraft || "").trim();
+        saveState();
+        State.setup.editTopic = false;
+        renderSetup();
+        showToast("Topic saved");
+        break;
+      }
+      case "delete-subject": {
+        var subj = findSubject(el.dataset.subject);
+        if(!subj) break;
+        var qcount = subjectQuestionCount(subj);
+        openModal({
+          title: "Delete \"" + subj.name + "\"?",
+          body: "This removes all " + subj.banks.length + " bank" + (subj.banks.length===1?"":"s") + " (" + qcount + " questions total) — this can't be undone.",
+          confirmLabel: "Delete subject",
+          danger: true,
+          onConfirm: function(){ State.subjects = State.subjects.filter(function(x){ return x.id!==subj.id; }); renderLibrary(); showToast("Subject deleted"); }
+        });
+        break;
+      }
+      case "add-term": State.libraryUI.addingTermOpen = true; renderLibrary(); break;
+      case "cancel-add-term": State.libraryUI.addingTermOpen = false; State.libraryUI.newTermName = ""; renderLibrary(); break;
+      case "confirm-add-term": {
+        var name = (State.libraryUI.newTermName || "").trim();
+        if(!name){ showToast("Name the term first."); break; }
+        State.terms.push({ id: uid("term"), name: name });
+        State.libraryUI.addingTermOpen = false; State.libraryUI.newTermName = "";
+        renderLibrary();
+        break;
+      }
+      case "add-subject": State.libraryUI.addingSubjectForTerm = el.dataset.term; State.libraryUI.newSubjectName = ""; renderLibrary(); break;
+      case "cancel-add-subject": State.libraryUI.addingSubjectForTerm = null; renderLibrary(); break;
+      case "confirm-add-subject": {
+        var sname = (State.libraryUI.newSubjectName || "").trim();
+        if(!sname){ showToast("Name the subject first."); break; }
+        State.subjects.push({ id: uid("subj"), name: sname, termId: el.dataset.term, banks: [] });
+        State.libraryUI.addingSubjectForTerm = null; State.libraryUI.newSubjectName = "";
+        renderLibrary();
+        break;
+      }
+      case "delete-term": {
+        var term = findTerm(el.dataset.term);
+        if(!term) break;
+        if(State.subjects.some(function(s){ return s.termId===term.id; })){ showToast("Delete or move its subjects first."); break; }
+        if(State.terms.length<=1){ showToast("Keep at least one term."); break; }
+        State.terms = State.terms.filter(function(t){ return t.id!==term.id; });
+        renderLibrary();
+        break;
+      }
+      case "import-set-examtype": State.importDraft.examType = el.dataset.type; renderImport(); break;
+      case "import-confirm": importConfirm(); break;
+      case "timer-preset": setupPickPreset(+el.dataset.min); break;
+      case "timer-custom": setupPickCustom(); break;
+      case "answer": testAnswer(el.dataset.letter); break;
+      case "toggle-flag": testToggleFlag(); break;
+      case "jump": testJump(+el.dataset.idx); break;
+      case "prev": testPrev(); break;
+      case "next": testNext(); break;
+      case "submit-test": requestSubmit(); break;
+      case "exit-test": requestExit(); break;
+      case "copy-results": copyResultsAsText(); break;
+      case "go-setup-again": if(State.lastResults){ renderSetup(State.lastResults.subjectId, State.lastResults.bankId); showView("setup"); } break;
+      case "retake-same": startTest(); break;
+      case "modal-cancel": closeModal(); break;
+      case "modal-confirm": {
+        var root = document.getElementById("modal-root");
+        var cb = root._onConfirm;
+        closeModal();
+        if(cb) cb();
+        break;
+      }
+    }
+    saveState();
+  });
+
+  showView("library");
+})();
+</script>

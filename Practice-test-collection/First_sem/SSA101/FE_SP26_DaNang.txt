@@ -1,0 +1,351 @@
+[SUBJECT: SSA101]
+
+Q1. Problem-solving is best described as:
+A. Applying a structured process to address challenges
+B. Finding the quickest answer to a difficulty
+C. Relying on intuition and experience to address normal issues
+D. Avoiding situations that seem complex
+ANSWER: A
+
+Q2. Which step typically comes first in effective problem-solving?
+A. Clearly defining the problem
+B. Selecting a solution
+C. Evaluating outcomes
+D. Implementing a plan immediately
+ANSWER: A
+
+Q3. Why should we review outcomes after implementing a solution?
+A. To determine whether adjustments are needed
+B. To assign blame
+C. To prove effort was sufficient and possible
+D. To avoid repeating the process
+ANSWER: A
+
+Q4. A student fails an exam and immediately blames lack of ability. From a problem-solving perspective, what should the student do instead?
+A. Clearly identify contributing factors and possible changes
+B. Accept failure and move on, hope for better results
+C. Change majors immediately
+D. Increase study time without reflection and teamwork
+ANSWER: A
+
+Q5. Analytical thinking involves:
+A. Breaking a whole into parts
+B. Trusting intuition
+C. Following emotions
+D. Avoiding structure
+ANSWER: A
+
+Q6. Which is a characteristic of analytical thinking?
+A. Verifying sources
+B. Guessing outcomes
+C. Ignoring evidence
+D. Avoiding comparison
+ANSWER: A
+
+Q7. Which activity best demonstrates analytical thinking?
+A. Identifying relevant data while ignoring unnecessary details in a problem
+B. Brainstorming multiple possible essay topics quickly and productively
+C. Agreeing with the most popular interpretation of an issue
+D. Responding emotionally to complex situations
+ANSWER: A
+
+Q8. A student struggles with word problems in math because they focus on every detail. Based on analytical thinking principles, what should they do first?
+A. Identify essential information and ignore irrelevant details
+B. Practice more similar problems without reflection and revision
+C. Memorize formulas more frequently
+D. Seek help only after failing exams
+ANSWER: A
+
+Q9. Which practice best demonstrates responsible use of information?
+A. Integrating sources while acknowledging original authors
+B. Copying text when sources are cited without any form of paraphrasing
+C. Paraphrasing without attribution
+D. Using only one strong source
+ANSWER: A
+
+Q10. Information literacy is defined as the ability to:
+A. Locate, evaluate, and use information effectively
+B. Memorize academic content efficiently
+C. Rely on digital sources for research and study
+D. Avoid biased information entirely and consistently
+ANSWER: A
+
+Q11. Why is relying solely on search engine rankings problematic?
+A. Popularity does not equal accuracy or reliability
+B. High-ranking results are always outdated
+C. Rankings prioritize academic sources only
+D. Search engines limit access to peer-reviewed material
+ANSWER: A
+
+Q12. Effective time management in college is important primarily because it:
+A. Helps prevent a chain reaction of academic problems
+B. Reduces the total number of assignments students receive
+C. Allows students to finish college more quickly
+D. Eliminates the need for prioritization
+ANSWER: A
+
+Q13. Goal setting is most effective when goals are:
+A. Specific, realistic, and measurable
+B. Ambitious and open-ended
+C. Flexible and undefined
+D. Focused only on long-term outcomes
+ANSWER: A
+
+Q14. Which statement best reflects how time management in college differs from high school?
+A. College requires students to independently plan and allocate time
+B. College students have fewer deadlines
+C. College schedules are more structured and require more efforts to follow
+D. Time management is less important in college
+ANSWER: A
+
+Q15. Which concept focuses on identifying what tasks truly matter?
+A. Prioritization
+B. Multitasking
+C. Time blocking
+D. Delegation
+ANSWER: A
+
+Q16. What is one common reason students procrastinate?
+A. Tasks feel unimportant or overwhelming
+B. Instructors assign unclear deadlines
+C. Students lack intelligence and teamwork
+D. College schedules are too flexible
+ANSWER: A
+
+Q17. Why is multitasking a bad habit for learning?
+A. It often reduces efficiency and quality of work
+B. It increases creativity in complex tasks
+C. It saves time when deadlines overlap
+D. It improves long-term memory
+ANSWER: A
+
+Q18. Which of the following best describes retrieval in learning?
+A. Accessing and using stored knowledge when needed
+B. Re-reading notes repeatedly
+C. Highlighting important sections of a text
+D. Uploading materials to an AI chatbot
+ANSWER: A
+
+Q19. According to the chapter, the primary goal of learning is to:
+A. Distill knowledge and skills so they can be applied in new situations
+B. Complete assignments as efficiently as possible using available tools
+C. Memorize large amounts of information for examinations
+D. Reduce cognitive effort through automation and technological support
+ANSWER: A
+
+Q20. AI can support memory formation primarily by:
+A. Providing metaphors, emotional connections, and multisensory learning ideas
+B. Replacing reading and note-taking entirely by provide main content of every document
+C. Automatically storing information in long-term memory
+D. Eliminating the need for attention and focus
+ANSWER: A
+
+Q21. Why is intentional choice of communication method important?
+A. Different methods require different levels of formality and clarity
+B. Face-to-face communication is always superior and productive
+C. Digital communication reduces misunderstandings
+D. Informal methods save time
+ANSWER: A
+
+Q22. Communication is best described as:
+A. A complex process influenced by context, purpose, and participants
+B. A simple exchange of spoken words
+C. A one-way transfer of information and signals from sender to receiver
+D. A skill used primarily in professional environments
+ANSWER: A
+
+Q23. Which factor most strongly affects how a message is interpreted?
+A. The context in which communication occurs
+B. The length of the message
+C. The communication technology used such as social media
+D. The sender's educational background and atttitude
+ANSWER: A
+
+Q24. Successful students typically view challenges as:
+A. Opportunities for growth and adjustment
+B. Signs they chose the wrong major
+C. Evidence of instructor bias
+D. Reasons to withdraw from courses
+ANSWER: A
+
+Q25. Which statement best reflects the authors' view of the college transition?
+A. It involves academic, social, and personal change
+B. It is primarily academic and rarely emotional
+C. It is uniform for all students
+D. It ends after the first month
+ANSWER: A
+
+Q26. A student feels overwhelmed during their first semester and avoids contacting professors. Based on Chapter 1, what is the best recommended action?
+A. Seek support from faculty, advisors, and campus resources
+B. Focus only on independent study
+C. Wait until grades are released
+D. Reduce course load immediately
+ANSWER: A
+
+Q27. Creativity is needed:
+A. In all occupations
+B. Mostly in art and science
+C. Only in childhood
+D. In entertainment industry
+ANSWER: A
+
+Q28. Which habit most weakens critical thinking?
+A. Accepting information without evaluation
+B. Seeking evidence
+C. Reflecting on assumptions and preconceptions
+D. Comparing multiple sources
+ANSWER: A
+
+Q29. Why should encourage combining creative and analytical thinking be encouraged?
+A. Creativity generates ideas, while analysis refines them
+B. They are interchangeable skills and it is possible to replaced each other
+C. Creativity replaces logic
+D. Analysis limits imagination
+ANSWER: A
+
+Q30. Creative thinking is described in as the ability to:
+A. Produce original ideas by making new connections
+B. Follow established rules precisely
+C. Evaluate information objectively and systematically
+D. Solve problems using fixed procedures
+ANSWER: A
+
+Q31. Which strategy is recommended for managing test anxiety?
+A. Using preparation and familiarity to reduce fear
+B. Avoiding preparation to reduce stress
+C. Relying on last-minute cramming
+D. Studying only the night before
+ANSWER: A
+
+Q32. Which type of memory is primarily responsible for temporarily holding information while processing it?
+A. Working memory
+B. Long-term memory
+C. Sensory memory
+D. Episodic memory
+ANSWER: A
+
+Q33. What role does environment play in effective studying?
+A. It can significantly affect focus and memory
+B. It has minimal impact
+C. It only matters for group study
+D. It replaces good study strategies and techniques
+ANSWER: A
+
+Q34. Which of the following is NOT a component of metacognition?
+A. Memorizing facts without reflection
+B. Planning how to approach a task
+C. Monitoring understanding during learning
+D. Evaluating outcomes after completing a task
+ANSWER: A
+
+Q35. Which question reflects a metacognitive approach to learning?
+A. "What strategy am I using, and is it effective?"
+B. "How many pages do I need to read?"
+C. "Will this be on the exam and how can I have support?"
+D. "How long is this assignment?"
+ANSWER: A
+
+Q36. Why is metacognition considered a self-regulation skill?
+A. It allows students to manage and direct their learning
+B. It controls classroom behavior and course expectation
+C. It reduces dependence on instructors
+D. It improves memorization speed
+ANSWER: A
+
+Q37. One ethical concern about using AI as a grading tool is that it may:
+A. Breach students' intellectual property by uploading their work to AI systems
+B. Improve consistency too much
+C. Reduce grading speed
+D. Require excessive faculty training
+ANSWER: A
+
+Q38. Which situation would most clearly violate ethical guidelines when using AI for assessment?
+A. Using AI to evaluate student work without students' consent or awareness
+B. Using AI to grade multiple-choice quizzes
+C. Using AI to provide grammar suggestions
+D. Using AI to help manage gradebooks
+ANSWER: A
+
+Q39. According to the International Society of Academic Integrity (2021), academic integrity is best defined as:
+A. A promise to uphold honesty, fairness, respect, responsibility, and courage
+B. Compliance with university assessment rules only
+C. The ability to avoid plagiarism through software tools and institutional policies
+D. A system of penalties designed to discourage cheating and misconduct
+ANSWER: A
+
+Q40. According to the text, a major concern for graduate students regarding AI grading tools is that:
+A. AI systems may use their work as training data, affecting future publication
+B. AI grading is smarter than human grading and could overshade human's ability in grading
+C. AI cannot understand complex arguments
+D. AI always produces biased feedback
+ANSWER: A
+
+Q41. Critical thinkers should:
+A. Question everything
+B. Accept everything
+C. Avoid research
+D. Being smart in all situations
+ANSWER: A
+
+Q42. Critical thinking involves:
+A. Weighing options and data
+B. Guessing outcomes based on personal experiences
+C. Emotional reactions
+D. Blind trust
+ANSWER: A
+
+Q43. A student accepts an online claim because it aligns with their beliefs. Which critical thinking skill is missing?
+A. Logical reasoning
+B. Creativity and problem solving
+C. Evaluation of evidence
+D. Time management
+ANSWER: A
+
+Q44. Chapter 7 emphasizes that critical thinking requires students to:
+A. Consider multiple perspectives before judging
+B. Avoid questioning authority and forms of powers
+C. Focus on speed rather than accuracy
+D. Rely on intuition
+ANSWER: A
+
+Q45. According to the American Library Association (2011), digital literacy primarily refers to the ability to:
+A. Use information and communication technologies to find, evaluate, create, and communicate information
+B. Program artificial intelligence systems to get the most productive information system
+C. Detect AI-generated content
+D. Replace human judgment with algorithms
+ANSWER: A
+
+Q46. Which of the following best distinguishes digital literacy from AI literacy?
+A. AI literacy includes competencies for understanding and interacting with AI systems
+B. Digital literacy focuses only on social media skills while AI literacy focuses on academic skills
+C. AI literacy excludes ethical considerations
+D. Digital literacy is limited to hardware usage
+ANSWER: A
+
+Q47. Which skill is NOT explicitly included in digital literacy as described in the book?
+A. Communicating through digital platforms and social media
+B. Evaluating online information
+C. Understanding neural network architecture in depth
+D. Responsible engagement with digital content
+ANSWER: A
+
+Q48. Why does the book emphasize higher-order thinking in online learning?
+A. Surface learning is ineffective for long-term learning
+B. Exams are more difficult online
+C. Students prefer complex tasks
+D. Memorization is no longer needed
+ANSWER: A
+
+Q49. In the Plan-Monitor-Evaluate cycle, monitoring mainly focuses on:
+A. Checking understanding during learning
+B. Setting learning goals
+C. Grading performance
+D. Comparing results with peers
+ANSWER: A
+
+Q50. Which Bloom's level requires learners to break information into parts?
+A. Analyze
+B. Understand
+C. Apply
+D. Remember
+ANSWER: A

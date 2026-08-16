@@ -1,0 +1,456 @@
+[SUBJECT: MAE101]
+
+Q1. Find f∘g∘h, where f(x)=√(x²+1); g(x)=sin(5x); h(x)=2x+1
+A. √(sin²(10x+5)+1)
+B. √(sin²(10x+5)) + 1
+C. √(sin²(10x+1)) + 1
+D. √(sin²(10x+1)+1)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: h(x)=2x+1, so g(h(x))=sin(5(2x+1))=sin(10x+5), and f(g(h(x)))=√(sin²(10x+5)+1), so the answer is (A).
+
+Q2. Let (L) be the line passing through (2, -1) with slope 1/2. Which of the following points lies in (L)?
+A. (-2, -3)
+B. (-2, 0)
+C. (2, 2)
+D. (2, 4)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The line is y=(x-4)/2. At x=-2, y=(-2-4)/2=-3, matching (-2,-3), so the answer is (A).
+
+Q3. Evaluate the limit, if it exists: lim(x→1) [√(x²+3x) - 2] / (x - 1)
+A. 5/4
+B. -5/4
+C. 0
+D. -5/2
+E. 5/2
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Multiplying by the conjugate gives the limit = (x+4)/(√(x²+3x)+2); at x=1 this is 5/(2+2)=5/4, so the answer is (A).
+
+Q4. State the interval(s) over which the function f(x) = (x-1)/(x²-3x+2) is continuous.
+A. (-∞,1), (1,2), (2,+∞)
+B. (-∞,2), (2,+∞)
+C. (1,2)
+D. (-∞,2)
+E. (-∞,1)
+ANSWER: A
+EXPLAIN: f(x)=(x-1)/[(x-1)(x-2)] is undefined at x=1 and x=2, so f is continuous on (-∞,1), (1,2), (2,+∞), giving the answer (A).
+
+Q5. Simplify the quotient [f(x+h) - f(x)] / h for f(x) = x²/2
+A. (2x+h)/2
+B. (x-2h)/2
+C. (-2x-h)/2
+D. x/2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: [f(x+h)-f(x)]/h = [(x+h)²-x²]/(2h) = (2xh+h²)/(2h) = (2x+h)/2, so the answer is (A).
+
+Q6. Evaluate d²y/dx² at x=1 for y = 2x^(3/2) - 6x^(1/2)
+A. 3
+B. 1.5
+C. 0
+D. -3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: y'=3x^(1/2)-3x^(-1/2), so y''=(3/2)x^(-1/2)+(3/2)x^(-3/2); at x=1, y''=1.5+1.5=3, so the answer is (A).
+
+Q7. The function s(t) = t²cos(t) + 4t² represents the position of a particle moving along a horizontal line. Find the velocity of the particle at time t = π.
+A. 6π
+B. 4π
+C. None of the other choices is correct
+D. 8π
+E. 2π
+ANSWER: A
+EXPLAIN: v(t)=s'(t)=2t·cos(t)-t²·sin(t)+8t; at t=π: 2π(-1)-π²(0)+8π=6π, so the answer is (A).
+
+Q8. Differentiate (4x²+3)⁵ - (1+4x³)⁵
+A. dy/dx = 40x(4x²+3)⁴ - 60x²(1+4x³)⁴
+B. dy/dx = 20x(4x²+3)⁴ - 5x²(1+4x³)⁴
+C. None of the other choices is correct
+D. dy/dx = 5(4x²+3)⁴ - 60x²(1+4x³)⁴
+E. dy/dx = 40x(4x²+3)⁴ - 5(1+4x³)⁴
+ANSWER: A
+EXPLAIN: d/dx(4x²+3)⁵=5(4x²+3)⁴·8x=40x(4x²+3)⁴ and d/dx(1+4x³)⁵=5(1+4x³)⁴·12x²=60x²(1+4x³)⁴, so dy/dx=40x(4x²+3)⁴-60x²(1+4x³)⁴, giving the answer (A).
+
+Q9. Calculate y' from the equation xy³ + x⁵y = 2x + 4y
+A. y' = (y³+5x⁴y-2)/(4-x⁵-3xy²)
+B. y' = (2y³+5x⁴y+2)/(4-x⁵-3xy²)
+C. y' = (3y²+5x⁴y-2x)/(4-x⁵-3xy²)
+D. y' = (y³+5x⁴y-2x)/(4-x⁵-3xy²)
+E. None of others
+ANSWER: A
+EXPLAIN: Implicit differentiation gives y³+3xy²y'+5x⁴y+x⁵y'=2+4y', so y'(3xy²+x⁵-4)=2-y³-5x⁴y, i.e. y'=(y³+5x⁴y-2)/(4-x⁵-3xy²), so the answer is (A).
+
+Q10. The equation of motion given for a particle is s(t) = sin(2πt), where s is in meters and t is in seconds. Find the acceleration after 4.5 seconds.
+A. 0 m/s²
+B. 9π² m/s²
+C. -81π² m/s²
+D. 81π² m/s²
+E. -9π² m/s²
+ANSWER: A
+EXPLAIN: a(t)=s''(t)=-4π²sin(2πt); at t=4.5, sin(9π)=sin(π)=0, so a(4.5)=0, giving the answer (A).
+
+Q11. Find the linear approximation for f(x) = 1/(2x-1) at x = 1
+A. -2x + 3
+B. 2x + 3
+C. 2x - 3
+D. -2x - 3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f(1)=1 and f'(x)=-2/(2x-1)², so f'(1)=-2; L(x)=f(1)+f'(1)(x-1)=1-2(x-1)=-2x+3, so the answer is (A).
+
+Q12. Find the critical numbers of the function y = x²eˣ⁻¹
+A. -2; 0
+B. -2; 1
+C. 0; 2
+D. 0; 1
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: y'=eˣ⁻¹(2x+x²)=eˣ⁻¹x(x+2)=0 at x=0 or x=-2, so the answer is (A).
+
+Q13. Find points of inflection for f(x) = -(2/3)x³ + 6x² - x
+A. (3, 33)
+B. (-3, 75)
+C. (3, 0)
+D. (3, -17)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: f''(x)=-4x+12=0 at x=3, and f(3)=-(2/3)(27)+6(9)-3=-18+54-3=33, so the inflection point is (3,33), answer (A).
+
+Q14. Which statement is true for the function f(x) = (2x/(x²+1))·cos(x)?
+A. The graph of f(x) has a horizontal asymptote of y=0 and no vertical asymptote
+B. The graph of f(x) has a vertical asymptote of x=0 and no horizontal asymptote
+C. The graph of f(x) has a vertical asymptote of x=0 and a horizontal asymptote of y=0
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Since x²+1>0 for all real x, there is no vertical asymptote; and |f(x)|≤2|x|/(x²+1)→0 as x→±∞ (cos(x) is bounded), so by the squeeze theorem y=0 is a horizontal asymptote, giving the answer (A).
+
+Q15. Let x and y be non-negative real numbers such that x + 2y = 8. Find the maximum and the minimum of y - 1/x (if they exist).
+A. The maximum is 4-√2 and the minimum does not exist
+B. The maximum is 4-√2 and the minimum is -1/8
+C. The maximum does not exist and the minimum is -1/8
+D. The maximum does not exist and the minimum does not exist
+ANSWER: A
+EXPLAIN: With y=4-x/2, g(x)=y-1/x=4-x/2-1/x on (0,8]; g'(x)=-1/2+1/x²=0 at x=√2 gives a maximum g(√2)=4-√2, while g(x)→-∞ as x→0⁺, so the minimum does not exist, answer (A).
+
+Q16. Use Newton's method with the specified initial approximation x1 to find x4, the fourth approximation to the root of the given equation: x³+2x-4=0, x1=1
+A. 1.1795
+B. 2.3415
+C. 1.5647
+D. 2.0034
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With f(x)=x³+2x-4, f'(x)=3x²+2, Newton iteration from x1=1 gives x2=1.2, x3≈1.17975, x4≈1.1795, so the answer is (A).
+
+Q17. Use right-endpoint approximation to approximate the area under the curve of f(x) = x² - x + 1/4 on [0,2] with n=4 subintervals.
+A. 1.75
+B. 2.00
+C. 0.75
+D. 1.50
+E. 1.00
+ANSWER: A
+EXPLAIN: With Δx=0.5 and right endpoints 0.5, 1, 1.5, 2, the f-values are 0, 0.25, 1, 2.25, summing to 3.5; area≈0.5×3.5=1.75, so the answer is (A).
+
+Q18. Consider the function f(x) = 3x² + 2x. Find the number b such that the average value of the function f(x) on the interval [0,b] is equal to 72.
+A. b=8
+B. b=10
+C. b=7
+D. b=9
+E. b=11
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The average value is (1/b)∫[0,b](3x²+2x)dx=(b³+b²)/b=b²+b=72, so b²+b-72=0 gives b=8 (taking the positive root), answer (A).
+
+Q19. Let f(x) = 2x² - 2x + 1. Find a number c such that f(c) is equal to the average value of f(x) over [-1,1].
+A. (3-√21)/6
+B. (3-2√2)/5
+C. (-3+√21)/6
+D. (3+2√2)/5
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The average value of f on [-1,1] is (1/2)∫[-1,1](2x²-2x+1)dx=5/3; solving 2c²-2c+1=5/3 gives 3c²-3c-1=0, so c=(3±√21)/6, and only c=(3-√21)/6≈-0.264 lies in [-1,1], so the answer is (A).
+
+Q20. Evaluate the integral ∫[0,9] (10 + 6y - y²) dy
+A. 90
+B. 900
+C. 9
+D. 10
+E. None of these
+ANSWER: A
+EXPLAIN: ∫[0,9](10+6y-y²)dy=[10y+3y²-y³/3] from 0 to 9 = 90+243-243=90, so the answer is (A).
+
+Q21. Evaluate ∫ 5e³ˣ dx
+A. (5/3)e³ˣ + C
+B. (5/3x)e³ˣ + C
+C. 5e³ˣ + C
+D. (1/3)e³ˣ + C
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: ∫5e³ˣdx=5·(1/3)e³ˣ+C=(5/3)e³ˣ+C, so the answer is (A).
+
+Q22. Evaluate the integral of f(x) = (x²+1)e⁻ˣ on the interval [0,1].
+A. (3e-6)/e
+B. (2e+5)/e
+C. (5-2e)/e
+D. -(2e+3)/e
+ANSWER: A
+EXPLAIN: ∫(x²+1)e⁻ˣdx=-e⁻ˣ(x²+2x+3)+C; evaluating from 0 to 1 gives 3-6/e=(3e-6)/e, so the answer is (A).
+
+Q23. Use the Midpoint Rule with n=3 subintervals to approximate the integral ∫[1,4] f(x) dx, given the table:
+x:    1   1.5  2   2.5  3   3.5  4
+f(x): 2   6    4   8    2   5    9
+A. 19
+B. 13.5
+C. 17
+D. 15.25
+E. 16.5
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: With Δx=1 and midpoints 1.5, 2.5, 3.5 giving f-values 6, 8, 5, the Midpoint Rule sum is 1·(6+8+5)=19, so the answer is (A).
+
+Q24. Evaluate ∫[1,+∞) 1/(x√x) dx
+A. 2
+B. 4
+C. diverges
+D. 1
+ANSWER: A
+EXPLAIN: ∫[1,+∞) x^(-3/2)dx=[-2x^(-1/2)] from 1 to +∞ = 0-(-2)=2, so the answer is (A).
+
+Q25. Which matrices are reduced-row echelon?
+(i) [[1,0,0,3],[0,0,1,5],[0,1,0,1]]
+(ii) [[1,2,0,3,0],[0,0,1,1,0],[0,0,0,0,1]]
+(iii) [[1,0,3,4],[0,1,0,1]]
+(iv) [[1,2,0,0],[0,1,0,1],[0,0,0,0]]
+A. (ii) and (iii)
+B. (i) and (ii)
+C. (ii), (iii) and (iv)
+D. (iii) and (iv)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Matrices (ii) and (iii) each have leading 1's with zeros elsewhere in their pivot columns, so both are in reduced row-echelon form. Matrix (i) has pivots out of increasing column order (row 3's pivot in column 2 comes before row 2's pivot in column 3), and matrix (iv) has a nonzero entry (2) above the pivot in column 2, so neither is reduced row-echelon. The answer is (A).
+
+Q26. John and Joe earn a total of $39.5 when John works 2 hours and Joe works 3 hours. If John works 3 hours and Joe works 2 hours, they get $38. Find Joe's hourly rate (in dollars).
+A. 8.5
+B. 6.5
+C. 7
+D. 5.5
+E. 6
+ANSWER: A
+EXPLAIN: Solving 2j+3k=39.5 and 3j+2k=38 gives j=7 and k=8.5, so Joe's hourly rate is $8.5, answer (A).
+
+Q27. Solve the following system of linear equations:
+x + y + z = 2
+2x + 3y - z = 8
+x - y - z = -8
+A. (-3; 19/4; 1/4)
+B. (-3; 17/4; -1/4)
+C. (3; 19/4; -1/4)
+D. the system is inconsistent
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Eliminating z gives 3x+4y=10 and 2x=-6, so x=-3, then y=19/4 and z=2-x-y=1/4, verified against all three equations, so the answer is (A).
+
+Q28. Consider a homogeneous system of linear equations of 5 equations and in 5 variables. Assume that the row-echelon form of A has a row of zeros. How many solutions would it have?
+A. Infinitely many solutions
+B. There is not enough information to conclude
+C. No solution
+D. Unique solution
+E. 5 solutions
+ANSWER: A
+EXPLAIN: A row of zeros means rank(A)<5, so there is at least one free variable; since the system is homogeneous it is always consistent, giving infinitely many solutions, answer (A).
+
+Q29. For matrices A, B, C and a real number k, which of the following statements are correct?
+(i) A+B = A+C then B and C have the same size.
+(ii) If kB = 0 then k = 0 or B = 0.
+(iii) If A+B is symmetric then so are A and B.
+A. Only (i) and (ii)
+B. Only (i)
+C. (i), (ii) and (iii)
+D. Only (ii) and (iii)
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: (i) is true because A+B and A+C being defined forces B and C to match A's size, and cancellation gives B=C; (ii) is true since kB=0 with k≠0 forces B=0; (iii) is false — e.g. A=[[0,1],[0,0]], B=[[0,0],[1,0]] give a symmetric sum A+B though neither A nor B is symmetric. So the answer is (A).
+
+Q30. Write the following system in the matrix form:
+2x + y + z = 1
+3x - y - z = 0
+x + z = -1
+A. [[2,1,1],[3,-1,-1],[1,0,1]]·[x,y,z]ᵀ = [1,0,-1]ᵀ
+B. [[2,1,1],[3,-1,-1],[1,1,0]]·[x,y,z]ᵀ = [1,0,-1]ᵀ
+C. [[2,3,1],[1,-1,0],[1,-1,1]]·[x,y,z]ᵀ = [1,0,-1]ᵀ
+D. [[2,3,1],[1,-1,1],[1,-1,0]]·[x,y,z]ᵀ = [1,0,-1]ᵀ
+ANSWER: A
+EXPLAIN: Writing the coefficients of x, y, z from each equation as rows gives [[2,1,1],[3,-1,-1],[1,0,1]], matching the right-hand-side vector [1,0,-1]ᵀ, so the answer is (A).
+
+Q31. If the matrix ABC can be formed where A is 2x2 and C is 4x4, what is the size of A²B?
+A. 2x4
+B. 4x4
+C. 2x2
+D. 4x2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Since A is 2×2 and ABC (with C being 4×4) is defined, B must be 2×4; then A²B is (2×2)(2×4)=2×4, so the answer is (A).
+
+Q32. Find the matrix A such that (I + Aᵀ)⁻¹ = [[1,2],[3,5]]
+A. [[-6,3],[2,-2]]
+B. [[6,-3],[-2,2]]
+C. [[-6,2],[3,-2]]
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Inverting [[1,2],[3,5]] (det=-1) gives I+Aᵀ=[[-5,2],[3,-1]], so Aᵀ=[[-6,2],[3,-2]] and A=[[-6,3],[2,-2]], answer (A).
+
+Q33. Let T: R² → R² be a linear transformation such that T[1,1]ᵀ = [2,3]ᵀ and T[1,0]ᵀ = [1,2]ᵀ. Find the matrix of T.
+A. [[1,1],[2,1]]
+B. [[1,2],[2,3]]
+C. [[1,1],[1,2]]
+D. None of them
+ANSWER: A
+EXPLAIN: T(e1)=T[1,0]ᵀ=[1,2]ᵀ is given; since T[1,1]ᵀ=T(e1)+T(e2)=[2,3]ᵀ, we get T(e2)=[1,1]ᵀ, so the matrix of T is [T(e1) T(e2)]=[[1,1],[2,1]], answer (A).
+
+Q34. Let A = (a_ij) be the matrix of rotation in the plane through π/6. Find a22.
+A. √3/2
+B. 1/2
+C. -1/2
+D. -√3/2
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The rotation matrix is [[cosθ,-sinθ],[sinθ,cosθ]], so a22=cos(π/6)=√3/2, answer (A).
+
+Q35. Find the (1,2)-cofactor of the matrix [[1,2,3],[4,-1,5],[0,7,6]]
+A. -24
+B. -3
+C. 24
+D. 3
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: Removing row 1, column 2 leaves [[4,5],[0,6]] with determinant 24; the cofactor sign is (-1)¹⁺²=-1, giving C12=-24, answer (A).
+
+Q36. For any 3x3 matrices A, B such that |A|=3, |B|=-2, calculate |3A⁻¹Bᵀ|.
+A. -18
+B. 18
+C. -162
+D. None of the other choices is correct
+E. -54
+ANSWER: A
+EXPLAIN: |3A⁻¹Bᵀ|=3³·|A|⁻¹·|B|=27·(1/3)·(-2)=-18, so the answer is (A).
+
+Q37. Let A = [[a,a,a],[x,y,z],[b,b,b]], where a,b,x,y,z are real numbers. Find the second column of adj(A).
+A. [0,0,0]ᵀ
+B. [bx-bz,0,az-ax]ᵀ
+C. [bz-bx,0,ax-az]ᵀ
+D. All of the other choices are incorrect
+ANSWER: A
+EXPLAIN: The second column of adj(A) consists of the cofactors C21, C22, C23 of row 2 of A; each corresponding minor is [[a,a],[b,b]] with determinant ab-ab=0, so all three cofactors vanish, giving [0,0,0]ᵀ, answer (A).
+
+Q38. Find the characteristic polynomial of the matrix [[1,1],[0,2]]
+A. x²-3x+2
+B. x²+3x-2
+C. x²-3x+1
+D. x²+3x-1
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: det(A-xI)=(1-x)(2-x)=x²-3x+2, so the answer is (A).
+
+Q39. Given A = [[1,4],[2,3]]. Which of the following statements is true?
+A. 5 is an eigenvalue
+B. 3 is an eigenvalue
+C. 4 is an eigenvalue
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: det(A-λI)=(1-λ)(3-λ)-8=λ²-4λ-5=(λ-5)(λ+1)=0, giving eigenvalues 5 and -1, so the answer is (A).
+
+Q40. Let L be the line passing through A(1, 2, 1) and parallel to the line x=2-t, y=4+3t, z=2t. Which of the following points lie in L? P(3,-4,-3), Q(3,6,1)
+A. Only P
+B. Both P and Q
+C. Only Q
+D. None of P and Q
+ANSWER: A
+EXPLAIN: L is parametrized as (1-t, 2+3t, 1+2t); P(3,-4,-3) satisfies this at t=-2, but Q(3,6,1) requires t=-2 for x yet gives y=-4≠6, so only P lies on L, answer (A).
+
+Q41. Find an equation describing the plane passing through (6, 0, 2) and perpendicular to the line of intersection of the planes x+y-2z=4 and 3x-2y+z=1
+A. 3x+7y+5z=28
+B. 3x-7y-5z=28
+C. 3x-7y-5z=-28
+D. 3x+7y+5z=-28
+E. None of the other choices is correct
+ANSWER: A
+EXPLAIN: The line of intersection's direction is n1×n2=(-3,-7,-5), with n1=(1,1,-2), n2=(3,-2,1); using this as the plane's normal through (6,0,2) gives -3(x-6)-7y-5(z-2)=0, i.e. 3x+7y+5z=28, answer (A).
+
+Q42. Find the distance from the point (1, -2, 3) to the plane 2x - y - z = 6.
+A. 5√6/6
+B. √6/6
+C. None of the other choices is correct
+D. 2√3/3
+E. √2/2
+ANSWER: A
+EXPLAIN: distance=|2(1)-(-2)-3-6|/√(4+1+1)=5/√6=5√6/6, so the answer is (A).
+
+Q43. Find the area of the parallelogram ABCD given that A=(2,1,-2), B=(1,1,0) and C=(-5,7,11).
+A. √181
+B. √181/2
+C. 181/2
+D. 181
+E. 181/4
+F. None of the other choices is correct
+ANSWER: A
+EXPLAIN: AB=(-1,0,2) and AC=(-7,6,13); AB×AC=(-12,-1,-6), with magnitude √(144+1+36)=√181, which is the area of the parallelogram, answer (A). The coordinates fully determine the area via the cross product, so no diagram is needed to solve this.
+
+Q44. Let T: R² → R², T([x,y]ᵀ) = 1/2·([x-√3y, √3x+y]ᵀ). Determine whether T is a rotation or a projection on a line or a reflection in a line.
+A. T is a rotation
+B. T is a projection on a line
+C. None of the other choices is correct
+D. T is a reflection in a line
+ANSWER: A
+EXPLAIN: The matrix of T is [[1/2,-√3/2],[√3/2,1/2]], of the form [[cosθ,-sinθ],[sinθ,cosθ]] with θ=π/3, so T is a rotation, answer (A).
+
+Q45. Let u=(0,1,1), v=(1,1,-1) be vectors. Which of the following vectors belong to span{u,v}: x=(1,3,-1), y=(0,2,3)
+A. All of the other choices are incorrect
+B. Both x and y
+C. Only x
+D. Only y
+ANSWER: A
+EXPLAIN: Solving au+bv=x=(1,3,-1) gives b=1, a=2 from the first two coordinates, but then a-b=1≠-1; solving for y=(0,2,3) gives b=0, a=2, but a-b=2≠3. So neither x nor y is in span{u,v}, answer (A).
+
+Q46. Which of the following statements are true?
+(i) (3,4,2) is a linear combination of (1,1,1) and (0,1,-1)
+(ii) If {u,v} is a spanning set of a subspace U then {2u,3v} is also a spanning set of U.
+A. Both (i) and (ii)
+B. (i)
+C. (ii)
+D. None of the other choices is correct
+ANSWER: A
+EXPLAIN: (i) holds since 3(1,1,1)+1(0,1,-1)=(3,4,2); (ii) holds since scaling spanning vectors by nonzero constants preserves the span, so both are true, answer (A).
+
+Q47. Let {X,Y} be a basis of a subspace U of R³ and V = span{3X+Y, -X+2Y, Y}. What is the dimension of V?
+A. 2
+B. 0
+C. 1
+D. 3
+ANSWER: A
+EXPLAIN: From 3X+Y and Y we recover X=((3X+Y)-Y)/3, so V contains both X and Y and thus equals U, giving dim(V)=2, answer (A).
+
+Q48. What is the dimension of the solution space of the system of following equations?
+x + y + z = 0,   x + 2y = 0,   y - z = 0.
+A. 1
+B. 0
+C. 2
+D. 3
+ANSWER: A
+EXPLAIN: From y=z and x=-2y, the first equation is automatically satisfied, leaving one free parameter y, so the solution space has dimension 1, answer (A).
+
+Q49. Let X and Y be vectors in Rⁿ such that ||X||=4, ||Y||=3, X·Y=-2. Compute ||2X - 3Y||.
+A. 13
+B. 9
+C. 10
+D. 11
+ANSWER: A
+EXPLAIN: ||2X-3Y||²=4||X||²-12(X·Y)+9||Y||²=4(16)-12(-2)+9(9)=64+24+81=169, so ||2X-3Y||=13, answer (A).
+
+Q50. Let A be a 30 x 70 matrix having rank A = 20. Find dim(Col(A)), dim(Row(A)) and dim(Null(A)).
+A. None of the other choices is correct
+B. 70, 30, 20
+C. 20, 20, 40
+D. 20, 30, 50
+ANSWER: A
+EXPLAIN: By rank-nullity, dim(Col(A))=dim(Row(A))=rank(A)=20 (row rank always equals column rank), and dim(Null(A))=n-rank=70-20=50; the correct triple (20,20,50) matches none of the listed numeric options, so the answer is (A).
