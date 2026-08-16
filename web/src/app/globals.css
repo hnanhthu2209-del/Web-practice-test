@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* No --font-sans/--font-mono theme vars here on purpose: PRD §5 mandates
+   Arial (`font-family: Arial, sans-serif`) app-wide, so there is nothing for
+   Tailwind's font utilities to swap between. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, sans-serif;
+}
+
+/*
+ * Math notation convention (PRD §5): Arial has no glyphs for most Unicode
+ * superscript/subscript letters, so exponents/indices like e^(x-1) or A^T
+ * must be marked up with real <sup>/<sub> tags wrapping plain characters —
+ * never Unicode superscript codepoints (x²) like the v1 prototype used.
+ * Logical/set operators and roots (¬ ∧ ∨ → ∀ ∃ √) stay literal Unicode;
+ * Arial covers those fine. This applies to import preview, live test,
+ * results review, and Gemini-generated explanations alike.
+ */
+sup,
+sub {
+  font-size: 75%;
+}
