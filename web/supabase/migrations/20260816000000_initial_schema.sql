@@ -60,13 +60,33 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
+-- === terms ====================================================================
+-- A user-defined grouping like "Term 1" or "Summer 2026" (prototype's
+-- State.terms). Kept as its own table, not a text column on subjects,
+-- because the prototype lets a term exist with zero subjects in it (added
+-- ahead of time, or emptied out by deleting its last subject) — a free-text
+-- field on subjects couldn't represent that.
+create table public.terms (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.profiles (id) on delete cascade,
+  name text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.terms enable row level security;
+
+create policy "terms_all_own"
+  on public.terms for all
+  using (auth.uid() = owner_id)
+  with check (auth.uid() = owner_id);
+
 -- === subjects =================================================================
 -- Term -> Subject grouping from the prototype (SUMMARY.md), e.g.
 -- term = "First_sem", name = "MAD101". Private to its owner.
 create table public.subjects (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references public.profiles (id) on delete cascade,
-  term text not null,
+  term_id uuid not null references public.terms (id) on delete cascade,
   name text not null,
   created_at timestamptz not null default now()
 );

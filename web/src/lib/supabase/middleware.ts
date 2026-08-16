@@ -33,7 +33,27 @@ export async function updateSession(request: NextRequest) {
   // Touches the session so expired tokens get refreshed before any page
   // or route handler runs. Do not remove — without this call, cookies
   // never actually get refreshed.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Route protection (PRD §4.1: Google sign-in is required for all use).
+  // Everything is private-by-default except the sign-in page itself and the
+  // OAuth callback that completes it.
+  const path = request.nextUrl.pathname;
+  const isPublicPath = path === "/login" || path.startsWith("/auth/");
+
+  if (!user && !isPublicPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
+
+  if (user && path === "/login") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }
