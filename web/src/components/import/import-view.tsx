@@ -1,13 +1,25 @@
 // Interactive body of the import screen (PRD §4.3): pick a destination
-// subject, drop a .txt/.json file, review the parsed preview (or its
-// errors), name the bank, confirm. Parsing runs client-side via FileReader
-// (same as the prototype) so the preview appears instantly with no round
-// trip; only confirmImport() talks to the server.
+// subject, drop a file, review the parsed preview (or its errors), name
+// the bank, confirm.
+//
+// .txt/.json parse client-side immediately (same as the prototype's
+// FileReader path). .docx/.pdf can't — there's no Q1./A./ANSWER: structure
+// in a raw document, so those go through an extra step: the
+// extract-bank-text Edge Function pulls plain text out of the file, then
+// the owner edits that text into the app's bank format in an editable
+// "confirm & fix" box before it's run through the exact same parser. Only
+// confirmImport() talks to the server for the final save.
 "use client";
 
 import { useState, useTransition } from "react";
-import { parseJsonBank, parseTextBank, type ParsedBank } from "@/lib/parse-bank";
+import {
+  normalizeExtractedText,
+  parseJsonBank,
+  parseTextBank,
+  type ParsedBank,
+} from "@/lib/parse-bank";
 import { confirmImport } from "@/app/import/actions";
+import { createClient } from "@/lib/supabase/client";
 
 interface SubjectOption {
   id: string;
@@ -20,7 +32,18 @@ interface TermOption {
   name: string;
 }
 
+type SourceFormat = "txt" | "json" | "docx" | "pdf";
+
 const NEW_SUBJECT = "__new__";
+
+function detectFormat(fileName: string): SourceFormat | null {
+  const lower = fileName.toLowerCase();
+  if (lower.endsWith(".json")) return "json";
+  if (lower.endsWith(".txt")) return "txt";
+  if (lower.endsWith(".docx")) return "docx";
+  if (lower.endsWith(".pdf")) return "pdf";
+  return null;
+}
 
 export function ImportView({
   subjects,
@@ -40,41 +63,110 @@ export function ImportView({
   const [newSubjectName, setNewSubjectName] = useState("");
   const [newSubjectTermId, setNewSubjectTermId] = useState(terms[0]?.id ?? "");
   const [bankName, setBankName] = useState("");
-  const [fileName, setFileName] = useState("");
-  const [raw, setRaw] = useState("");
-  const [format, setFormat] = useState<"txt" | "json">("txt");
+  const [sourceFile, setSourceFile] = useState<File | null>(null);
+  const [format, setFormat] = useState<SourceFormat>("txt");
+  const [rawText, setRawText] = useState(""); // editable for docx/pdf; final text for txt
+  const [isExtracting, setIsExtracting] = useState(false);
+  const [isStructuring, setIsStructuring] = useState(false);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const isNewSubject = subjectId === NEW_SUBJECT || subjects.length === 0;
+  const needsManualFix = format === "docx" || format === "pdf";
 
-  function handleFile(file: File) {
-    const isJson = /\.json$/i.test(file.name);
-    const reader = new FileReader();
-    reader.onload = () => {
-      const text = String(reader.result);
-      const result = isJson ? parseJsonBank(text) : parseTextBank(text);
-      setRaw(text);
-      setFileName(file.name);
-      setFormat(isJson ? "json" : "txt");
-      setParsed(result);
-      setError(null);
-      if (!bankName.trim()) {
-        setBankName(file.name.replace(/\.(txt|json)$/i, ""));
+  async function handleFile(file: File) {
+    const fmt = detectFormat(file.name);
+    if (!fmt) {
+      setError("Unsupported file type — use .txt, .json, .docx, or .pdf.");
+      return;
+    }
+    setSourceFile(file);
+    setFormat(fmt);
+    setParsed(null);
+    setError(null);
+    setRawText("");
+    if (!bankName.trim()) {
+      setBankName(file.name.replace(/\.(txt|json|docx|pdf)$/i, ""));
+    }
+
+    if (fmt === "txt" || fmt === "json") {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result);
+        setRawText(text);
+        setParsed(fmt === "json" ? parseJsonBank(text) : parseTextBank(text));
+      };
+      reader.readAsText(file);
+      return;
+    }
+
+    // docx/pdf: pull raw text out server-side, then hand it to the owner to
+    // reshape into our bank format — nothing gets parsed automatically.
+    setIsExtracting(true);
+    try {
+      const supabase = createClient();
+      const formData = new FormData();
+      formData.append("file", file);
+      const { data, error: fnError } = await supabase.functions.invoke<{
+        text?: string;
+        error?: string;
+      }>("extract-bank-text", { body: formData });
+      if (fnError) throw new Error(fnError.message);
+      if (!data?.text?.trim()) {
+        throw new Error(
+          data?.error ||
+            "No text could be extracted — this might be a scanned/image-only PDF, which isn't supported yet.",
+        );
       }
-    };
-    reader.readAsText(file);
+      setRawText(normalizeExtractedText(data.text));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Extraction failed.");
+    } finally {
+      setIsExtracting(false);
+    }
+  }
+
+  function handleParse() {
+    setParsed(parseTextBank(rawText));
+  }
+
+  // Fallback for text the regex normalizer couldn't fully clean up — hands
+  // the raw text to Gemini to structure instead of pattern-matching.
+  // Result replaces `parsed` directly (already structured, nothing left to
+  // run through parseTextBank).
+  async function handleStructureWithAI() {
+    setIsStructuring(true);
+    setError(null);
+    try {
+      const supabase = createClient();
+      const { data, error: fnError } = await supabase.functions.invoke<{
+        subject?: string;
+        questions?: ParsedBank["questions"];
+        error?: string;
+      }>("structure-bank-text", { body: { text: rawText } });
+      if (fnError) throw new Error(fnError.message);
+      if (data?.error) throw new Error(data.error);
+      if (!data?.questions?.length) {
+        throw new Error("Gemini couldn't find any questions in this text.");
+      }
+      setParsed({ subject: data.subject || "Untitled", questions: data.questions, errors: [] });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Structuring failed.");
+    } finally {
+      setIsStructuring(false);
+    }
   }
 
   const canConfirm =
+    !!sourceFile &&
     !!parsed &&
     parsed.questions.length > 0 &&
     bankName.trim().length > 0 &&
     (!isNewSubject || (newSubjectName.trim().length > 0 && !!newSubjectTermId));
 
   function handleConfirm() {
-    if (!parsed) return;
+    if (!parsed || !sourceFile) return;
     setError(null);
     startTransition(async () => {
       try {
@@ -84,8 +176,7 @@ export function ImportView({
           newSubjectTermId: isNewSubject ? newSubjectTermId : undefined,
           bankName: bankName.trim(),
           questions: parsed.questions,
-          sourceFileName: fileName,
-          sourceRaw: raw,
+          sourceFile,
           sourceFileType: format,
         });
       } catch (e) {
@@ -150,17 +241,46 @@ export function ImportView({
 
       <div className="mb-4 rounded-lg border border-dashed border-zinc-300 p-6 text-center">
         <p className="mb-2 text-sm text-zinc-600">
-          Choose a .txt or .json file exported from this app (or drafted the same way).
+          Choose a .txt, .json, .docx, or .pdf file. .docx/.pdf need a quick review after
+          upload — .txt/.json exported from this app parse immediately.
         </p>
         <input
           type="file"
-          accept=".txt,.json,text/plain,application/json"
+          accept=".txt,.json,.docx,.pdf,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
+          className="inline-block text-sm text-zinc-600 file:mr-3 file:rounded file:border-0 file:bg-black file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white hover:file:bg-zinc-800"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) handleFile(file);
+            if (file) void handleFile(file);
           }}
         />
+        {isExtracting && <p className="mt-3 text-sm text-zinc-500">Extracting text…</p>}
       </div>
+
+      {error && !parsed && <p className="mb-4 text-sm text-red-700">{error}</p>}
+
+      {needsManualFix && rawText && (
+        <div className="mb-4 rounded-lg border border-zinc-200 p-4">
+          <h2 className="mb-1 font-medium">Confirm &amp; fix</h2>
+          <p className="mb-2 text-sm text-zinc-500">
+            Extracted text below, auto-cleaned into <code>Q1. question</code> /{" "}
+            <code>A. option</code> / <code>ANSWER: A</code> form (Vietnamese labels
+            like <code>ĐÁP ÁN:</code> and bare numbering are recognized) — the cleanup
+            is a best effort, so check it before parsing (see <code>BANK_FORMAT.md</code>{" "}
+            for the exact format).
+          </p>
+          <textarea
+            className="h-64 w-full rounded border border-zinc-300 p-2 font-mono text-xs"
+            value={rawText}
+            onChange={(e) => setRawText(e.target.value)}
+          />
+          <button
+            onClick={handleParse}
+            className="mt-2 rounded border border-zinc-300 px-3 py-1.5 text-sm font-medium"
+          >
+            Parse
+          </button>
+        </div>
+      )}
 
       {parsed && (
         <div className="mb-4 rounded-lg border border-zinc-200 p-4">
@@ -174,11 +294,23 @@ export function ImportView({
               <p className="mb-1 text-sm font-medium text-red-800">
                 {parsed.errors.length} line{parsed.errors.length > 1 ? "s" : ""} couldn&rsquo;t be parsed
               </p>
-              <ul className="list-inside list-disc text-sm text-red-700">
+              <ul className="mb-2 list-inside list-disc text-sm text-red-700">
                 {parsed.errors.map((err, i) => (
                   <li key={i}>{err}</li>
                 ))}
               </ul>
+              <button
+                onClick={() => void handleStructureWithAI()}
+                disabled={isStructuring}
+                className="rounded border border-red-300 bg-white px-3 py-1 text-sm font-medium text-red-800 disabled:opacity-50"
+              >
+                {isStructuring ? "Asking Gemini…" : "Structure with AI"}
+              </button>
+              <p className="mt-1 text-xs text-red-700">
+                Reads the text directly instead of pattern-matching — worth trying if
+                the errors above are hard to fix by hand. Still review the result below
+                before confirming.
+              </p>
             </div>
           )}
 

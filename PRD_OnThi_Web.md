@@ -99,6 +99,33 @@ Supported source formats (expanded from prototype's `.txt`/`.json`):
 - `Answer: AI (Gemini) · confirmed` + `Explanation: edited by owner`
 - No badge at all if both were always human-entered.
 
+### 4.4.1 Future extension (v2 of this function): generating full MCQs from theory content
+
+**Not built in this version** — recorded here so the distinction from §4.4 isn't lost before it's scoped for real.
+
+§4.4 covers one specific case: a source file that's *already structured as questions* but missing an answer key. A separate, harder case is a source file that isn't structured as questions at all — plain theory content (lecture notes, a textbook chapter, slides exported as text/paragraphs). For that case, a future version could let the owner ask Gemini to **author an entirely new question set from scratch**, rather than just filling in answers to questions that already exist:
+
+1. Owner imports a theory/paragraph source (not a pre-formatted bank) and triggers "Generate questions with AI."
+2. Gemini reads the source and generates a full set of multiple-choice questions targeting the theory's **core terms and concepts**, each with its own options, one correct answer, and an explanation — same structured-JSON/Unicode-math-convention approach as §4.4 step 3.
+3. Every generated question is written to **pending** fields only, never live — reusing the same `pending_*` / provenance machinery §4.4 already defines, not a separate mechanism.
+4. The owner must review and confirm **every** generated question (not a spot-check) via the same author-mode review screen before any of it is live, exactly as in §4.4 steps 5-6. The same permanent AI-attribution rule applies.
+5. Because this path invents questions rather than just answers, it carries materially higher hallucination risk than §4.4 (wrong answer key vs. a fabricated or off-topic question) — the all-questions-confirmed gate is a hard requirement here, not just a UI nicety.
+
+Open for later scoping: how many questions to generate per source, difficulty/coverage controls, and how this interacts with the `banks.status` state machine (§6) — likely needs its own pre-`draft` state since there's no question set at all until Gemini produces one.
+
+### 4.4.2 Future extension: visual-highlight answer fallback for docx/PDF import
+
+**Not built in this version** — recorded here so the design isn't lost before it's scoped for real. Depends on §4.4.1's Gemini integration existing first; do not build ahead of that.
+
+Some docx/PDF sources never write out an explicit answer marker (`ANSWER:`, `ĐÁP ÁN:`, etc.) at all — the correct option is only indicated visually, via bold text, a highlight color, or similar formatting in the original document. The plain-text extraction this phase's import pipeline uses (§4.3, `extract-bank-text`) discards all formatting by design, so it has no way to see this signal — a question like that just comes out of extraction with no detectable answer.
+
+The intended fallback order, once the AI phase exists:
+1. Try marker-based detection first (current behavior, §4.3's normalization step recognizes `ANSWER:` and its Vietnamese synonyms).
+2. For any question where no marker was found, fall back to a Gemini **vision** call against the rendered source region for that question — this needs to be vision specifically, not classic OCR, since detecting "this option is bold/highlighted relative to the others" requires reading visual styling, not just text content.
+3. Whatever the vision call determines lands in the same `pending_correct_option_id` mechanism as §4.4 — never written live without owner confirmation. Attribution should distinguish this path from a pure-reasoning Gemini answer (e.g. `AI (Gemini, visual)` vs. `AI (Gemini)`), since a misread highlight is a different failure mode than a misreasoned answer and the owner may want to weigh them differently.
+
+This is a docx-first feature in practice — reliably extracting per-run styling from a PDF is a much harder problem than from docx's structured XML, so PDF support here may lag or never fully match docx.
+
 ### 4.5 Sharing (consent-based, two-party)
 
 - Banks are **private by default**. No user can view another user's bank content without an accepted share.
@@ -164,6 +191,7 @@ Only `ready` banks (100% of questions confirmed) can be shared. Status is recomp
 - Public/anonymous access — Google login is required for all use, including viewing shared banks.
 - Automatic re-sharing or transfer of shared content to a third party by a viewer.
 - Any AI provider other than Gemini for answer/explanation generation (Claude may still be used elsewhere, e.g. for parsing raw imports, but answer generation is Gemini-specific per this PRD).
+- Generating an entire question set from unstructured theory content (see §4.4.1) — this version only generates answers/explanations for questions that already exist.
 
 ---
 

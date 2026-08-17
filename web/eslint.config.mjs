@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Deno code (Supabase Edge Functions) — a separate runtime/toolchain,
+    // not part of this Next.js project's lint/type-check scope.
+    "supabase/functions/**",
   ]),
 ]);
 

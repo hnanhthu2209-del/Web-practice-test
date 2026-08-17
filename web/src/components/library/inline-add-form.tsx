@@ -24,10 +24,10 @@ export function InlineAddForm({
   }
 
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap gap-2">
       <input
         autoFocus
-        className="rounded border border-zinc-300 px-2 py-1 text-sm"
+        className="min-w-0 flex-1 rounded border border-zinc-300 px-2 py-1 text-sm"
         placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value)}

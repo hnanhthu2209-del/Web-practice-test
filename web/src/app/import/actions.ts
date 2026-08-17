@@ -16,9 +16,11 @@ export interface ConfirmImportInput {
   newSubjectTermId?: string;
   bankName: string;
   questions: DraftQuestion[];
-  sourceFileName: string;
-  sourceRaw: string;
-  sourceFileType: "txt" | "json";
+  // The original uploaded file, not the human-edited text that got parsed
+  // into `questions` — PRD §5 Auditability wants the actual source kept,
+  // so a docx/PDF's confirm-and-fix edits don't overwrite what's archived.
+  sourceFile: File;
+  sourceFileType: "txt" | "json" | "docx" | "pdf";
 }
 
 export async function confirmImport(input: ConfirmImportInput) {
@@ -43,11 +45,13 @@ export async function confirmImport(input: ConfirmImportInput) {
     subjectId = subject.id;
   }
 
-  // .txt/.json imports always carry a full answer key already — the parser
-  // rejects any question missing one — so the bank can go straight to
-  // 'ready' once everything below succeeds. Formats without a guaranteed
-  // answer key (docx/PDF/image, Phase 2) will need to land in 'draft' and
-  // go through §4.4's AI-generation/review flow instead.
+  // Every format this phase supports (.txt/.json directly, .docx/.pdf via
+  // the confirm-and-fix step) goes through parseTextBank/parseJsonBank,
+  // which reject any question missing an ANSWER — so the bank can go
+  // straight to 'ready' once everything below succeeds. Formats without a
+  // guaranteed answer key (image/scanned-PDF via OCR, or AI-suggested
+  // answers) are a later phase and will need to land in 'draft' instead,
+  // going through §4.4's AI-generation/review flow.
   const { data: bank, error: bankError } = await supabase
     .from("banks")
     .insert({
@@ -60,11 +64,11 @@ export async function confirmImport(input: ConfirmImportInput) {
     .single();
   if (bankError || !bank) throw new Error(bankError?.message ?? "Failed to create bank.");
 
-  const storagePath = `${user.id}/${bank.id}/${input.sourceFileName}`;
+  const storagePath = `${user.id}/${bank.id}/${input.sourceFile.name}`;
   const { error: uploadError } = await supabase.storage
     .from("bank-sources")
-    .upload(storagePath, input.sourceRaw, {
-      contentType: input.sourceFileType === "json" ? "application/json" : "text/plain",
+    .upload(storagePath, input.sourceFile, {
+      contentType: input.sourceFile.type || "application/octet-stream",
     });
   if (uploadError) throw new Error(uploadError.message);
   await supabase.from("banks").update({ source_file_path: storagePath }).eq("id", bank.id);

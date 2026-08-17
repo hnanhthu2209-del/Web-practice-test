@@ -49,8 +49,12 @@ export function SetupView({
     if (!name || !name.trim() || name.trim() === bank!.name) return;
     const trimmed = name.trim();
     startTransition(async () => {
-      await renameBank(bank!.id, trimmed);
-      onBankRenamed(bank!.id, trimmed);
+      try {
+        await renameBank(bank!.id, trimmed);
+        onBankRenamed(bank!.id, trimmed);
+      } catch (e) {
+        window.alert(e instanceof Error ? e.message : "Rename failed.");
+      }
     });
   }
 
@@ -60,8 +64,12 @@ export function SetupView({
     );
     if (!confirmed) return;
     startTransition(async () => {
-      await deleteBank(bank!.id);
-      onBankDeleted(bank!.id);
+      try {
+        await deleteBank(bank!.id);
+        onBankDeleted(bank!.id);
+      } catch (e) {
+        window.alert(e instanceof Error ? e.message : "Delete failed.");
+      }
     });
   }
 

@@ -172,3 +172,70 @@ export function parseJsonBank(raw: string): ParsedBank {
 
   return { subject: obj.subject || "Untitled", questions, errors };
 }
+
+// Best-effort cleanup for text pulled out of a .docx/.pdf by
+// extract-bank-text, run once before it's shown in the import screen's
+// "confirm & fix" textarea. Two problems are common in extracted text that
+// parseTextBank can't handle on its own, so this fixes them heuristically
+// rather than teaching the canonical grammar new dialects:
+//
+// 1. Line breaks are gone — extraction flattens everything into one blob,
+//    but the parser is line-based. This inserts a newline before each
+//    recognized boundary (question start, option letter, answer/explain
+//    marker).
+// 2. Vietnamese source conventions ("ĐÁP ÁN:", bare "1." numbering,
+//    "A)" options) don't match the parser's English/period-based keywords,
+//    so those get rewritten to the canonical form (ANSWER:/EXPLAIN:/Q1./
+//    "A.") as part of the same pass.
+//
+// This is intentionally imperfect — it's a heuristic over free-form prose,
+// so an abbreviation or a mid-sentence number can still get mis-split.
+// That's why the result lands in an editable textarea for review rather
+// than being parsed automatically (PRD §4.3: never a silent best-guess
+// commit) — parseTextBank itself is untouched, still the same strict
+// grammar used for direct .txt/.json import.
+export function normalizeExtractedText(raw: string): string {
+  let text = raw;
+
+  // Strip page-number markers before anything else, so they can't get
+  // mistaken for a question/answer boundary below. Deliberately narrow: only
+  // explicit "Trang N"/"Page N" text and "- N -" footers, never a bare
+  // number alone — math-heavy banks (MAD101, MAE101) legitimately contain
+  // standalone numbers in question content, and stripping those blind would
+  // silently corrupt real questions instead of just cleaning up noise.
+  text = text.replace(/\b(?:Trang|Page)\s*\d+(?:\s*[/\-]\s*\d+)?\b/gi, " ");
+  text = text.replace(/(?:^|\s)-\s*\d{1,4}\s*-(?=\s|$)/g, " ");
+
+  // Answer/explanation markers -> canonical English. Covers the common
+  // Vietnamese phrasings for "the answer is..." seen in FPT-style banks —
+  // extend this list if a real source uses a phrasing not covered here.
+  text = text.replace(
+    /(?:Đáp\s*án(?:\s*đúng)?|Câu\s*trả\s*lời|Trả\s*lời|Chọn(?:\s*đáp\s*án)?)\s*:/gi,
+    "\nANSWER:",
+  );
+  text = text.replace(/Gi[ảa]i\s*th[íi]ch\s*:/gi, "\nEXPLAIN:");
+
+  // "Câu N:" / "Câu N." -> canonical "QN."
+  text = text.replace(/\bC[âa]u\s*(\d+)\s*[.:]/gi, "\nQ$1.");
+
+  // Bare "N." / "N)" starting a new question -> canonical "QN.". Only
+  // treated as a question start when followed by (optionally through a
+  // quote mark) an uppercase letter, so a decimal like "2.5" mid-sentence
+  // isn't mistaken for question 2.
+  text = text.replace(/(?<!\d)(\d{1,3})[.)]\s+(?=["'“‘(]?[A-ZÀ-Ỹ])/g, "\nQ$1. ");
+
+  // Option markers: "A)"/"a)" -> canonical "A. "
+  text = text.replace(/\s([A-Za-z])\)\s*/g, "\n$1. ");
+
+  // Break before a period-style option marker in case it's still glued to
+  // the previous sentence (e.g. "...NHẤT? A. Option text").
+  text = text.replace(/\s(?=[A-Za-z]\.\s)/g, "\n");
+
+  // Collapse the run of blank lines all the insertions above leave behind.
+  return text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line, idx, arr) => line !== "" || arr[idx - 1] !== "")
+    .join("\n")
+    .trim();
+}

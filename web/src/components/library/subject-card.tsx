@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useTransition } from "react";
 import { deleteSubject } from "@/app/actions";
+import { runAction } from "@/lib/run-action";
 import type { LibrarySubject } from "@/lib/data/library";
 
 export function SubjectCard({ subject }: { subject: LibrarySubject }) {
@@ -20,7 +21,7 @@ export function SubjectCard({ subject }: { subject: LibrarySubject }) {
       `Delete "${subject.name}"? This removes all ${subject.banks.length} ${bankWord} (${questionCount} questions total) — this can't be undone.`,
     );
     if (!confirmed) return;
-    startTransition(() => deleteSubject(subject.id));
+    startTransition(() => runAction(() => deleteSubject(subject.id)));
   }
 
   return (

@@ -6,6 +6,7 @@
 
 import { useState, useTransition } from "react";
 import { addSubject, addTerm, deleteTerm } from "@/app/actions";
+import { runAction } from "@/lib/run-action";
 import type { LibraryTerm } from "@/lib/data/library";
 import { InlineAddForm } from "./inline-add-form";
 import { SubjectCard } from "./subject-card";
@@ -23,7 +24,7 @@ export function LibraryView({ terms }: { terms: LibraryTerm[] }) {
             placeholder="e.g. Term 2, Summer 2026…"
             confirmLabel="Add term"
             onConfirm={(name) => {
-              startTransition(() => addTerm(name));
+              startTransition(() => runAction(() => addTerm(name)));
               setAddingTerm(false);
             }}
             onCancel={() => setAddingTerm(false)}
@@ -79,7 +80,7 @@ function TermSection({
         </h2>
         {canDeleteTerm && (
           <button
-            onClick={() => startTransition(() => deleteTerm(term.id))}
+            onClick={() => startTransition(() => runAction(() => deleteTerm(term.id)))}
             className="text-sm text-zinc-500 underline"
           >
             Remove term
@@ -99,7 +100,7 @@ function TermSection({
               placeholder="e.g. MAD101"
               confirmLabel="Add subject"
               onConfirm={(name) => {
-                startTransition(() => addSubject(term.id, name));
+                startTransition(() => runAction(() => addSubject(term.id, name)));
                 setAddingSubject(false);
               }}
               onCancel={() => setAddingSubject(false)}
