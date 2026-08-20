@@ -16,6 +16,7 @@ import {
   normalizeExtractedText,
   parseJsonBank,
   parseTextBank,
+  toCanonicalText,
   type ParsedBank,
 } from "@/lib/parse-bank";
 import { confirmImport } from "@/app/import/actions";
@@ -66,6 +67,11 @@ export function ImportView({
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [format, setFormat] = useState<SourceFormat>("txt");
   const [rawText, setRawText] = useState(""); // editable for docx/pdf; final text for txt
+  // Shown for docx/pdf from the start (raw extraction always needs review),
+  // and turned on for any format once "Structure with AI" has run — its
+  // result should be reviewable/editable too, not just a take-it-or-
+  // leave-it preview.
+  const [showFixBox, setShowFixBox] = useState(false);
   const [isExtracting, setIsExtracting] = useState(false);
   const [isStructuring, setIsStructuring] = useState(false);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
@@ -73,7 +79,6 @@ export function ImportView({
   const [isPending, startTransition] = useTransition();
 
   const isNewSubject = subjectId === NEW_SUBJECT || subjects.length === 0;
-  const needsManualFix = format === "docx" || format === "pdf";
 
   async function handleFile(file: File) {
     const fmt = detectFormat(file.name);
@@ -86,6 +91,7 @@ export function ImportView({
     setParsed(null);
     setError(null);
     setRawText("");
+    setShowFixBox(false);
     if (!bankName.trim()) {
       setBankName(file.name.replace(/\.(txt|json|docx|pdf)$/i, ""));
     }
@@ -120,6 +126,7 @@ export function ImportView({
         );
       }
       setRawText(normalizeExtractedText(data.text));
+      setShowFixBox(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Extraction failed.");
     } finally {
@@ -133,8 +140,11 @@ export function ImportView({
 
   // Fallback for text the regex normalizer couldn't fully clean up — hands
   // the raw text to Gemini to structure instead of pattern-matching.
-  // Result replaces `parsed` directly (already structured, nothing left to
-  // run through parseTextBank).
+  // Result is serialized back to canonical Q1./A./ANSWER: text and routed
+  // through the same editable "Confirm & fix" box as the docx/pdf path,
+  // rather than being set as a read-only preview — Gemini can misread a
+  // question too, and this is the only point where that can be corrected
+  // before it's saved.
   async function handleStructureWithAI() {
     setIsStructuring(true);
     setError(null);
@@ -150,7 +160,10 @@ export function ImportView({
       if (!data?.questions?.length) {
         throw new Error("Gemini couldn't find any questions in this text.");
       }
-      setParsed({ subject: data.subject || "Untitled", questions: data.questions, errors: [] });
+      const canonical = toCanonicalText(data.subject || "Untitled", data.questions);
+      setRawText(canonical);
+      setShowFixBox(true);
+      setParsed(parseTextBank(canonical));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Structuring failed.");
     } finally {
@@ -258,15 +271,14 @@ export function ImportView({
 
       {error && !parsed && <p className="mb-4 text-sm text-red-700">{error}</p>}
 
-      {needsManualFix && rawText && (
+      {showFixBox && rawText && (
         <div className="mb-4 rounded-lg border border-zinc-200 p-4">
           <h2 className="mb-1 font-medium">Confirm &amp; fix</h2>
           <p className="mb-2 text-sm text-zinc-500">
-            Extracted text below, auto-cleaned into <code>Q1. question</code> /{" "}
-            <code>A. option</code> / <code>ANSWER: A</code> form (Vietnamese labels
-            like <code>ĐÁP ÁN:</code> and bare numbering are recognized) — the cleanup
-            is a best effort, so check it before parsing (see <code>BANK_FORMAT.md</code>{" "}
-            for the exact format).
+            Text below is already in <code>Q1. question</code> / <code>A. option</code> /{" "}
+            <code>ANSWER: A</code> form (auto-cleaned, or structured by Gemini if you used
+            that fallback) — review it, fix anything wrong, then parse. See{" "}
+            <code>BANK_FORMAT.md</code> for the exact format.
           </p>
           <textarea
             className="h-64 w-full rounded border border-zinc-300 p-2 font-mono text-xs"

@@ -6,6 +6,12 @@
 // instead of pattern-matching — the general solution the regex approach
 // structurally can't be.
 //
+// Uses Gemini (not Claude) here on purpose: an Anthropic API key requires
+// its own separate billing setup distinct from a Claude Pro subscription,
+// which isn't set up yet — Gemini is what's already paid for and working.
+// Revisit if/when Anthropic API billing gets set up (see PRD §7: Claude is
+// allowed for parsing/structuring tasks like this one).
+//
 // Called from import-view.tsx only when parseTextBank still reports errors
 // after the regex pass — well-formed files never hit this, so most imports
 // stay free/instant.

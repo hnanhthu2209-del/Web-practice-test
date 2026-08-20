@@ -84,6 +84,12 @@ which understands arbitrary phrasing/numbering/language rather than
 pattern-matching it. This only extracts what's already in the source
 (question, options, the answer as written) — it never invents an answer.
 
+Uses Gemini here (not Claude) since that's what's already paid for and
+working — an Anthropic API key needs its own separate billing setup from a
+Claude Pro subscription, which isn't set up yet. PRD §7 allows Claude for
+parsing/structuring tasks like this one, so this can move over later if
+Anthropic API billing gets set up.
+
 1. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 2. Set it as a secret on your Supabase project (from `web/`, after `supabase link`):
    ```bash

@@ -239,3 +239,25 @@ export function normalizeExtractedText(raw: string): string {
     .join("\n")
     .trim();
 }
+
+// Inverse of parseTextBank: turns structured questions back into the
+// canonical Q1./A./ANSWER: text. Used to route the AI-structuring
+// fallback's result (structure-bank-text) back through the same editable
+// "Confirm & fix" textarea the docx/PDF path uses, so a misread question
+// can be fixed by hand and re-parsed instead of only offering a read-only
+// preview with no way to correct it before import.
+export function toCanonicalText(subject: string, questions: DraftQuestion[]): string {
+  const lines: string[] = [];
+  if (subject && subject !== "Untitled") {
+    lines.push(`[SUBJECT: ${subject}]`, "");
+  }
+  questions.forEach((q, i) => {
+    lines.push(`Q${i + 1}. ${q.text}`);
+    if (q.image) lines.push(`IMAGE: ${q.image}`);
+    q.order.forEach((letter) => lines.push(`${letter}. ${q.options[letter]}`));
+    lines.push(`ANSWER: ${q.answer}`);
+    if (q.explain) lines.push(`EXPLAIN: ${q.explain}`);
+    lines.push("");
+  });
+  return lines.join("\n").trim();
+}
