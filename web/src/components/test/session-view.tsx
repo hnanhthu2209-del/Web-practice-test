@@ -146,13 +146,17 @@ export function SessionView({
                 <button
                   key={letter}
                   onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
-                  className={`flex items-start gap-3 rounded border px-3 py-2 text-left text-sm ${
+                  className={`flex items-start gap-3 rounded border-2 px-3 py-2 text-left text-sm transition-colors ${
                     answers[q.id] === letter
-                      ? "border-black bg-black text-white"
+                      ? "border-blue-500 bg-blue-50 text-blue-900"
                       : "border-zinc-200 hover:border-zinc-400"
                   }`}
                 >
-                  <span className="font-semibold">{letter}</span>
+                  <span
+                    className={`font-semibold ${answers[q.id] === letter ? "text-blue-600" : ""}`}
+                  >
+                    {letter}
+                  </span>
                   <span>{q.options[letter]}</span>
                 </button>
               ))}
