@@ -74,6 +74,7 @@ export function ImportView({
   const [showFixBox, setShowFixBox] = useState(false);
   const [isExtracting, setIsExtracting] = useState(false);
   const [isStructuring, setIsStructuring] = useState(false);
+  const [structuringStatus, setStructuringStatus] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -145,29 +146,58 @@ export function ImportView({
   // rather than being set as a read-only preview — Gemini can misread a
   // question too, and this is the only point where that can be corrected
   // before it's saved.
+  //
+  // The Edge Function enforces a shared free-tier quota (see its header
+  // comment for the three limits). A per-minute hit comes back as
+  // retryAfterSec — that window passes quickly, so this waits and retries
+  // automatically (a handful of times) instead of failing outright, which
+  // is what makes it feel like a queue rather than a hard rejection. A
+  // daily/per-user cap comes back as capacityError, which isn't retryable
+  // — surfaced directly instead.
+  const MAX_QUEUE_RETRIES = 3;
+
   async function handleStructureWithAI() {
     setIsStructuring(true);
     setError(null);
     try {
       const supabase = createClient();
-      const { data, error: fnError } = await supabase.functions.invoke<{
-        subject?: string;
-        questions?: ParsedBank["questions"];
-        error?: string;
-      }>("structure-bank-text", { body: { text: rawText } });
-      if (fnError) throw new Error(fnError.message);
-      if (data?.error) throw new Error(data.error);
-      if (!data?.questions?.length) {
-        throw new Error("Gemini couldn't find any questions in this text.");
+      for (let attempt = 0; ; attempt++) {
+        const { data, error: fnError } = await supabase.functions.invoke<{
+          subject?: string;
+          questions?: ParsedBank["questions"];
+          error?: string;
+          retryAfterSec?: number;
+          capacityError?: string;
+        }>("structure-bank-text", { body: { text: rawText } });
+        if (fnError) throw new Error(fnError.message);
+        if (data?.error) throw new Error(data.error);
+        if (data?.capacityError) throw new Error(data.capacityError);
+
+        if (data?.retryAfterSec) {
+          if (attempt >= MAX_QUEUE_RETRIES) {
+            throw new Error("AI structuring is busy right now — try again in a few minutes.");
+          }
+          setStructuringStatus(
+            `Busy right now — retrying in ${data.retryAfterSec}s (attempt ${attempt + 1}/${MAX_QUEUE_RETRIES})…`,
+          );
+          await new Promise((resolve) => setTimeout(resolve, data.retryAfterSec! * 1000));
+          continue;
+        }
+
+        if (!data?.questions?.length) {
+          throw new Error("Gemini couldn't find any questions in this text.");
+        }
+        const canonical = toCanonicalText(data.subject || "Untitled", data.questions);
+        setRawText(canonical);
+        setShowFixBox(true);
+        setParsed(parseTextBank(canonical));
+        break;
       }
-      const canonical = toCanonicalText(data.subject || "Untitled", data.questions);
-      setRawText(canonical);
-      setShowFixBox(true);
-      setParsed(parseTextBank(canonical));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Structuring failed.");
     } finally {
       setIsStructuring(false);
+      setStructuringStatus(null);
     }
   }
 
@@ -316,12 +346,13 @@ export function ImportView({
                 disabled={isStructuring}
                 className="rounded border border-red-300 bg-white px-3 py-1 text-sm font-medium text-red-800 disabled:opacity-50"
               >
-                {isStructuring ? "Asking Gemini…" : "Structure with AI"}
+                {isStructuring ? (structuringStatus ?? "Asking Gemini…") : "Structure with AI"}
               </button>
               <p className="mt-1 text-xs text-red-700">
                 Reads the text directly instead of pattern-matching — worth trying if
                 the errors above are hard to fix by hand. Still review the result below
-                before confirming.
+                before confirming. This app stays on Gemini&rsquo;s free tier, so it&rsquo;s
+                occasionally busy at peak usage.
               </p>
             </div>
           )}
