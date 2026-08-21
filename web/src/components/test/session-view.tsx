@@ -105,21 +105,26 @@ export function SessionView({
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+      <div className="mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-zinc-200 pb-3">
         <div>
           <div className="font-medium">{bankLabel}</div>
           <div className="text-sm text-zinc-500">
             {answeredCount} / {total} answered
           </div>
         </div>
-        {timerOn && timeRemainingSec !== null && (
-          <span
-            className={`font-mono text-lg ${timerCritical ? "text-red-600" : timerWarning ? "text-amber-600" : ""}`}
-          >
-            {fmtTime(timeRemainingSec)}
-          </span>
-        )}
-        <button onClick={handleExit} className="rounded border border-red-300 px-3 py-1 text-sm text-red-700">
+        <div className="justify-self-center">
+          {timerOn && timeRemainingSec !== null && (
+            <span
+              className={`font-mono text-lg ${timerCritical ? "text-red-600" : timerWarning ? "text-amber-600" : ""}`}
+            >
+              {fmtTime(timeRemainingSec)}
+            </span>
+          )}
+        </div>
+        <button
+          onClick={handleExit}
+          className="justify-self-end rounded border border-red-300 px-3 py-1 text-sm text-red-700"
+        >
           Exit test
         </button>
       </div>
