@@ -10,11 +10,25 @@
 // land alongside the Gemini integration (OCR is the same kind of external
 // call), not as a separate effort.
 //
+// Embedded images: docx images are extracted and embedded as data URIs
+// directly in the returned text, at the position they appeared in the
+// document — as an `IMAGE: data:...` line, the exact convention the
+// existing parser (BANK_FORMAT.md) already understands for .txt banks. No
+// downstream code needed to change for this: normalizeExtractedText and
+// parseTextBank already handle IMAGE: lines correctly. PDF doesn't have
+// docx's structured "media folder" to lean on — this only detects and
+// counts embedded images there (via pdf.js's per-page operator list), then
+// tells the caller how many were found so the UI can warn the owner to add
+// them by hand, rather than attempting (and likely mis-locating) automatic
+// placement.
+//
 // Requires no request body other than the uploaded file — relies on
 // Supabase's platform-level JWT verification (enabled by default for Edge
 // Functions) to reject unauthenticated callers before this code even runs.
 import mammoth from "npm:mammoth@1.8.0";
 import { extractText, getDocumentProxy } from "npm:unpdf@0.11.0";
+import { OPS } from "npm:pdfjs-dist@4.9.155/legacy/build/pdf.mjs";
+import { Buffer } from "node:buffer";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -26,6 +40,64 @@ function jsonResponse(body: unknown, status = 200) {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+}
+
+// Mammoth's convertToHtml keeps each <img> at the position it appeared in
+// the document, unlike extractRawText (which was used before this and
+// drops images entirely) — that positional info is exactly what lets an
+// image land on the right question once this text is parsed.
+function htmlToCanonicalText(html: string): string {
+  let text = html;
+  text = text.replace(/<img[^>]*\bsrc="([^"]*)"[^>]*>/gi, "\n\nIMAGE: $1\n\n");
+  text = text.replace(/<\/p>/gi, "\n\n");
+  text = text.replace(/<br\s*\/?>/gi, "\n");
+  text = text.replace(/<[^>]+>/g, ""); // strip remaining tags (bold/italic spans, etc.)
+  text = text
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, " ");
+  return text;
+}
+
+async function extractDocx(buffer: ArrayBuffer) {
+  let imageCount = 0;
+  // Mammoth's `arrayBuffer` input option does not work in this Deno/npm-
+  // specifier environment (fails with "Could not find file in options",
+  // confirmed by direct testing) — `buffer` with a real Node Buffer is what
+  // actually works here.
+  const result = await mammoth.convertToHtml(
+    { buffer: Buffer.from(buffer) },
+    {
+      convertImage: mammoth.images.imgElement((image: { contentType: string; read: (enc: string) => Promise<string> }) =>
+        image.read("base64").then((base64: string) => {
+          imageCount++;
+          return { src: `data:${image.contentType};base64,${base64}` };
+        }),
+      ),
+    },
+  );
+  return { text: htmlToCanonicalText(result.value), imageCount };
+}
+
+// Image XObjects painted via these ops are what "this page draws an
+// embedded image" looks like at the PDF content-stream level — there's no
+// higher-level "list the images" API the way docx's media folder gives us.
+const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintImageXObjectRepeat]);
+
+async function countPdfImages(pdf: { numPages: number; getPage: (n: number) => Promise<unknown> }) {
+  let count = 0;
+  for (let i = 1; i <= pdf.numPages; i++) {
+    // deno-lint-ignore no-explicit-any
+    const page = (await pdf.getPage(i)) as any;
+    const opList = await page.getOperatorList();
+    for (const fn of opList.fnArray) {
+      if (IMAGE_OPS.has(fn)) count++;
+    }
+  }
+  return count;
 }
 
 Deno.serve(async (req) => {
@@ -44,14 +116,17 @@ Deno.serve(async (req) => {
     const buffer = await file.arrayBuffer();
 
     if (name.endsWith(".docx")) {
-      const result = await mammoth.extractRawText({ arrayBuffer: buffer });
-      return jsonResponse({ text: result.value });
+      const { text, imageCount } = await extractDocx(buffer);
+      return jsonResponse({ text, imagesEmbedded: imageCount });
     }
 
     if (name.endsWith(".pdf")) {
       const pdf = await getDocumentProxy(new Uint8Array(buffer));
-      const { text } = await extractText(pdf, { mergePages: true });
-      return jsonResponse({ text });
+      const [{ text }, imagesFound] = await Promise.all([
+        extractText(pdf, { mergePages: true }),
+        countPdfImages(pdf),
+      ]);
+      return jsonResponse({ text, imagesFound });
     }
 
     return jsonResponse({ error: "Only .docx and .pdf are supported right now." }, 400);

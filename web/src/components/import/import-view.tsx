@@ -76,6 +76,7 @@ export function ImportView({
   const [isStructuring, setIsStructuring] = useState(false);
   const [structuringStatus, setStructuringStatus] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
+  const [imageNotice, setImageNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -91,6 +92,7 @@ export function ImportView({
     setFormat(fmt);
     setParsed(null);
     setError(null);
+    setImageNotice(null);
     setRawText("");
     setShowFixBox(false);
     if (!bankName.trim()) {
@@ -118,6 +120,8 @@ export function ImportView({
       const { data, error: fnError } = await supabase.functions.invoke<{
         text?: string;
         error?: string;
+        imagesEmbedded?: number; // docx: actually extracted and embedded
+        imagesFound?: number; // pdf: detected but not extracted
       }>("extract-bank-text", { body: formData });
       if (fnError) throw new Error(fnError.message);
       if (!data?.text?.trim()) {
@@ -128,6 +132,16 @@ export function ImportView({
       }
       setRawText(normalizeExtractedText(data.text));
       setShowFixBox(true);
+
+      if (data.imagesEmbedded) {
+        setImageNotice(
+          `${data.imagesEmbedded} image${data.imagesEmbedded === 1 ? "" : "s"} found in this document and embedded automatically — check below that each landed on the right question before confirming.`,
+        );
+      } else if (data.imagesFound) {
+        setImageNotice(
+          `${data.imagesFound} image${data.imagesFound === 1 ? "" : "s"} detected in this PDF, but automatic placement isn't supported for PDFs yet — if a question depends on one, add an "IMAGE: <url or data URI>" line for it by hand below (see BANK_FORMAT.md).`,
+        );
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Extraction failed.");
     } finally {
@@ -300,6 +314,12 @@ export function ImportView({
       </div>
 
       {error && !parsed && <p className="mb-4 text-sm text-red-700">{error}</p>}
+
+      {imageNotice && (
+        <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
+          {imageNotice}
+        </div>
+      )}
 
       {showFixBox && rawText && (
         <div className="mb-4 rounded-lg border border-zinc-200 p-4">

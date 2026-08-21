@@ -215,14 +215,28 @@ export function normalizeExtractedText(raw: string): string {
   );
   text = text.replace(/Gi[ảa]i\s*th[íi]ch\s*:/gi, "\nEXPLAIN:");
 
+  // A source that already uses the literal English markers gets no newline
+  // inserted by the rules above (they only rewrite the Vietnamese
+  // variants) — in a fully flattened blob with zero existing line breaks,
+  // that leaves "ANSWER: B" glued to the previous option and even the next
+  // question's marker. Force a break before the canonical markers too.
+  text = text.replace(/\b(ANSWER|EXPLAIN):/gi, "\n$1:");
+
   // "Câu N:" / "Câu N." -> canonical "QN."
   text = text.replace(/\bC[âa]u\s*(\d+)\s*[.:]/gi, "\nQ$1.");
 
   // Bare "N." / "N)" starting a new question -> canonical "QN.". Only
   // treated as a question start when followed by (optionally through a
   // quote mark) an uppercase letter, so a decimal like "2.5" mid-sentence
-  // isn't mistaken for question 2.
-  text = text.replace(/(?<!\d)(\d{1,3})[.)]\s+(?=["'“‘(]?[A-ZÀ-Ỹ])/g, "\nQ$1. ");
+  // isn't mistaken for question 2. Also excludes a preceding "Q"/"q" — a
+  // source that already writes "Q1." would otherwise get its "1." matched
+  // too, splitting off a stray orphaned "Q" line.
+  text = text.replace(/(?<![\dQq])(\d{1,3})[.)]\s+(?=["'“‘(]?[A-ZÀ-Ỹ])/g, "\nQ$1. ");
+
+  // A source that already writes "Q2." can still end up glued to whatever
+  // precedes it (e.g. right after "ANSWER: B" with no separating break) —
+  // force a line break before any Q<number>. marker regardless of origin.
+  text = text.replace(/\bQ(\d+)\.\s*/g, "\nQ$1. ");
 
   // Option markers: "A)"/"a)" -> canonical "A. "
   text = text.replace(/\s([A-Za-z])\)\s*/g, "\n$1. ");
