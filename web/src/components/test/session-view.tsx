@@ -148,7 +148,7 @@ export function SessionView({
                   onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
                   className={`flex items-start gap-3 rounded border px-3 py-2 text-left text-sm ${
                     answers[q.id] === letter
-                      ? "border-black bg-zinc-50"
+                      ? "border-black bg-black text-white"
                       : "border-zinc-200 hover:border-zinc-400"
                   }`}
                 >
