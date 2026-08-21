@@ -10,6 +10,28 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { DraftQuestion } from "@/lib/types";
 
+// Supabase Storage rejects object keys containing characters outside a
+// fairly narrow safe set — Vietnamese diacritics ("Đ", "Ề") and other
+// non-ASCII characters in a real filename produce an "Invalid key" error
+// at upload time, even though the filename itself is perfectly valid on
+// the user's machine. This transliterates it into a safe ASCII slug for
+// the Storage path only; the original file's bytes/content are untouched.
+function sanitizeFileName(name: string): string {
+  const dot = name.lastIndexOf(".");
+  const ext = dot > 0 ? name.slice(dot).toLowerCase() : "";
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const safeBase =
+    base
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "") // strip combining accents (ề -> e, ...)
+      .replace(/Đ/g, "D")
+      .replace(/đ/g, "d")
+      .replace(/[^a-zA-Z0-9]+/g, "-") // spaces/punctuation/remaining non-ASCII -> hyphen
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 100) || "file";
+  return `${safeBase}${ext}`;
+}
+
 export interface ConfirmImportInput {
   subjectId: string; // an existing subject's id, or "__new__"
   newSubjectName?: string;
@@ -64,7 +86,7 @@ export async function confirmImport(input: ConfirmImportInput) {
     .single();
   if (bankError || !bank) throw new Error(bankError?.message ?? "Failed to create bank.");
 
-  const storagePath = `${user.id}/${bank.id}/${input.sourceFile.name}`;
+  const storagePath = `${user.id}/${bank.id}/${sanitizeFileName(input.sourceFile.name)}`;
   const { error: uploadError } = await supabase.storage
     .from("bank-sources")
     .upload(storagePath, input.sourceFile, {
