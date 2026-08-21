@@ -19,9 +19,16 @@ export async function getBankQuestionsForTest(bankId: string) {
     .single();
   if (!bank) throw new Error("Bank not found.");
 
+  // The `options!options_question_id_fkey` hint disambiguates which FK to
+  // embed on — questions<->options has two relationships (options.question_id,
+  // and questions.pending_correct_option_id for the not-yet-built AI-answer
+  // flow), so PostgREST can't infer "the options belonging to this question"
+  // on its own and errors with "more than one relationship was found."
   const { data: questions, error } = await supabase
     .from("questions")
-    .select("id, stem, image_url, explanation, options(id, label, is_correct, order_index)")
+    .select(
+      "id, stem, image_url, explanation, options!options_question_id_fkey(id, label, is_correct, order_index)",
+    )
     .eq("bank_id", bankId)
     .order("order_index", { ascending: true })
     .order("order_index", { referencedTable: "options", ascending: true });
