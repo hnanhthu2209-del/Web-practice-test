@@ -113,6 +113,16 @@ const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.pain
 // caller still gets the true total count either way.
 const MAX_EXTRACT_ATTEMPTS = 20;
 
+// A raster figure/diagram is comfortably under this; a full-resolution
+// scanned page (which pdf.js reports as just another embedded image) is
+// typically far above it — e.g. a 300dpi A4 scan is ~8.7M pixels. Decoding
+// + PNG-encoding a handful of those to raw RGBA in memory is what actually
+// crashed the isolate against a real PDF (silently — WORKER_LIMIT, no
+// exception), even though a tiny synthetic test image passed fine. Skipping
+// oversized images caps worst-case memory per image regardless of how many
+// are in the document.
+const MAX_IMAGE_PIXELS = 1_500_000;
+
 function uint8ToBase64(bytes: Uint8Array): string {
   let binary = "";
   const chunkSize = 0x8000;
@@ -207,12 +217,23 @@ function pixelsToPngDataUri(data: Uint8Array | Uint8ClampedArray, width: number,
   ihdr[8] = 8; // bit depth
   ihdr[9] = 6; // color type: RGBA
 
-  const png = new Uint8Array([
-    ...[137, 80, 78, 71, 13, 10, 26, 10], // PNG signature
-    ...pngChunk("IHDR", ihdr),
-    ...pngChunk("IDAT", deflateSync(Buffer.from(raw))),
-    ...pngChunk("IEND", new Uint8Array(0)),
-  ]);
+  // Assembled via .set() at computed offsets, not `new Uint8Array([...a, ...b])`
+  // — spreading typed arrays into a JS array of boxed numbers briefly
+  // multiplies memory use several times over for anything bigger than a
+  // trivial test image, which is exactly what crashed the Edge Function's
+  // isolate (WORKER_LIMIT, silent — no exception logged) against a real PDF
+  // after passing fine against the tiny synthetic test image used to verify
+  // this originally.
+  const signature = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+  const ihdrChunk = pngChunk("IHDR", ihdr);
+  const idatChunk = pngChunk("IDAT", deflateSync(Buffer.from(raw)));
+  const iendChunk = pngChunk("IEND", new Uint8Array(0));
+  const png = new Uint8Array(signature.length + ihdrChunk.length + idatChunk.length + iendChunk.length);
+  let offset = 0;
+  for (const part of [signature, ihdrChunk, idatChunk, iendChunk]) {
+    png.set(part, offset);
+    offset += part.length;
+  }
 
   return `data:image/png;base64,${uint8ToBase64(png)}`;
 }
@@ -239,6 +260,7 @@ async function extractPdfImages(pdf: { numPages: number; getPage: (n: number) =>
           | { data?: Uint8Array | Uint8ClampedArray; width?: number; height?: number }
           | undefined;
         if (imgData?.data && imgData.width && imgData.height) {
+          if (imgData.width * imgData.height > MAX_IMAGE_PIXELS) continue;
           images.push(pixelsToPngDataUri(imgData.data, imgData.width, imgData.height));
         }
       } catch {

@@ -38,6 +38,25 @@ type SourceFormat = "txt" | "json" | "docx" | "pdf";
 
 const NEW_SUBJECT = "__new__";
 
+// supabase-js's FunctionsHttpError.message is always the generic "Edge
+// Function returned a non-2xx status code" — the actual {error: "..."}
+// body our functions send back is only reachable via .context, the raw
+// Response object. Without this, every failure looked identical and gave
+// no clue what actually went wrong server-side.
+async function describeFnError(fnError: unknown): Promise<string> {
+  const context = (fnError as { context?: Response })?.context;
+  if (context instanceof Response) {
+    try {
+      const body = await context.clone().json();
+      if (typeof body?.error === "string") return body.error;
+      if (typeof body?.capacityError === "string") return body.capacityError;
+    } catch {
+      // body wasn't JSON — fall through to the generic message below
+    }
+  }
+  return fnError instanceof Error ? fnError.message : "Request failed.";
+}
+
 function detectFormat(fileName: string): SourceFormat | null {
   const lower = fileName.toLowerCase();
   if (lower.endsWith(".json")) return "json";
@@ -128,7 +147,7 @@ export function ImportView({
         imagesFound?: number; // pdf: total detected (may exceed extracted count)
         pdfImages?: string[]; // pdf: extracted thumbnails, not auto-placed
       }>("extract-bank-text", { body: formData });
-      if (fnError) throw new Error(fnError.message);
+      if (fnError) throw new Error(await describeFnError(fnError));
       if (!data?.text?.trim()) {
         throw new Error(
           data?.error ||
@@ -189,7 +208,7 @@ export function ImportView({
           retryAfterSec?: number;
           capacityError?: string;
         }>("structure-bank-text", { body: { text: rawText } });
-        if (fnError) throw new Error(fnError.message);
+        if (fnError) throw new Error(await describeFnError(fnError));
         if (data?.error) throw new Error(data.error);
         if (data?.capacityError) throw new Error(data.capacityError);
 
