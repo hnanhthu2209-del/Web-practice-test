@@ -106,23 +106,30 @@ async function extractDocx(buffer: ArrayBuffer) {
 // higher-level "list the images" API the way docx's media folder gives us.
 const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintImageXObjectRepeat]);
 
-// A scanned/image-only PDF can report dozens of "images" (effectively one
-// per page) — extracting/re-encoding that many would be slow and pointless
-// (this function doesn't do OCR, so a scanned page's "image" is just the
-// whole page, not a useful figure). Cap decode ATTEMPTS, not successes: an
-// earlier version capped `images.length`, so a document whose images all
-// got skipped never reached the cap at all and kept decoding every image
-// in the file until the request hit the gateway timeout.
+// IMPORTANT — where the cost actually lives: pdf.js decodes every image on
+// a page inside getOperatorList(), then hands the results over as "obj"
+// messages that land in page.objs. That means by the time getOperatorList()
+// resolves, the whole page's images are already decoded AND retained, and
+// page.objs.get() below is just a cache lookup. Two earlier attempts at
+// bounding this failed because they gated page.objs.get() — work that had
+// already happened by then. The only levers that actually bite are:
+// scanning fewer pages, calling page.cleanup() to release each page's
+// decoded images (nothing else frees them, so they accumulated across the
+// document until the isolate died), and screening on the dimensions pdf.js
+// puts in the operator args before touching the pixels at all.
 const MAX_EXTRACT_ATTEMPTS = 12;
 
-// Hard wall-clock ceilings, because neither the attempt cap nor the
-// downscale below bounds how slow any single decode can be — a pathological
-// PDF could still blow the request timeout without these. Past the soft
-// budget images stop being decoded but pages are still scanned (so the
-// reported total stays accurate); past the hard one the scan gives up
-// entirely and returns what it has.
-const IMAGE_BUDGET_MS = 20_000;
-const IMAGE_HARD_BUDGET_MS = 35_000;
+// Pages are the only interruptible boundary (a single getOperatorList()
+// can't be cut short once started), so both the page cap and the budget
+// check apply there.
+const MAX_IMAGE_PAGES = 15;
+const IMAGE_BUDGET_MS = 15_000;
+
+// Screened from the operator args (paintImageXObject carries [objId, w, h])
+// BEFORE any pixel access, so an oversized image costs nothing beyond the
+// decode pdf.js already did. A figure or diagram sits well under this; a
+// 300dpi scanned page (~8.7MP) is far above it and isn't a figure at all.
+const MAX_SOURCE_PIXELS = 4_000_000;
 
 // Output ceiling for an extracted image. These are thumbnails for picking
 // the right figure in the import UI, so full source resolution buys
@@ -258,43 +265,122 @@ function pixelsToPngDataUri(
   return `data:image/png;base64,${uint8ToBase64(png)}`;
 }
 
-// deno-lint-ignore no-explicit-any
-function getPageObj(page: any, objId: string): Promise<unknown> {
-  return new Promise((resolve) => page.objs.get(objId, resolve));
+// Resolving an image object has two traps, and hitting either one hangs the
+// whole request forever rather than failing:
+//
+//  1. pdf.js keeps images in two different stores. An image it decides to
+//     cache document-wide — which is what happens as soon as one is reused
+//     across pages, i.e. any repeated figure, logo or equation graphic —
+//     gets a "g_"-prefixed id and is delivered to pdf.commonObjs, NOT to
+//     page.objs. (pdf.js's own renderer branches on exactly this prefix.)
+//     Asking the wrong store for it is the mistake this code made before.
+//  2. PDFObjects.get(id, callback) does not reject or return for an id the
+//     store doesn't have. It creates a pending entry and waits on its
+//     promise indefinitely, so a wrong-store lookup never comes back.
+//
+// So: route on the prefix, and still treat a non-answer as "no image" after
+// a bounded wait rather than trusting the store to always respond.
+const OBJ_TIMEOUT_MS = 5_000;
+
+function getPdfObj(
+  // deno-lint-ignore no-explicit-any
+  pdf: any,
+  // deno-lint-ignore no-explicit-any
+  page: any,
+  objId: string,
+): Promise<unknown> {
+  const store = typeof objId === "string" && objId.startsWith("g_") ? pdf.commonObjs : page.objs;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(undefined), OBJ_TIMEOUT_MS);
+    try {
+      store.get(objId, (data: unknown) => {
+        clearTimeout(timer);
+        resolve(data);
+      });
+    } catch {
+      clearTimeout(timer);
+      resolve(undefined);
+    }
+  });
 }
 
-async function extractPdfImages(pdf: { numPages: number; getPage: (n: number) => Promise<unknown> }) {
+async function extractPdfImages(
+  // deno-lint-ignore no-explicit-any
+  pdf: { numPages: number; getPage: (n: number) => Promise<unknown>; commonObjs: any },
+) {
   const startedAt = Date.now();
   let totalFound = 0;
   let attempts = 0;
+  let truncated = false;
   const images: string[] = [];
-  for (let i = 1; i <= pdf.numPages; i++) {
-    if (Date.now() - startedAt > IMAGE_HARD_BUDGET_MS) break;
+  const seen = new Set<string>();
+  const pageLimit = Math.min(pdf.numPages, MAX_IMAGE_PAGES);
+  if (pdf.numPages > pageLimit) truncated = true;
+
+  for (let i = 1; i <= pageLimit; i++) {
+    if (Date.now() - startedAt > IMAGE_BUDGET_MS) {
+      truncated = true;
+      break;
+    }
     // deno-lint-ignore no-explicit-any
     const page = (await pdf.getPage(i)) as any;
-    const opList = await page.getOperatorList();
-    for (let j = 0; j < opList.fnArray.length; j++) {
-      if (!IMAGE_OPS.has(opList.fnArray[j])) continue;
-      totalFound++;
-      if (attempts >= MAX_EXTRACT_ATTEMPTS) continue;
-      if (Date.now() - startedAt > IMAGE_BUDGET_MS) continue;
-      attempts++;
-      try {
-        const objId = opList.argsArray[j][0];
-        const imgData = (await getPageObj(page, objId)) as
-          | { data?: Uint8Array | Uint8ClampedArray; width?: number; height?: number }
-          | undefined;
-        if (imgData?.data && imgData.width && imgData.height) {
-          images.push(pixelsToPngDataUri(imgData.data, imgData.width, imgData.height));
+    try {
+      const opList = await page.getOperatorList();
+      for (let j = 0; j < opList.fnArray.length; j++) {
+        if (!IMAGE_OPS.has(opList.fnArray[j])) continue;
+        totalFound++;
+        // [objId, width, height] — see MAX_SOURCE_PIXELS.
+        const [objId, srcWidth, srcHeight] = opList.argsArray[j];
+        // One figure reused across pages (a logo, a shared diagram) shows up
+        // once per placement. Resolving it again each time costs real time
+        // and would only produce duplicate thumbnails to scroll past.
+        if (seen.has(objId)) continue;
+        seen.add(objId);
+        if (attempts >= MAX_EXTRACT_ATTEMPTS) {
+          truncated = true;
+          continue;
         }
-      } catch {
-        // Some referenced objects (masks, inline images resolved
-        // differently, etc.) won't resolve to plain pixel data — skip
-        // rather than fail the whole extraction over one image.
+        // Also checked here, not just per page: a page holding many images
+        // could otherwise run well past the budget before the next page
+        // boundary is reached.
+        if (Date.now() - startedAt > IMAGE_BUDGET_MS) {
+          truncated = true;
+          continue;
+        }
+        if (
+          typeof srcWidth === "number" && typeof srcHeight === "number" &&
+          srcWidth * srcHeight > MAX_SOURCE_PIXELS
+        ) {
+          truncated = true;
+          continue;
+        }
+        attempts++;
+        try {
+          const imgData = (await getPdfObj(pdf, page, objId)) as
+            | { data?: Uint8Array | Uint8ClampedArray; width?: number; height?: number }
+            | undefined;
+          if (imgData?.data && imgData.width && imgData.height) {
+            images.push(pixelsToPngDataUri(imgData.data, imgData.width, imgData.height));
+          }
+        } catch {
+          // Some referenced objects (masks, inline images resolved
+          // differently, etc.) won't resolve to plain pixel data — skip
+          // rather than fail the whole extraction over one image.
+        }
       }
+    } finally {
+      // Releases this page's decoded images. Without it they stay reachable
+      // from page.objs for the life of the document, which is what actually
+      // exhausted the isolate's memory on real files.
+      page.cleanup();
     }
   }
-  return { totalFound, images };
+
+  console.log(
+    `image pass: ${images.length} extracted / ${totalFound} found, ${attempts} decoded, ` +
+      `${pageLimit}/${pdf.numPages} pages, ${Date.now() - startedAt}ms, truncated=${truncated}`,
+  );
+  return { totalFound, images, truncated };
 }
 
 Deno.serve(async (req) => {
@@ -326,12 +412,28 @@ Deno.serve(async (req) => {
       // rejects the file as unsupported regardless (no OCR here), so
       // decoding them is pure waste. Doing it anyway is what pushed these
       // requests into the gateway timeout.
+      const textStartedAt = Date.now();
       const { text } = await extractText(pdf, { mergePages: true });
+      console.log(
+        `text pass: ${text.length} chars from ${pdf.numPages} pages in ${Date.now() - textStartedAt}ms`,
+      );
       if (!text.trim()) {
         return jsonResponse({ text, imagesFound: 0, pdfImages: [] });
       }
-      const { totalFound, images } = await extractPdfImages(pdf);
-      return jsonResponse({ text, imagesFound: totalFound, pdfImages: images });
+
+      // Images are a convenience; the extracted text is the whole point of
+      // this endpoint. Anything that goes wrong in the image pass therefore
+      // degrades to "no thumbnails" rather than failing the import, which is
+      // what kept happening while this was load-bearing.
+      let totalFound = 0;
+      let images: string[] = [];
+      let truncated = false;
+      try {
+        ({ totalFound, images, truncated } = await extractPdfImages(pdf));
+      } catch (e) {
+        console.error("image pass failed, returning text only:", e);
+      }
+      return jsonResponse({ text, imagesFound: totalFound, pdfImages: images, imagesTruncated: truncated });
     }
 
     return jsonResponse({ error: "Only .docx and .pdf are supported right now." }, 400);

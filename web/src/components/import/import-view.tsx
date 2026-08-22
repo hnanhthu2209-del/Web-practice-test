@@ -146,6 +146,7 @@ export function ImportView({
         imagesEmbedded?: number; // docx: extracted and auto-placed in the text
         imagesFound?: number; // pdf: total detected (may exceed extracted count)
         pdfImages?: string[]; // pdf: extracted thumbnails, not auto-placed
+        imagesTruncated?: boolean; // pdf: some images deliberately not extracted
       }>("extract-bank-text", { body: formData });
       if (fnError) throw new Error(await describeFnError(fnError));
       if (!data?.text?.trim()) {
@@ -162,10 +163,27 @@ export function ImportView({
           `${data.imagesEmbedded} image${data.imagesEmbedded === 1 ? "" : "s"} found in this document and embedded automatically — check below that each landed on the right question before confirming.`,
         );
       } else if (data.imagesFound) {
-        setPdfImages(data.pdfImages ?? []);
-        setImageNotice(
-          `${data.imagesFound} image${data.imagesFound === 1 ? "" : "s"} detected in this PDF — automatic placement isn't supported for PDFs, so use the thumbnails below: "Copy IMAGE: line" for the one that belongs to a question, then paste it into the right spot in the text.`,
-        );
+        const thumbnails = data.pdfImages ?? [];
+        setPdfImages(thumbnails);
+        // Distinguishes "here are your images" from "some are missing and
+        // here's why" — otherwise a deliberately skipped image (too large,
+        // or past the page/time limit) is indistinguishable from a bug.
+        const plural = data.imagesFound === 1 ? "" : "s";
+        if (thumbnails.length === 0) {
+          setImageNotice(
+            `${data.imagesFound} image${plural} detected in this PDF, but none could be prepared as thumbnails — they're likely full-page scans rather than figures. Add any you need manually as an IMAGE: line.`,
+          );
+        } else {
+          setImageNotice(
+            `${data.imagesFound} image${plural} detected in this PDF${
+              data.imagesTruncated ? `, ${thumbnails.length} shown below` : ""
+            } — automatic placement isn't supported for PDFs, so use the thumbnails below: "Copy IMAGE: line" for the one that belongs to a question, then paste it into the right spot in the text.${
+              data.imagesTruncated
+                ? " The rest were skipped as too large or beyond the page limit; add those manually if you need them."
+                : ""
+            }`,
+          );
+        }
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Extraction failed.");
