@@ -78,6 +78,8 @@ export function ImportView({
   const [structuringStatus, setStructuringStatus] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
   const [imageNotice, setImageNotice] = useState<string | null>(null);
+  const [pdfImages, setPdfImages] = useState<string[]>([]);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -94,6 +96,7 @@ export function ImportView({
     setParsed(null);
     setError(null);
     setImageNotice(null);
+    setPdfImages([]);
     setRawText("");
     setShowFixBox(false);
     if (!bankName.trim()) {
@@ -121,8 +124,9 @@ export function ImportView({
       const { data, error: fnError } = await supabase.functions.invoke<{
         text?: string;
         error?: string;
-        imagesEmbedded?: number; // docx: actually extracted and embedded
-        imagesFound?: number; // pdf: detected but not extracted
+        imagesEmbedded?: number; // docx: extracted and auto-placed in the text
+        imagesFound?: number; // pdf: total detected (may exceed extracted count)
+        pdfImages?: string[]; // pdf: extracted thumbnails, not auto-placed
       }>("extract-bank-text", { body: formData });
       if (fnError) throw new Error(fnError.message);
       if (!data?.text?.trim()) {
@@ -139,8 +143,9 @@ export function ImportView({
           `${data.imagesEmbedded} image${data.imagesEmbedded === 1 ? "" : "s"} found in this document and embedded automatically — check below that each landed on the right question before confirming.`,
         );
       } else if (data.imagesFound) {
+        setPdfImages(data.pdfImages ?? []);
         setImageNotice(
-          `${data.imagesFound} image${data.imagesFound === 1 ? "" : "s"} detected in this PDF, but automatic placement isn't supported for PDFs yet — if a question depends on one, add an "IMAGE: <url or data URI>" line for it by hand below (see BANK_FORMAT.md).`,
+          `${data.imagesFound} image${data.imagesFound === 1 ? "" : "s"} detected in this PDF — automatic placement isn't supported for PDFs, so use the thumbnails below: "Copy IMAGE: line" for the one that belongs to a question, then paste it into the right spot in the text.`,
         );
       }
     } catch (e) {
@@ -319,6 +324,34 @@ export function ImportView({
       {imageNotice && (
         <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
           {imageNotice}
+        </div>
+      )}
+
+      {pdfImages.length > 0 && (
+        <div className="mb-4 rounded-lg border border-zinc-200 p-4">
+          <h2 className="mb-2 font-medium">Extracted images ({pdfImages.length})</h2>
+          <div className="flex flex-wrap gap-3">
+            {pdfImages.map((uri, i) => (
+              <div key={i} className="w-32 text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={uri}
+                  alt={`Extracted image ${i + 1}`}
+                  className="mb-1 h-24 w-32 rounded border border-zinc-200 object-contain"
+                />
+                <button
+                  onClick={() => {
+                    void navigator.clipboard.writeText(`IMAGE: ${uri}`);
+                    setCopiedIndex(i);
+                    setTimeout(() => setCopiedIndex((cur) => (cur === i ? null : cur)), 2000);
+                  }}
+                  className="w-full rounded border border-zinc-300 px-2 py-1 text-xs"
+                >
+                  {copiedIndex === i ? "Copied!" : "Copy IMAGE: line"}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

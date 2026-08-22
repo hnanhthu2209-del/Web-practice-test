@@ -15,12 +15,17 @@
 // document — as an `IMAGE: data:...` line, the exact convention the
 // existing parser (BANK_FORMAT.md) already understands for .txt banks. No
 // downstream code needed to change for this: normalizeExtractedText and
-// parseTextBank already handle IMAGE: lines correctly. PDF doesn't have
-// docx's structured "media folder" to lean on — this only detects and
-// counts embedded images there (via pdf.js's per-page operator list), then
-// tells the caller how many were found so the UI can warn the owner to add
-// them by hand, rather than attempting (and likely mis-locating) automatic
-// placement.
+// parseTextBank already handle IMAGE: lines correctly.
+//
+// PDF doesn't have docx's structured "media folder" to lean on, and pdf.js
+// only exposes images as already-decoded raw pixel data (there's no
+// shortcut to recover original JPEG bytes unmodified, regardless of the
+// source encoding) — so this decodes each embedded image via pdf.js's
+// per-page operator list, then re-encodes it as a PNG data URI. Unlike
+// docx, there's no reliable document-order structure to place a PDF image
+// on the right question automatically, so extracted images are returned as
+// a flat list (`pdfImages`) for the owner to manually assign in the import
+// UI, rather than attempting (and likely mis-locating) automatic placement.
 //
 // Known limitation — fractions/equations: a native Word equation object or
 // a stacked-layout PDF formula (numerator above a line above a denominator)
@@ -42,6 +47,7 @@ import mammoth from "npm:mammoth@1.8.0";
 import { extractText, getDocumentProxy } from "npm:unpdf@0.11.0";
 import { OPS } from "npm:pdfjs-dist@4.9.155/legacy/build/pdf.mjs";
 import { Buffer } from "node:buffer";
+import { deflateSync } from "node:zlib";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -100,17 +106,149 @@ async function extractDocx(buffer: ArrayBuffer) {
 // higher-level "list the images" API the way docx's media folder gives us.
 const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.paintImageXObjectRepeat]);
 
-async function countPdfImages(pdf: { numPages: number; getPage: (n: number) => Promise<unknown> }) {
-  let count = 0;
+// A scanned/image-only PDF can report dozens of "images" (effectively one
+// per page) — extracting/re-encoding that many would be slow and pointless
+// (this function doesn't do OCR, so a scanned page's "image" is just the
+// whole page, not a useful figure). Cap real extraction attempts; the
+// caller still gets the true total count either way.
+const MAX_EXTRACT_ATTEMPTS = 20;
+
+function uint8ToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+// Minimal, dependency-free PNG encoder (signature + IHDR + one zlib-
+// compressed IDAT + IEND). Written by hand after pngjs proved unreliable in
+// this Deno/npm-specifier environment (confirmed by testing: its .data
+// buffer silently dropped every pixel past the first one, even after
+// explicitly pre-allocating it) — the PNG format itself is simple and
+// well-specified enough that a direct implementation is both more certain
+// to work and easier to verify than fighting a library's undocumented
+// behavior here.
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) {
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(buf: Uint8Array): number {
+  let crc = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    crc = CRC_TABLE[(crc ^ buf[i]) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type: string, data: Uint8Array): Uint8Array {
+  const typeBytes = new TextEncoder().encode(type);
+  const chunk = new Uint8Array(4 + typeBytes.length + data.length + 4);
+  const view = new DataView(chunk.buffer);
+  view.setUint32(0, data.length);
+  chunk.set(typeBytes, 4);
+  chunk.set(data, 4 + typeBytes.length);
+  view.setUint32(4 + typeBytes.length + data.length, crc32(chunk.subarray(4, 4 + typeBytes.length + data.length)));
+  return chunk;
+}
+
+// pdf.js decodes every embedded image (any original encoding, JPEG
+// included) into raw pixel data before it can render it — there's no
+// shortcut to recover the original compressed bytes unmodified. So this
+// takes whatever raw pixel data pdf.js resolves and re-encodes it as a PNG
+// itself, rather than special-casing JPEG-sourced images as a "simpler"
+// path — decoded pixels are decoded pixels regardless of where they came
+// from, so the same code handles every encoding pdf.js can decode.
+function pixelsToPngDataUri(data: Uint8Array | Uint8ClampedArray, width: number, height: number): string {
+  const channels = data.length / (width * height);
+  const rgba = new Uint8Array(width * height * 4);
+  if (channels === 4) {
+    rgba.set(data);
+  } else if (channels === 3) {
+    for (let p = 0; p < width * height; p++) {
+      rgba[p * 4] = data[p * 3];
+      rgba[p * 4 + 1] = data[p * 3 + 1];
+      rgba[p * 4 + 2] = data[p * 3 + 2];
+      rgba[p * 4 + 3] = 255;
+    }
+  } else if (channels === 1) {
+    for (let p = 0; p < width * height; p++) {
+      rgba[p * 4] = data[p];
+      rgba[p * 4 + 1] = data[p];
+      rgba[p * 4 + 2] = data[p];
+      rgba[p * 4 + 3] = 255;
+    }
+  } else {
+    throw new Error(`Unsupported pixel format (${channels} bytes/pixel).`);
+  }
+
+  // Raw scanlines: a filter-type byte (0 = None) followed by width*4 RGBA
+  // bytes, per row — PNG's uncompressed pixel layout before IDAT deflate.
+  const stride = width * 4;
+  const raw = new Uint8Array(height * (stride + 1));
+  for (let y = 0; y < height; y++) {
+    raw[y * (stride + 1)] = 0;
+    raw.set(rgba.subarray(y * stride, (y + 1) * stride), y * (stride + 1) + 1);
+  }
+
+  const ihdr = new Uint8Array(13);
+  const ihdrView = new DataView(ihdr.buffer);
+  ihdrView.setUint32(0, width);
+  ihdrView.setUint32(4, height);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 6; // color type: RGBA
+
+  const png = new Uint8Array([
+    ...[137, 80, 78, 71, 13, 10, 26, 10], // PNG signature
+    ...pngChunk("IHDR", ihdr),
+    ...pngChunk("IDAT", deflateSync(Buffer.from(raw))),
+    ...pngChunk("IEND", new Uint8Array(0)),
+  ]);
+
+  return `data:image/png;base64,${uint8ToBase64(png)}`;
+}
+
+// deno-lint-ignore no-explicit-any
+function getPageObj(page: any, objId: string): Promise<unknown> {
+  return new Promise((resolve) => page.objs.get(objId, resolve));
+}
+
+async function extractPdfImages(pdf: { numPages: number; getPage: (n: number) => Promise<unknown> }) {
+  let totalFound = 0;
+  const images: string[] = [];
   for (let i = 1; i <= pdf.numPages; i++) {
     // deno-lint-ignore no-explicit-any
     const page = (await pdf.getPage(i)) as any;
     const opList = await page.getOperatorList();
-    for (const fn of opList.fnArray) {
-      if (IMAGE_OPS.has(fn)) count++;
+    for (let j = 0; j < opList.fnArray.length; j++) {
+      if (!IMAGE_OPS.has(opList.fnArray[j])) continue;
+      totalFound++;
+      if (images.length >= MAX_EXTRACT_ATTEMPTS) continue;
+      try {
+        const objId = opList.argsArray[j][0];
+        const imgData = (await getPageObj(page, objId)) as
+          | { data?: Uint8Array | Uint8ClampedArray; width?: number; height?: number }
+          | undefined;
+        if (imgData?.data && imgData.width && imgData.height) {
+          images.push(pixelsToPngDataUri(imgData.data, imgData.width, imgData.height));
+        }
+      } catch {
+        // Some referenced objects (masks, inline images resolved
+        // differently, etc.) won't resolve to plain pixel data — skip
+        // rather than fail the whole extraction over one image.
+      }
     }
   }
-  return count;
+  return { totalFound, images };
 }
 
 Deno.serve(async (req) => {
@@ -135,11 +273,11 @@ Deno.serve(async (req) => {
 
     if (name.endsWith(".pdf")) {
       const pdf = await getDocumentProxy(new Uint8Array(buffer));
-      const [{ text }, imagesFound] = await Promise.all([
+      const [{ text }, { totalFound, images }] = await Promise.all([
         extractText(pdf, { mergePages: true }),
-        countPdfImages(pdf),
+        extractPdfImages(pdf),
       ]);
-      return jsonResponse({ text, imagesFound });
+      return jsonResponse({ text, imagesFound: totalFound, pdfImages: images });
     }
 
     return jsonResponse({ error: "Only .docx and .pdf are supported right now." }, 400);
