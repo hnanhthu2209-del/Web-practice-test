@@ -109,19 +109,28 @@ const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintJpegXObject, OPS.pain
 // A scanned/image-only PDF can report dozens of "images" (effectively one
 // per page) — extracting/re-encoding that many would be slow and pointless
 // (this function doesn't do OCR, so a scanned page's "image" is just the
-// whole page, not a useful figure). Cap real extraction attempts; the
-// caller still gets the true total count either way.
-const MAX_EXTRACT_ATTEMPTS = 20;
+// whole page, not a useful figure). Cap decode ATTEMPTS, not successes: an
+// earlier version capped `images.length`, so a document whose images all
+// got skipped never reached the cap at all and kept decoding every image
+// in the file until the request hit the gateway timeout.
+const MAX_EXTRACT_ATTEMPTS = 12;
 
-// A raster figure/diagram is comfortably under this; a full-resolution
-// scanned page (which pdf.js reports as just another embedded image) is
-// typically far above it — e.g. a 300dpi A4 scan is ~8.7M pixels. Decoding
-// + PNG-encoding a handful of those to raw RGBA in memory is what actually
-// crashed the isolate against a real PDF (silently — WORKER_LIMIT, no
-// exception), even though a tiny synthetic test image passed fine. Skipping
-// oversized images caps worst-case memory per image regardless of how many
-// are in the document.
-const MAX_IMAGE_PIXELS = 1_500_000;
+// Hard wall-clock ceilings, because neither the attempt cap nor the
+// downscale below bounds how slow any single decode can be — a pathological
+// PDF could still blow the request timeout without these. Past the soft
+// budget images stop being decoded but pages are still scanned (so the
+// reported total stays accurate); past the hard one the scan gives up
+// entirely and returns what it has.
+const IMAGE_BUDGET_MS = 20_000;
+const IMAGE_HARD_BUDGET_MS = 35_000;
+
+// Output ceiling for an extracted image. These are thumbnails for picking
+// the right figure in the import UI, so full source resolution buys
+// nothing — and downscaling (rather than skipping oversized images, which
+// is what the previous attempt did) is what keeps a 300dpi scan usable
+// instead of silently absent, while cutting the RGBA buffer, the PNG
+// encode, and the base64 payload all at once.
+const MAX_OUTPUT_PIXELS = 1_200_000;
 
 function uint8ToBase64(bytes: Uint8Array): string {
   let binary = "";
@@ -178,36 +187,47 @@ function pngChunk(type: string, data: Uint8Array): Uint8Array {
 // itself, rather than special-casing JPEG-sourced images as a "simpler"
 // path — decoded pixels are decoded pixels regardless of where they came
 // from, so the same code handles every encoding pdf.js can decode.
-function pixelsToPngDataUri(data: Uint8Array | Uint8ClampedArray, width: number, height: number): string {
-  const channels = data.length / (width * height);
-  const rgba = new Uint8Array(width * height * 4);
-  if (channels === 4) {
-    rgba.set(data);
-  } else if (channels === 3) {
-    for (let p = 0; p < width * height; p++) {
-      rgba[p * 4] = data[p * 3];
-      rgba[p * 4 + 1] = data[p * 3 + 1];
-      rgba[p * 4 + 2] = data[p * 3 + 2];
-      rgba[p * 4 + 3] = 255;
-    }
-  } else if (channels === 1) {
-    for (let p = 0; p < width * height; p++) {
-      rgba[p * 4] = data[p];
-      rgba[p * 4 + 1] = data[p];
-      rgba[p * 4 + 2] = data[p];
-      rgba[p * 4 + 3] = 255;
-    }
-  } else {
+function pixelsToPngDataUri(
+  data: Uint8Array | Uint8ClampedArray,
+  srcWidth: number,
+  srcHeight: number,
+): string {
+  const channels = Math.round(data.length / (srcWidth * srcHeight));
+  if (channels !== 1 && channels !== 3 && channels !== 4) {
     throw new Error(`Unsupported pixel format (${channels} bytes/pixel).`);
   }
 
-  // Raw scanlines: a filter-type byte (0 = None) followed by width*4 RGBA
-  // bytes, per row — PNG's uncompressed pixel layout before IDAT deflate.
+  const scale = Math.max(1, Math.ceil(Math.sqrt((srcWidth * srcHeight) / MAX_OUTPUT_PIXELS)));
+  const width = Math.max(1, Math.floor(srcWidth / scale));
+  const height = Math.max(1, Math.floor(srcHeight / scale));
+
+  // Nearest-neighbour resample, channel expansion (grayscale/RGB -> RGBA),
+  // and PNG scanline framing (a filter-type byte, 0 = None, then width*4
+  // RGBA bytes per row) all in a single pass writing straight into the
+  // final buffer. The previous version materialised a full-size RGBA copy
+  // first and then copied it again row by row — two extra full-resolution
+  // allocations that a real scanned page could not fit in the isolate.
   const stride = width * 4;
   const raw = new Uint8Array(height * (stride + 1));
   for (let y = 0; y < height; y++) {
-    raw[y * (stride + 1)] = 0;
-    raw.set(rgba.subarray(y * stride, (y + 1) * stride), y * (stride + 1) + 1);
+    const rowStart = y * (stride + 1);
+    raw[rowStart] = 0;
+    const srcRow = Math.min(srcHeight - 1, y * scale) * srcWidth;
+    for (let x = 0; x < width; x++) {
+      const si = (srcRow + Math.min(srcWidth - 1, x * scale)) * channels;
+      const di = rowStart + 1 + x * 4;
+      if (channels === 1) {
+        raw[di] = data[si];
+        raw[di + 1] = data[si];
+        raw[di + 2] = data[si];
+        raw[di + 3] = 255;
+      } else {
+        raw[di] = data[si];
+        raw[di + 1] = data[si + 1];
+        raw[di + 2] = data[si + 2];
+        raw[di + 3] = channels === 4 ? data[si + 3] : 255;
+      }
+    }
   }
 
   const ihdr = new Uint8Array(13);
@@ -244,23 +264,27 @@ function getPageObj(page: any, objId: string): Promise<unknown> {
 }
 
 async function extractPdfImages(pdf: { numPages: number; getPage: (n: number) => Promise<unknown> }) {
+  const startedAt = Date.now();
   let totalFound = 0;
+  let attempts = 0;
   const images: string[] = [];
   for (let i = 1; i <= pdf.numPages; i++) {
+    if (Date.now() - startedAt > IMAGE_HARD_BUDGET_MS) break;
     // deno-lint-ignore no-explicit-any
     const page = (await pdf.getPage(i)) as any;
     const opList = await page.getOperatorList();
     for (let j = 0; j < opList.fnArray.length; j++) {
       if (!IMAGE_OPS.has(opList.fnArray[j])) continue;
       totalFound++;
-      if (images.length >= MAX_EXTRACT_ATTEMPTS) continue;
+      if (attempts >= MAX_EXTRACT_ATTEMPTS) continue;
+      if (Date.now() - startedAt > IMAGE_BUDGET_MS) continue;
+      attempts++;
       try {
         const objId = opList.argsArray[j][0];
         const imgData = (await getPageObj(page, objId)) as
           | { data?: Uint8Array | Uint8ClampedArray; width?: number; height?: number }
           | undefined;
         if (imgData?.data && imgData.width && imgData.height) {
-          if (imgData.width * imgData.height > MAX_IMAGE_PIXELS) continue;
           images.push(pixelsToPngDataUri(imgData.data, imgData.width, imgData.height));
         }
       } catch {
@@ -295,10 +319,18 @@ Deno.serve(async (req) => {
 
     if (name.endsWith(".pdf")) {
       const pdf = await getDocumentProxy(new Uint8Array(buffer));
-      const [{ text }, { totalFound, images }] = await Promise.all([
-        extractText(pdf, { mergePages: true }),
-        extractPdfImages(pdf),
-      ]);
+      // Sequential, not Promise.all: running both at once doubled peak
+      // memory, and the text result decides whether the image pass is worth
+      // doing at all. A PDF with no text layer is a scan — every "image"
+      // pdf.js reports is a whole page rather than a figure, and the caller
+      // rejects the file as unsupported regardless (no OCR here), so
+      // decoding them is pure waste. Doing it anyway is what pushed these
+      // requests into the gateway timeout.
+      const { text } = await extractText(pdf, { mergePages: true });
+      if (!text.trim()) {
+        return jsonResponse({ text, imagesFound: 0, pdfImages: [] });
+      }
+      const { totalFound, images } = await extractPdfImages(pdf);
       return jsonResponse({ text, imagesFound: totalFound, pdfImages: images });
     }
 
