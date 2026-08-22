@@ -22,6 +22,19 @@
 // them by hand, rather than attempting (and likely mis-locating) automatic
 // placement.
 //
+// Known limitation — fractions/equations: a native Word equation object or
+// a stacked-layout PDF formula (numerator above a line above a denominator)
+// has no linear reading order. Plain-text extraction here just concatenates
+// whatever text pieces it finds, losing the fraction bar/√-scope/grouping
+// entirely (e.g. "f = 1/(2π)·√(k/m)" extracts as a flat "1 2π m k" with no
+// division indicated) — by the time that reaches structure-bank-text,
+// Gemini has no way to recover the lost structure either. Fixing this
+// properly needs vision (show Gemini the actual equation image/region
+// instead of pre-extracted flattened text), which is the same underlying
+// capability the deferred OCR/highlight-detection work needs — not planned
+// as a separate effort. Until then, math-heavy imports need the owner to
+// manually retype affected formulas in Confirm & Fix.
+//
 // Requires no request body other than the uploaded file — relies on
 // Supabase's platform-level JWT verification (enabled by default for Edge
 // Functions) to reject unauthenticated callers before this code even runs.
