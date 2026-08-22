@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fmtTime, type SessionQuestion } from "@/lib/test-session";
+import { MathText } from "@/components/math-text";
 
 export function SessionView({
   bankLabel,
@@ -136,7 +137,9 @@ export function SessionView({
               QUESTION {currentIndex + 1} OF {total}
               {flags[q.id] && <span className="ml-2 text-amber-600">· flagged</span>}
             </div>
-            <div className="whitespace-pre-wrap text-base">{q.text}</div>
+            <div className="whitespace-pre-wrap text-base">
+              <MathText text={q.text} />
+            </div>
             {q.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={q.image} alt="Question diagram" className="mt-3 max-w-full" />
@@ -153,7 +156,9 @@ export function SessionView({
                   }`}
                 >
                   <span className="font-semibold">{letter}</span>
-                  <span>{q.options[letter]}</span>
+                  <span>
+                    <MathText text={q.options[letter]} />
+                  </span>
                 </button>
               ))}
             </div>

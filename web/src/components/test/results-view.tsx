@@ -4,6 +4,7 @@
 "use client";
 
 import { fmtTime, type ResultsData } from "@/lib/test-session";
+import { MathText } from "@/components/math-text";
 
 export function ResultsView({
   results,
@@ -82,7 +83,9 @@ export function ResultsView({
               </span>
               {item.flagged && <span className="text-amber-600">⚑ flagged</span>}
             </div>
-            <div className="whitespace-pre-wrap text-sm">{item.q.text}</div>
+            <div className="whitespace-pre-wrap text-sm">
+              <MathText text={item.q.text} />
+            </div>
             {item.q.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={item.q.image} alt="Question diagram" className="mt-2 max-w-full" />
@@ -91,20 +94,28 @@ export function ResultsView({
               <div>
                 <span className="text-zinc-500">Your answer: </span>
                 <span className={item.isCorrect ? "text-green-700" : "text-red-700"}>
-                  {item.given ? `${item.given}. ${item.q.options[item.given]}` : "— not answered"}
+                  {item.given ? (
+                    <>
+                      {item.given}. <MathText text={item.q.options[item.given]} />
+                    </>
+                  ) : (
+                    "— not answered"
+                  )}
                 </span>
               </div>
               {!item.isCorrect && (
                 <div>
                   <span className="text-zinc-500">Correct answer: </span>
                   <span className="text-green-700">
-                    {item.q.answer}. {item.q.options[item.q.answer]}
+                    {item.q.answer}. <MathText text={item.q.options[item.q.answer]} />
                   </span>
                 </div>
               )}
             </div>
             {item.q.explain && (
-              <div className="mt-3 rounded bg-zinc-50 p-3 text-sm text-zinc-700">{item.q.explain}</div>
+              <div className="mt-3 rounded bg-zinc-50 p-3 text-sm text-zinc-700">
+                <MathText text={item.q.explain} />
+              </div>
             )}
           </div>
         ))}

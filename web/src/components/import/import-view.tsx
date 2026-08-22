@@ -21,6 +21,7 @@ import {
 } from "@/lib/parse-bank";
 import { confirmImport } from "@/app/import/actions";
 import { createClient } from "@/lib/supabase/client";
+import { MathText } from "@/components/math-text";
 
 interface SubjectOption {
   id: string;
@@ -394,14 +395,14 @@ export function ImportView({
                       <tr key={i} className="border-t border-zinc-100 align-top">
                         <td className="p-2 text-zinc-500">{i + 1}</td>
                         <td className="max-w-xs whitespace-pre-wrap p-2">
-                          {q.text}
+                          <MathText text={q.text} />
                           {q.image && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={q.image} alt="Question diagram" className="mt-2 max-w-full" />
                           )}
                         </td>
                         <td className="whitespace-pre-wrap p-2 text-zinc-600">
-                          {q.order.map((l) => `${l}. ${q.options[l]}`).join("\n")}
+                          <MathText text={q.order.map((l) => `${l}. ${q.options[l]}`).join("\n")} />
                         </td>
                         <td className="p-2 font-medium">{q.answer}</td>
                       </tr>
