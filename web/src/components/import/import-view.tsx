@@ -225,6 +225,7 @@ export function ImportView({
           error?: string;
           retryAfterSec?: number;
           capacityError?: string;
+          chunksFailed?: number; // long documents are structured in several passes
         }>("structure-bank-text", { body: { text: rawText } });
         if (fnError) throw new Error(await describeFnError(fnError));
         if (data?.error) throw new Error(data.error);
@@ -248,6 +249,14 @@ export function ImportView({
         setRawText(canonical);
         setShowFixBox(true);
         setParsed(parseTextBank(canonical));
+        // A long document is structured in several passes; if one of them
+        // failed the result is still usable but incomplete, and saying so
+        // is what stops it looking like the source was missing questions.
+        if (data.chunksFailed) {
+          setError(
+            `${data.chunksFailed} section${data.chunksFailed === 1 ? "" : "s"} of this document couldn't be structured, so some questions may be missing below — check against the original before confirming, or run it again.`,
+          );
+        }
         break;
       }
     } catch (e) {

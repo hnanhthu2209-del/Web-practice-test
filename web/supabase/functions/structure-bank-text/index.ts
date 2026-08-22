@@ -57,8 +57,84 @@ function jsonResponse(body: unknown, status = 200) {
 
 const MINUTE_LIMIT = 8; // free tier ~10 RPM — leave headroom for other calls
 const DAY_LIMIT = 1200; // 80% of the free tier's ~1,500 RPD
-const USER_DAY_LIMIT = 10; // fairness cap, independent of the shared quota
+// Counted in Gemini CALLS, not imports: one import of a real bank is split
+// into several calls (see splitIntoChunks), so the old value of 10 — written
+// when an import meant exactly one call — would have allowed barely two
+// imports a day.
+const USER_DAY_LIMIT = 40;
 const QUEUE_RETRY_SEC = 20; // how long the client waits before retrying a minute-limit hit
+
+// Asking for one structured pass over a whole document does not work: the
+// model has to re-emit every question, option and explanation it was given,
+// so the response is about as long as the input and generation time scales
+// with it. A real 12-page bank (~28k chars) ran past the Edge Function's
+// ~150s wall clock and the worker was killed with no response and nothing
+// logged. Splitting the text and running the pieces concurrently turns that
+// total into roughly the cost of the slowest piece.
+const TARGET_CHUNK_CHARS = 7_000;
+const MAX_CHUNKS = 8;
+const CHUNK_CONCURRENCY = 3; // stays under the free tier's per-minute ceiling
+const GEMINI_TIMEOUT_MS = 60_000;
+
+// A chunk boundary has to fall between questions — cutting one in half would
+// corrupt it. Lines that open a question are the only safe split points, so
+// chunks grow to at least the target size and then wait for the next one.
+const QUESTION_START = /^\s*(?:c[âa]u|question|q)?\s*\d{1,3}\s*[.)：:]/i;
+
+function splitIntoChunks(text: string): string[] {
+  if (text.length <= TARGET_CHUNK_CHARS) return [text];
+  // Grow the target if the document is long enough that the default would
+  // exceed MAX_CHUNKS, so chunk count stays bounded instead of the pieces
+  // staying small.
+  const target = Math.max(TARGET_CHUNK_CHARS, Math.ceil(text.length / MAX_CHUNKS));
+
+  const chunks: string[] = [];
+  let current: string[] = [];
+  let currentLen = 0;
+  for (const line of text.split("\n")) {
+    if (currentLen >= target && QUESTION_START.test(line) && current.length) {
+      chunks.push(current.join("\n"));
+      current = [];
+      currentLen = 0;
+    }
+    current.push(line);
+    currentLen += line.length + 1;
+  }
+  if (current.length) chunks.push(current.join("\n"));
+
+  // Text with no recognizable numbering yields no split points at all, which
+  // would put us right back to one oversized call — fall back to a blind cut
+  // for any piece that stayed too big. Such a cut can damage the question it
+  // lands in; that question simply fails validation below and is dropped,
+  // which is preferable to the whole import timing out.
+  return chunks.flatMap((chunk) =>
+    chunk.length > target * 2
+      ? Array.from(
+        { length: Math.ceil(chunk.length / target) },
+        (_, i) => chunk.slice(i * target, (i + 1) * target),
+      )
+      : [chunk]
+  );
+}
+
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      for (;;) {
+        const i = next++;
+        if (i >= items.length) return;
+        results[i] = await fn(items[i], i);
+      }
+    }),
+  );
+  return results;
+}
 
 // Options as a letter/text array, not an object with dynamic keys — JSON
 // Schema (and Gemini's structured-output support for it) doesn't have a
@@ -111,6 +187,58 @@ If a question's explanation/rationale is present in the text, include it in "exp
 otherwise leave "explain" as an empty string. Do not fabricate explanations.
 
 Return every question found in the text, in the order they appear.`;
+
+type GeminiQuestion = {
+  question: string;
+  options: { letter: string; text: string }[];
+  correctLetter: string;
+  explain?: string;
+};
+
+// One chunk -> one Gemini call. Always bounded by an explicit timeout: an
+// unbounded fetch here is what let the worker sit until the platform killed
+// it, producing a bare non-2xx with nothing to diagnose from.
+async function structureChunk(
+  chunk: string,
+  apiKey: string,
+): Promise<{ subject?: string; questions: GeminiQuestion[] }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+  try {
+    const geminiRes = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${PROMPT}\n\n---\n\n${chunk}` }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: RESPONSE_SCHEMA,
+            // Set explicitly: the default output ceiling is low enough that a
+            // chunk's worth of questions can be cut off mid-JSON, which then
+            // fails to parse for reasons that look nothing like truncation.
+            maxOutputTokens: 8192,
+          },
+        }),
+      },
+    );
+
+    if (!geminiRes.ok) {
+      throw new Error(`Gemini request failed (${geminiRes.status}): ${await geminiRes.text()}`);
+    }
+    const geminiJson = await geminiRes.json();
+    const raw = geminiJson.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!raw) {
+      const reason = geminiJson.candidates?.[0]?.finishReason;
+      throw new Error(`Gemini returned no content${reason ? ` (finishReason: ${reason})` : ""}.`);
+    }
+    return JSON.parse(raw);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -174,67 +302,70 @@ Deno.serve(async (req) => {
         .eq("user_id", user.id),
     ]);
 
-    if ((dayResult.count ?? 0) >= DAY_LIMIT) {
+    // Every limit is now measured against the number of Gemini calls this
+    // request will actually make, not a flat one-per-request, so the caps
+    // still mean what they say once an import fans out into several calls.
+    const chunks = splitIntoChunks(text);
+    const callsNeeded = chunks.length;
+    console.log(`structuring ${text.length} chars as ${callsNeeded} chunk(s)`);
+
+    if ((dayResult.count ?? 0) + callsNeeded > DAY_LIMIT) {
       return jsonResponse({
         capacityError:
           "AI structuring has hit its shared daily capacity (this app stays on Gemini's free tier) — resets at midnight UTC.",
       });
     }
-    if ((userDayResult.count ?? 0) >= USER_DAY_LIMIT) {
+    if ((userDayResult.count ?? 0) + callsNeeded > USER_DAY_LIMIT) {
       return jsonResponse({
-        capacityError: `You've used AI structuring ${USER_DAY_LIMIT} times today — that per-user limit resets at midnight UTC.`,
+        capacityError: `You've used up your AI structuring allowance for today (${USER_DAY_LIMIT} requests, and this document needs ${callsNeeded}) — it resets at midnight UTC.`,
       });
     }
-    if ((minuteResult.count ?? 0) >= MINUTE_LIMIT) {
+    if ((minuteResult.count ?? 0) + callsNeeded > MINUTE_LIMIT) {
       // Soft limit, not a hard stop — the free tier's per-minute window
       // passes quickly, so queuing (client waits and retries) gives a much
       // better result than telling someone to come back tomorrow.
       return jsonResponse({ retryAfterSec: QUEUE_RETRY_SEC });
     }
 
-    // Reserve the slot before calling Gemini — if the call then fails
-    // below, the reservation still stands. That errs on the side of
+    // Reserve the slots before calling Gemini — if the calls then fail
+    // below, the reservations still stand. That errs on the side of
     // staying under quota rather than risking a race that overshoots it.
-    await admin.from("ai_usage_events").insert({ user_id: user.id });
+    await admin
+      .from("ai_usage_events")
+      .insert(Array.from({ length: callsNeeded }, () => ({ user_id: user.id })));
 
-    const geminiRes = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `${PROMPT}\n\n---\n\n${text}` }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: RESPONSE_SCHEMA,
-          },
-        }),
-      },
+    const startedAt = Date.now();
+    const settled = await mapWithConcurrency(chunks, CHUNK_CONCURRENCY, async (chunk, i) => {
+      try {
+        const result = await structureChunk(chunk, apiKey);
+        return { ok: true as const, result };
+      } catch (e) {
+        // One chunk failing shouldn't cost the user the rest of the
+        // document — the successful chunks are still worth returning, and
+        // the response says how many were lost so it isn't silent.
+        console.error(`chunk ${i + 1}/${chunks.length} failed:`, e);
+        return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
+      }
+    });
+    console.log(
+      `gemini: ${settled.filter((s) => s.ok).length}/${chunks.length} chunks ok in ${Date.now() - startedAt}ms`,
     );
 
-    if (!geminiRes.ok) {
-      const detail = await geminiRes.text();
-      return jsonResponse({ error: `Gemini request failed: ${detail}` }, 502);
+    const succeeded = settled.flatMap((s) => (s.ok ? [s.result] : []));
+    if (succeeded.length === 0) {
+      const firstError = settled.find((s) => !s.ok);
+      return jsonResponse(
+        { error: firstError && !firstError.ok ? firstError.error : "Gemini returned no content." },
+        502,
+      );
     }
-
-    const geminiJson = await geminiRes.json();
-    const raw = geminiJson.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!raw) {
-      return jsonResponse({ error: "Gemini returned no content." }, 502);
-    }
-
-    type GeminiQuestion = {
-      question: string;
-      options: { letter: string; text: string }[];
-      correctLetter: string;
-      explain?: string;
-    };
-    const structured: { subject?: string; questions: GeminiQuestion[] } = JSON.parse(raw);
 
     // Reshape into the app's DraftQuestion convention (options as a
     // letter-keyed object + an explicit order array) so the client can
-    // treat this exactly like a regex-parsed result.
-    const questions = structured.questions
+    // treat this exactly like a regex-parsed result. Chunks are merged in
+    // document order, which mapWithConcurrency preserves.
+    const questions = succeeded
+      .flatMap((s) => s.questions ?? [])
       .filter((q) => q.options.length >= 2 && q.options.some((o) => o.letter === q.correctLetter))
       .map((q) => ({
         text: q.question,
@@ -245,7 +376,11 @@ Deno.serve(async (req) => {
         explain: q.explain || "",
       }));
 
-    return jsonResponse({ subject: structured.subject || "Untitled", questions });
+    return jsonResponse({
+      subject: succeeded.find((s) => s.subject)?.subject || "Untitled",
+      questions,
+      chunksFailed: chunks.length - succeeded.length,
+    });
   } catch (e) {
     return jsonResponse({ error: e instanceof Error ? e.message : "Structuring failed." }, 500);
   }
