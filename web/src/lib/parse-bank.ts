@@ -260,6 +260,49 @@ export function normalizeExtractedText(raw: string): string {
 // "Confirm & fix" textarea the docx/PDF path uses, so a misread question
 // can be fixed by hand and re-parsed instead of only offering a read-only
 // preview with no way to correct it before import.
+// An embedded image is a base64 data URI that can run to hundreds of
+// kilobytes. Handing that to Gemini along with the text would be both
+// ruinous (it is tokenised like any other text, dwarfing the questions it
+// belongs to and breaking the size-based chunking) and pointless — the model
+// has no reason to reproduce a long opaque blob verbatim, so images came
+// back mangled or, as the schema had no image field at all, silently
+// dropped. Swapping each URI for a short token keeps every image tied to its
+// own question across the round trip at almost no cost, and the real data
+// never leaves the browser.
+const IMAGE_TOKEN = /\[\[IMG_(\d+)\]\]/;
+
+export function stripImageData(text: string): { text: string; images: string[] } {
+  const images: string[] = [];
+  const stripped = text.replace(/^IMAGE:\s*(.+)$/gim, (_match, uri: string) => {
+    images.push(uri.trim());
+    return `IMAGE: [[IMG_${images.length - 1}]]`;
+  });
+  return { text: stripped, images };
+}
+
+export function restoreImageData<T extends { text: string; image: string }>(
+  questions: T[],
+  images: string[],
+): T[] {
+  return questions.map((q) => {
+    let text = q.text;
+    let image = q.image;
+    // The token may come back in the image field as asked, or left inline in
+    // the question text if the model treated it as prose — accept either
+    // rather than losing the image over a formatting choice.
+    if (!IMAGE_TOKEN.test(image)) {
+      const inText = text.match(IMAGE_TOKEN);
+      if (inText) {
+        image = inText[0];
+        text = text.replace(inText[0], "").replace(/^IMAGE:\s*$/gim, "").trim();
+      }
+    }
+    const match = image.match(IMAGE_TOKEN);
+    if (match) image = images[Number(match[1])] ?? "";
+    return { ...q, text, image };
+  });
+}
+
 export function toCanonicalText(subject: string, questions: DraftQuestion[]): string {
   const lines: string[] = [];
   if (subject && subject !== "Untitled") {

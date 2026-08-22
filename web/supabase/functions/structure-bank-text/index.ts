@@ -163,6 +163,7 @@ const RESPONSE_SCHEMA = {
           },
           correctLetter: { type: "string" },
           explain: { type: "string" },
+          image: { type: "string" },
         },
         required: ["question", "options", "correctLetter"],
       },
@@ -186,6 +187,11 @@ text would show up doubled.
 If a question's explanation/rationale is present in the text, include it in "explain";
 otherwise leave "explain" as an empty string. Do not fabricate explanations.
 
+Some questions are followed by a line like "IMAGE: [[IMG_0]]". That token stands in
+for a picture belonging to that question. Copy the token exactly as written into that
+question's "image" field, and leave it out of the question text. Use an empty "image"
+for questions with no such line. Never invent a token that wasn't in the text.
+
 Return every question found in the text, in the order they appear.`;
 
 type GeminiQuestion = {
@@ -193,6 +199,7 @@ type GeminiQuestion = {
   options: { letter: string; text: string }[];
   correctLetter: string;
   explain?: string;
+  image?: string;
 };
 
 // One chunk -> one Gemini call. Always bounded by an explicit timeout: an
@@ -369,7 +376,9 @@ Deno.serve(async (req) => {
       .filter((q) => q.options.length >= 2 && q.options.some((o) => o.letter === q.correctLetter))
       .map((q) => ({
         text: q.question,
-        image: "",
+        // Carries the placeholder token back to the client, which swaps the
+        // real image data back in (see restoreImageData).
+        image: q.image || "",
         options: Object.fromEntries(q.options.map((o) => [o.letter, o.text])),
         order: q.options.map((o) => o.letter),
         answer: q.correctLetter,

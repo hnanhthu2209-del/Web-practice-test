@@ -16,6 +16,8 @@ import {
   normalizeExtractedText,
   parseJsonBank,
   parseTextBank,
+  restoreImageData,
+  stripImageData,
   toCanonicalText,
   type ParsedBank,
 } from "@/lib/parse-bank";
@@ -218,6 +220,9 @@ export function ImportView({
     setError(null);
     try {
       const supabase = createClient();
+      // Image data stays here and never goes to Gemini — only a short token
+      // per image does, which comes back attached to its question.
+      const { text: textForAi, images: strippedImages } = stripImageData(rawText);
       for (let attempt = 0; ; attempt++) {
         const { data, error: fnError } = await supabase.functions.invoke<{
           subject?: string;
@@ -226,7 +231,7 @@ export function ImportView({
           retryAfterSec?: number;
           capacityError?: string;
           chunksFailed?: number; // long documents are structured in several passes
-        }>("structure-bank-text", { body: { text: rawText } });
+        }>("structure-bank-text", { body: { text: textForAi } });
         if (fnError) throw new Error(await describeFnError(fnError));
         if (data?.error) throw new Error(data.error);
         if (data?.capacityError) throw new Error(data.capacityError);
@@ -245,7 +250,10 @@ export function ImportView({
         if (!data?.questions?.length) {
           throw new Error("Gemini couldn't find any questions in this text.");
         }
-        const canonical = toCanonicalText(data.subject || "Untitled", data.questions);
+        const canonical = toCanonicalText(
+          data.subject || "Untitled",
+          restoreImageData(data.questions, strippedImages),
+        );
         setRawText(canonical);
         setShowFixBox(true);
         setParsed(parseTextBank(canonical));
