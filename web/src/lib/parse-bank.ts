@@ -306,7 +306,32 @@ export function normalizeExtractedText(raw: string): string {
   // isn't mistaken for question 2. Also excludes a preceding "Q"/"q" — a
   // source that already writes "Q1." would otherwise get its "1." matched
   // too, splitting off a stray orphaned "Q" line.
-  text = text.replace(/(?<![\dQq])(\d{1,3})[.)]\s+(?=["'“‘(]?[A-ZÀ-Ỹ])/g, "\nQ$1. ");
+  //
+  // The two negative lookaheads keep it from firing on a number that is
+  // plainly part of the CONTENT rather than a question marker. Both cases
+  // are routine in physics/maths banks and each one wrecked a real question:
+  //
+  //   "A. trễ pha π/2. B. cùng pha."  -> the fraction's denominator became a
+  //                                      question, tearing options B/C/D off
+  //                                      their question and into a phantom one
+  //   "A. 6. B. 13. C. 7."            -> every numeric option value became a
+  //                                      question ("Q6.", "Q13."), leaving the
+  //                                      options themselves empty
+  //
+  // A genuine question number is followed by question text, never straight
+  // by the next option marker or an answer marker — which is exactly what
+  // distinguishes those cases. A denominator glued to the preceding "/" is
+  // ruled out in the lookbehind as well, for when extraction keeps the slash.
+  //
+  // The third lookahead covers the same content-number problem where the
+  // NEXT question has already been rewritten to canonical form by the "Câu N"
+  // rule above: in "D. sớm pha π/2. Q3. ..." the denominator is followed by a
+  // real question marker, so nothing local marks it as content — except that
+  // a question never begins immediately with another question's number.
+  text = text.replace(
+    /(?<![\dQq/])(\d{1,3})[.)]\s+(?![A-Za-z][.)]\s)(?!(?:ANSWER|EXPLAIN)\b)(?!Q\d)(?=["'“‘(]?[A-ZÀ-Ỹ])/g,
+    "\nQ$1. ",
+  );
 
   // A source that already writes "Q2." can still end up glued to whatever
   // precedes it (e.g. right after "ANSWER: B" with no separating break) —
