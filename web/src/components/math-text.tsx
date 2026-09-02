@@ -29,6 +29,13 @@
 //     accepted, LaTeX being opt-in per expression.
 import type { ReactNode } from "react";
 import katex from "katex";
+// Extends KaTeX with \ce{...} (mhchem), which ships with KaTeX itself. Needed
+// because chemistry and nuclear notation is otherwise laborious to write by
+// hand: a nuclide is "\ce{^{13}_{6}C}" rather than "{}^{13}_{6}\mathrm{C}",
+// and it also gets the spacing, bond and arrow conventions right in equations
+// like "\ce{2H2 + O2 -> 2H2O}". Side-effect import: it registers the commands
+// on the katex instance imported above, so it must come after it.
+import "katex/contrib/mhchem";
 
 // Order matters: the escape comes first so "\$" can never open a maths span,
 // and $$...$$ is tried before $...$ so display maths isn't read as an empty
