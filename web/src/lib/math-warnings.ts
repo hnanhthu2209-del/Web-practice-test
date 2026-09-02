@@ -49,7 +49,9 @@ const FLATTENED_NUCLIDE = /\b\d{1,3}\s+\d{1,3}\s+[A-Z][a-z]?\b/;
 // written "2π"; a digit stranded in front of one is the wreckage of a
 // fraction like 1/(2π), which is the exact case in the extract-bank-text
 // header comment ("f = 1/(2π)·√(k/m)" extracting as "f = 1 2π m k").
-const FLATTENED_FRACTION = /\b\d\s+\d*\s*π/;
+// Both directions: "1,78 π" is 1,78/π, "π 4" is π/4 — physics banks contain
+// each, and extraction loses the bar either way.
+const FLATTENED_FRACTION = /\b\d+(?:[.,]\d+)?\s+\d*\s*π(?!\w)|(?:\d*)\s*π\s+\d+(?:[.,]\d+)?(?!\w)/;
 
 // A root sign with nothing attached to it. "√2" and "√(k/m)" are fine; a "√"
 // followed by a space has lost whatever it was covering.

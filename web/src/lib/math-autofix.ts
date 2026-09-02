@@ -55,7 +55,16 @@ const LATEX_COMMAND =
   /\\(?:frac|sqrt|ce|sum|int|lim|cdot|times|alpha|beta|pi|theta|lambda|omega|le|ge|ne|approx|begin)\b/g;
 
 const FLATTENED_NUCLIDE = /\b(\d{1,3})\s+(\d{1,3})\s+([A-Z][a-z]?)\b/g;
-const FLATTENED_FRACTION = /\b(\d)\s+(\d*)\s*π/g;
+
+// A fraction whose bar was lost, in both directions — physics banks are full
+// of each: "1,78 π H" is 1,78/π henries, "+ π 4 (V)" is a phase of π/4.
+// Numerators carry decimals (and Vietnamese banks write them with a comma).
+const FLATTENED_FRACTION_OVER_PI = /\b(\d+(?:[.,]\d+)?)\s+(\d*)\s*π(?!\w)/g;
+const FLATTENED_PI_OVER_NUMBER = /(\d*)\s*π\s+(\d+(?:[.,]\d+)?)(?!\w)/g;
+
+// A decimal comma is punctuation to LaTeX, which then sets a space after it;
+// bracing it keeps "1,78" looking like one number.
+const asTeXNumber = (value: string) => value.replace(",", "{,}");
 
 /** Runs of consecutive characters that all belong to one script map. */
 function scriptRuns(
@@ -175,15 +184,27 @@ export function suggestMathFixes(text: string): MathFix[] {
     });
   }
 
-  for (const match of text.matchAll(FLATTENED_FRACTION)) {
+  for (const match of text.matchAll(FLATTENED_FRACTION_OVER_PI)) {
     const [whole, numerator, coefficient] = match;
-    const denominator = `${coefficient}\\pi`;
     add({
       confidence: "guess",
       label: "Flattened fraction",
       why: `a fraction over π extracts as "${whole.trim()}" with the division lost; check this really was ${numerator}/(${coefficient}π)`,
       from: whole,
-      to: `$\\frac{${numerator}}{${denominator}}$`,
+      to: `$\\frac{${asTeXNumber(numerator)}}{${coefficient}\\pi}$`,
+      start: match.index,
+      end: match.index + whole.length,
+    });
+  }
+
+  for (const match of text.matchAll(FLATTENED_PI_OVER_NUMBER)) {
+    const [whole, coefficient, denominator] = match;
+    add({
+      confidence: "guess",
+      label: "Flattened fraction",
+      why: `a fraction under π extracts as "${whole.trim()}" with the division lost; check this really was ${coefficient}π/${denominator}`,
+      from: whole,
+      to: `$\\frac{${coefficient}\\pi}{${asTeXNumber(denominator)}}$`,
       start: match.index,
       end: match.index + whole.length,
     });

@@ -242,6 +242,51 @@ function applyAnswerKey(text: string, key: Map<number, string>): string {
     .join("");
 }
 
+// Splits option markers off the run-together text extraction produces, e.g.
+// "...trong đoạn mạch A. trễ pha B. cùng pha" -> one line per option.
+//
+// The shape of an option marker — a single letter, a full stop, a space — is
+// also the shape of a UNIT and of a one-letter answer, which is why matching
+// on shape alone corrupted physics and chemistry banks wholesale:
+//
+//   "A. 0,5 m. B. 2,0 m."      the metres became options, so every question
+//   "A. 144 V. B. 221 V."      about a length or a voltage lost its real ones
+//   "A. N. B. P. C. O. D. M."  electron shells, each shell name read as an
+//                              option marker for a following empty option
+//
+// What actually separates them is sequence: options run A, B, C, D, so a
+// letter is a marker only where it is the next one due. A metre after option
+// A is not B, a shell name N is not B, and neither can be mistaken for one.
+// This also keeps the case that shape-matching got right — "A. 2 B. 4 C. 6",
+// where numeric option values sit directly against the next marker.
+//
+// The expected letter restarts at A on each question, and again after an
+// ANSWER line, so a question whose marker was missed upstream doesn't strand
+// the counter mid-alphabet for the rest of the document.
+function insertOptionBreaks(text: string): string {
+  const pieces: string[] = [];
+  let expected = "A";
+  let last = 0;
+  const scan = /(?:^|\n)(?:Q\d+\.|ANSWER:)|(\s)([A-Za-z])\.(?=\s)/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = scan.exec(text)) !== null) {
+    const [, gap, letter] = match;
+    if (letter === undefined) {
+      expected = "A";
+      continue;
+    }
+    if (letter.toUpperCase() !== expected) continue;
+
+    pieces.push(text.slice(last, match.index), "\n");
+    last = match.index + gap.length;
+    expected = String.fromCharCode(expected.charCodeAt(0) + 1);
+  }
+
+  pieces.push(text.slice(last));
+  return pieces.join("");
+}
+
 // Best-effort cleanup for text pulled out of a .docx/.pdf by
 // extract-bank-text, run once before it's shown in the import screen's
 // "confirm & fix" textarea. Three problems are common in extracted text that
@@ -328,8 +373,14 @@ export function normalizeExtractedText(raw: string): string {
   // rule above: in "D. sớm pha π/2. Q3. ..." the denominator is followed by a
   // real question marker, so nothing local marks it as content — except that
   // a question never begins immediately with another question's number.
+  // The lookbehind also rejects a digit attached to a letter, which is what a
+  // figure or component label looks like: "…đồ thị ở hình H2. Khi C = C2…"
+  // was splitting a question in half at "H2.", and unlike the cases above the
+  // text after it reads exactly like a question stem, so nothing later can
+  // tell it was wrong. A real question number never has a letter jammed
+  // against its left side.
   text = text.replace(
-    /(?<![\dQq/])(\d{1,3})[.)]\s+(?![A-Za-z][.)]\s)(?!(?:ANSWER|EXPLAIN)\b)(?!Q\d)(?=["'“‘(]?[A-ZÀ-Ỹ])/g,
+    /(?<![\dQq/\p{L}])(\d{1,3})[.)]\s+(?![A-Za-z][.)]\s)(?!(?:ANSWER|EXPLAIN)\b)(?!Q\d)(?=["'“‘(]?[A-ZÀ-Ỹ])/gu,
     "\nQ$1. ",
   );
 
@@ -343,7 +394,7 @@ export function normalizeExtractedText(raw: string): string {
 
   // Break before a period-style option marker in case it's still glued to
   // the previous sentence (e.g. "...NHẤT? A. Option text").
-  text = text.replace(/\s(?=[A-Za-z]\.\s)/g, "\n");
+  text = insertOptionBreaks(text);
 
   // Collapse the run of blank lines all the insertions above leave behind.
   const normalized = text
