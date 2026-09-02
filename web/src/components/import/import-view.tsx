@@ -25,6 +25,7 @@ import { confirmImport } from "@/app/import/actions";
 import { createClient } from "@/lib/supabase/client";
 import { MathText } from "@/components/math-text";
 import { MathCheatsheet } from "@/components/import/math-cheatsheet";
+import { MathFixSuggestions } from "@/components/import/math-fix-suggestions";
 import { findMathWarnings, groupWarningsByQuestion } from "@/lib/math-warnings";
 
 interface SubjectOption {
@@ -438,6 +439,16 @@ export function ImportView({
           >
             Parse
           </button>
+          {/* Applying a fix re-parses immediately, but only once there's
+              already a preview to keep in step — before that, "Parse" is
+              still the deliberate first step. */}
+          <MathFixSuggestions
+            text={rawText}
+            onApply={(next) => {
+              setRawText(next);
+              if (parsed) setParsed(parseTextBank(next));
+            }}
+          />
           <MathCheatsheet />
         </div>
       )}
