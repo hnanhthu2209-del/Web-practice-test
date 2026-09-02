@@ -173,9 +173,78 @@ export function parseJsonBank(raw: string): ParsedBank {
   return { subject: obj.subject || "Untitled", questions, errors };
 }
 
+// Exam papers very often print the correct answers as a key at the END of
+// the paper ("Đáp án: 1-A 2-C 3-B ...") instead of beside each question.
+// Nothing downstream can cope with that on its own: the parser only ever
+// looks inside one question block, so every single question comes out with
+// no answer and the whole import fails. Handing it to Gemini doesn't rescue
+// it either — long documents are split into chunks, and the key sits in the
+// last one, so while the earlier chunks are being structured the answers
+// simply aren't there to find.
+//
+// Detection is deliberately conservative, because a false positive would
+// invent answers out of ordinary prose: a run of at least MIN_KEY_PAIRS
+// "number -> letter" pairs, packed tightly enough that no real sentence
+// could sit between them, following a heading that announces a key. Where
+// several such runs exist the longest wins. Verified against every bank in
+// Practice-test-collection/ with zero false positives.
+const KEY_HEADING = /(?:đáp\s*án|answer\s*key|answers|key)\b/gi;
+const KEY_PAIR = /(\d{1,3})\s*[-–—.:)]?\s*([A-Fa-f])(?=\s|$)/g;
+const MIN_KEY_PAIRS = 5;
+const MAX_GAP_BETWEEN_PAIRS = 12;
+
+function extractAnswerKey(raw: string): { key: Map<number, string>; text: string } {
+  const heading = new RegExp(KEY_HEADING);
+  let best: { start: number; end: number; pairs: [number, string][] } | null = null;
+
+  let headingMatch: RegExpExecArray | null;
+  while ((headingMatch = heading.exec(raw)) !== null) {
+    const afterHeading = headingMatch.index + headingMatch[0].length;
+    const tail = raw.slice(afterHeading);
+    const pairScan = new RegExp(KEY_PAIR);
+    const pairs: [number, string][] = [];
+    let cursor = 0;
+    let pairMatch: RegExpExecArray | null;
+    while ((pairMatch = pairScan.exec(tail)) !== null) {
+      // Anything more than a separator's worth of text between two pairs
+      // means the key has ended and normal prose has resumed.
+      if (pairMatch.index - cursor > MAX_GAP_BETWEEN_PAIRS) break;
+      pairs.push([Number(pairMatch[1]), pairMatch[2].toUpperCase()]);
+      cursor = pairMatch.index + pairMatch[0].length;
+    }
+    if (pairs.length >= MIN_KEY_PAIRS && (!best || pairs.length > best.pairs.length)) {
+      best = { start: headingMatch.index, end: afterHeading + cursor, pairs };
+    }
+  }
+
+  if (!best) return { key: new Map(), text: raw };
+  // The key is removed as well as read: left in place, its bare numbers and
+  // letters would be re-split into bogus questions and options by the rules
+  // below.
+  return {
+    key: new Map(best.pairs),
+    text: `${raw.slice(0, best.start)} ${raw.slice(best.end)}`,
+  };
+}
+
+// Only fills in questions that don't already state an answer, so a document
+// carrying both per-question markers and a summary key keeps the marker.
+function applyAnswerKey(text: string, key: Map<number, string>): string {
+  if (key.size === 0) return text;
+  return text
+    .split(/^(?=Q\d+\.)/m)
+    .map((block) => {
+      const numberMatch = block.match(/^Q(\d+)\./);
+      if (!numberMatch || /^ANSWER:/m.test(block)) return block;
+      const letter = key.get(Number(numberMatch[1]));
+      return letter ? `${block.trimEnd()}\nANSWER: ${letter}\n` : block;
+    })
+    .join("");
+}
+
 // Best-effort cleanup for text pulled out of a .docx/.pdf by
 // extract-bank-text, run once before it's shown in the import screen's
-// "confirm & fix" textarea. Two problems are common in extracted text that
+// "confirm & fix" textarea. Three problems are common in extracted text that
 // parseTextBank can't handle on its own, so this fixes them heuristically
 // rather than teaching the canonical grammar new dialects:
 //
@@ -187,6 +256,8 @@ export function parseJsonBank(raw: string): ParsedBank {
 //    "A)" options) don't match the parser's English/period-based keywords,
 //    so those get rewritten to the canonical form (ANSWER:/EXPLAIN:/Q1./
 //    "A.") as part of the same pass.
+// 3. The answers live in a key at the end of the paper rather than beside
+//    each question — see extractAnswerKey above.
 //
 // This is intentionally imperfect — it's a heuristic over free-form prose,
 // so an abbreviation or a mid-sentence number can still get mis-split.
@@ -195,7 +266,11 @@ export function parseJsonBank(raw: string): ParsedBank {
 // commit) — parseTextBank itself is untouched, still the same strict
 // grammar used for direct .txt/.json import.
 export function normalizeExtractedText(raw: string): string {
-  let text = raw;
+  // Before anything else: the rules below would tear a "1-A 2-C 3-B" key
+  // apart into fake questions and options ("1." becomes a question start),
+  // destroying the answers instead of recovering them.
+  const { key, text: withoutKey } = extractAnswerKey(raw);
+  let text = withoutKey;
 
   // Strip page-number markers before anything else, so they can't get
   // mistaken for a question/answer boundary below. Deliberately narrow: only
@@ -246,12 +321,16 @@ export function normalizeExtractedText(raw: string): string {
   text = text.replace(/\s(?=[A-Za-z]\.\s)/g, "\n");
 
   // Collapse the run of blank lines all the insertions above leave behind.
-  return text
+  const normalized = text
     .split("\n")
     .map((line) => line.trim())
     .filter((line, idx, arr) => line !== "" || arr[idx - 1] !== "")
     .join("\n")
     .trim();
+
+  // Last, once questions are actually on their own lines and can be matched
+  // by number.
+  return applyAnswerKey(normalized, key);
 }
 
 // Inverse of parseTextBank: turns structured questions back into the
