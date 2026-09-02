@@ -204,7 +204,7 @@ design (PRD §4.7).
 
 | File | Purpose | Notes |
 |---|---|---|
-| `package.json` | Dependencies and scripts (`dev`, `build`, `lint`) | Deliberately small: Next, React, and two Supabase packages |
+| `package.json` | Dependencies and scripts (`dev`, `build`, `lint`) | Deliberately small: Next, React, two Supabase packages, and `katex` for math rendering |
 | `next.config.ts` | Next.js config | Raises the Server Action body limit to 20MB — the default 1MB rejects any real PDF upload |
 | `tsconfig.json` | TypeScript settings | `strict: true`; sets the `@/*` → `src/*` import alias |
 | `eslint.config.mjs` | Lint rules | |
@@ -244,7 +244,7 @@ data, and renders. Interactivity is delegated to `components/`.
 | File | Purpose | Talks to |
 |---|---|---|
 | `site-header.tsx` | App name, current user, sign-out. Server Component, so no empty-header flash. Renders nothing when signed out | `supabase/server.ts` |
-| `math-text.tsx` | Renders `<sup>`/`<sub>` as real superscript/subscript. Everything else stays literal text — no raw HTML is ever interpreted | Used by `session-view`, `results-view`, `import-view` |
+| `math-text.tsx` | Renders bank text in three notations: `<sup>`/`<sub>` as real superscript/subscript, LaTeX between dollars via **KaTeX** (`$\frac{\pi}{2}$`), and everything else as literal text. The only place the app injects HTML — and only KaTeX's own output, never bank content | Used by `session-view`, `results-view`, `import-view`; `katex` |
 | **library/** | | |
 | `library-view.tsx` | The home page body: terms, subjects, add/delete controls | `app/actions.ts`, `subject-card`, `inline-add-form` |
 | `subject-card.tsx` | One subject: Take test · Import bank · Delete | `app/actions.ts` |

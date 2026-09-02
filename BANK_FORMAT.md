@@ -44,7 +44,13 @@ ANSWER: B
 These aren't required by the parser, but keep banks consistent with the rest of the collection.
 
 - **Correct answer always at position A** in the source file. The app reshuffles option order on every test attempt anyway, so this is purely for readability while authoring/reviewing — it does *not* affect what the test-taker sees.
-- **Math notation as real Unicode**, not LaTeX: `¬ ∧ ∨ → ∀ ∃ ⌊⌋ ⌈⌉ √` and superscripts/subscripts (`x²`, `aₙ`) directly, rather than `$x^2$` or `\lfloor x \rfloor`. Matrices as `[1 2; 3 4]` inline or one row per line.
+- **Math notation — Unicode first, LaTeX where Unicode can't cope.**
+  - *Default:* real Unicode operators `¬ ∧ ∨ → ∀ ∃ ⌊⌋ ⌈⌉ √`, with exponents and indices as `<sup>`/`<sub>` tags (`e<sup>x-1</sup>`, `a<sub>n</sub>`) rather than Unicode superscript codepoints (`x²`, `aₙ`) — Arial has no glyphs for most of those and they render as tofu.
+  - *Where that isn't enough:* wrap LaTeX in dollars and it is rendered with KaTeX — `$\frac{\pi}{2}$` inline, `$$...$$` for a display block. Use it for anything with two-dimensional structure that plain text genuinely cannot express: fractions, a root's scope, limits, integrals, matrices, e.g. `$f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}$`.
+  - Prefer the plain form for simple things — `x + 1` needs no dollars, and `$x + 1$` only makes the source harder to read.
+  - A `$` in ordinary prose is safe: an expression must have no space just inside either dollar, so `costs $5 and $10` is left alone. Write `\$` if you need a literal dollar right next to text.
+  - An expression KaTeX can't parse is displayed as its own source (dollars included) rather than an error, so a typo is visible and fixable in the import preview.
+  - Matrices: `$\begin{bmatrix}1&2\\3&4\end{bmatrix}$`, or `[1 2; 3 4]` inline for a throwaway one.
 - **Explanation ends with the answer letter in parentheses**, e.g. `...so the answer is 22 (A).` — the app's remapping logic looks for `(X)` patterns (any letter in parentheses, anywhere in the text) and rewrites them to match wherever that option lands after shuffling.
   - **Every letter you reference in an explanation must be wrapped in parentheses**, e.g. `(B)`, `(C)` — a bare letter mention (`B is wrong because...`) will *not* get remapped and goes stale after shuffling. This was a real bug hit once and fixed with a script; wrap letters from the start to avoid it.
 - **Diagram-dependent questions** (graphs, trees, weighted-edge pictures): the plain-text format can't carry images, so either exclude them or redescribe the diagram in words/edge-lists inside the question text itself (e.g. `"vertices a,b,c,d with edges a-b=4, a-c=3, ..."`) — verify the description actually solves to the marked answer before including it.

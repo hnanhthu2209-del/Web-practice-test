@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* KaTeX's own stylesheet, for the LaTeX notation described below. It scopes
+   everything it declares under .katex, so it can't reach ordinary app text. */
+@import "katex/dist/katex.min.css";
 
 :root {
   --background: #ffffff;
@@ -38,4 +41,24 @@ body {
 sup,
 sub {
   font-size: 75%;
+}
+
+/*
+ * Second, opt-in notation: LaTeX between dollars ($\frac{\pi}{2}$, or $$...$$
+ * for a display block), rendered by KaTeX in math-text.tsx. Added because the
+ * convention above genuinely cannot express a fraction, a root's scope, or a
+ * limit — those arrive from .docx/.pdf extraction already flattened into
+ * nonsense ("f = 1 2π m k") and previously could not be written correctly by
+ * hand afterwards either.
+ *
+ * This is the one sanctioned exception to PRD §5's "Arial, no exceptions":
+ * KaTeX must use its own fonts to place a fraction bar or stretch a radical.
+ * The exception stops at .katex — the rule below re-asserts Arial for the
+ * plain text KaTeX passes through (operator names, \text{...}) so a formula
+ * sits on the page next to Arial prose without an obvious seam.
+ */
+.katex .mathrm,
+.katex .textrm,
+.katex .mord.text {
+  font-family: Arial, sans-serif;
 }
