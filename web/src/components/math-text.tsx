@@ -36,14 +36,22 @@ import katex from "katex";
 // like "\ce{2H2 + O2 -> 2H2O}". Side-effect import: it registers the commands
 // on the katex instance imported above, so it must come after it.
 import "katex/contrib/mhchem";
+import {
+  DISPLAY_MATH,
+  ESCAPED_DOLLAR,
+  INLINE_MATH,
+  SUP_SUB,
+} from "@/lib/math-notation";
 
 // Order matters: the escape comes first so "\$" can never open a maths span,
 // and $$...$$ is tried before $...$ so display maths isn't read as an empty
-// inline one. The inline form requires a non-space, non-$ character on both
-// inside edges, which is what stops ordinary prose about money ("costs $5
-// and $10 total") from being swallowed as an expression.
-const SEGMENT =
-  /\\\$|<(sup|sub)>([\s\S]*?)<\/\1>|\$\$([^$]+?)\$\$|\$(?![\s$])([^$\n]+?)(?<!\s)\$/gi;
+// inline one. Built from the shared patterns in lib/math-notation.ts so the
+// import screen's checker looks for expressions in exactly the places this
+// draws them.
+const SEGMENT = new RegExp(
+  [ESCAPED_DOLLAR, SUP_SUB, DISPLAY_MATH, INLINE_MATH].join("|"),
+  "gi",
+);
 
 export function MathText({ text }: { text: string }) {
   const parts: ReactNode[] = [];

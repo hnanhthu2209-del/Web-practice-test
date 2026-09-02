@@ -11,7 +11,7 @@
 // confirmImport() talks to the server for the final save.
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import {
   normalizeExtractedText,
   parseJsonBank,
@@ -24,6 +24,8 @@ import {
 import { confirmImport } from "@/app/import/actions";
 import { createClient } from "@/lib/supabase/client";
 import { MathText } from "@/components/math-text";
+import { MathCheatsheet } from "@/components/import/math-cheatsheet";
+import { findMathWarnings, groupWarningsByQuestion } from "@/lib/math-warnings";
 
 interface SubjectOption {
   id: string;
@@ -197,6 +199,13 @@ export function ImportView({
   function handleParse() {
     setParsed(parseTextBank(rawText));
   }
+
+  // Runs KaTeX over every expression in the bank, so it's memoised on the
+  // parse result rather than repeating on each keystroke in the editor above.
+  const mathWarnings = useMemo(
+    () => groupWarningsByQuestion(findMathWarnings(parsed?.questions ?? [])),
+    [parsed],
+  );
 
   // Fallback for text the regex normalizer couldn't fully clean up — hands
   // the raw text to Gemini to structure instead of pattern-matching.
@@ -429,6 +438,7 @@ export function ImportView({
           >
             Parse
           </button>
+          <MathCheatsheet />
         </div>
       )}
 
@@ -438,6 +448,26 @@ export function ImportView({
             Preview — {parsed.subject} · {parsed.questions.length} question
             {parsed.questions.length === 1 ? "" : "s"}
           </h2>
+
+          {/* Amber, not red, and never blocking: these questions parsed fine,
+              they just look like extraction mangled their maths. Nothing is
+              repaired automatically — the information needed to repair it is
+              already gone by this point (see lib/math-warnings.ts) — so this
+              only narrows a proofread of every question down to a few. */}
+          {mathWarnings.size > 0 && (
+            <div className="mb-3 rounded border border-amber-300 bg-amber-50 p-3">
+              <p className="text-sm font-medium text-amber-900">
+                {mathWarnings.size} question{mathWarnings.size > 1 ? "s" : ""} may have
+                damaged maths — marked ⚠ below
+              </p>
+              <p className="mt-1 text-xs text-amber-800">
+                Extraction flattens anything two-dimensional (fractions, roots, nuclides)
+                and can&rsquo;t be undone automatically without guessing at what a question
+                means. Fix these in the box above, then parse again — see “Writing maths”
+                there for the patterns.
+              </p>
+            </div>
+          )}
 
           {parsed.errors.length > 0 && (
             <div className="mb-3 rounded border border-red-300 bg-red-50 p-3">
@@ -479,14 +509,33 @@ export function ImportView({
                   </thead>
                   <tbody>
                     {parsed.questions.map((q, i) => (
-                      <tr key={i} className="border-t border-zinc-100 align-top">
-                        <td className="p-2 text-zinc-500">{i + 1}</td>
+                      <tr
+                        key={i}
+                        className={`border-t border-zinc-100 align-top ${
+                          mathWarnings.has(i) ? "bg-amber-50" : ""
+                        }`}
+                      >
+                        <td className="p-2 text-zinc-500">
+                          {i + 1}
+                          {mathWarnings.has(i) && <span className="ml-1 text-amber-600">⚠</span>}
+                        </td>
                         <td className="max-w-xs whitespace-pre-wrap p-2">
                           <MathText text={q.text} />
                           {q.image && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={q.image} alt="Question diagram" className="mt-2 max-w-full" />
                           )}
+                          {mathWarnings.get(i)?.map((warning, w) => (
+                            <p key={w} className="mt-1 text-xs text-amber-800">
+                              ⚠ {warning.message}
+                              {warning.excerpt && (
+                                <>
+                                  {" "}
+                                  <code className="rounded bg-amber-100 px-1">{warning.excerpt}</code>
+                                </>
+                              )}
+                            </p>
+                          ))}
                         </td>
                         <td className="whitespace-pre-wrap p-2 text-zinc-600">
                           <MathText text={q.order.map((l) => `${l}. ${q.options[l]}`).join("\n")} />

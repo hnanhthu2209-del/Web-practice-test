@@ -244,6 +244,9 @@ data, and renders. Interactivity is delegated to `components/`.
 | File | Purpose | Talks to |
 |---|---|---|
 | `site-header.tsx` | App name, current user, sign-out. Server Component, so no empty-header flash. Renders nothing when signed out | `supabase/server.ts` |
+| `math-notation.ts` *(in `lib/`)* | The one definition of what counts as a maths span, shared by the renderer and the checker so they can't drift apart | `math-text.tsx`, `math-warnings.ts` |
+| `math-warnings.ts` *(in `lib/`)* | Flags questions whose maths looks damaged by extraction. Never edits anything — the information a repair would need is already gone, so guessing would silently change what a question means | `import-view.tsx` |
+| `import/math-cheatsheet.tsx` | Collapsible notation reference under the Confirm & Fix editor, each pattern rendered by the same component the live test uses | `math-text.tsx` |
 | `math-text.tsx` | Renders bank text in three notations: `<sup>`/`<sub>` as real superscript/subscript, LaTeX between dollars via **KaTeX** (`$\frac{\pi}{2}$`), and everything else as literal text. The only place the app injects HTML — and only KaTeX's own output, never bank content | Used by `session-view`, `results-view`, `import-view`; `katex` |
 | **library/** | | |
 | `library-view.tsx` | The home page body: terms, subjects, add/delete controls | `app/actions.ts`, `subject-card`, `inline-add-form` |
