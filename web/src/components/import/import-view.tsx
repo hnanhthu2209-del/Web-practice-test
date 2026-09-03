@@ -98,6 +98,11 @@ export function ImportView({
   // leave-it preview.
   const [showFixBox, setShowFixBox] = useState(false);
   const [isExtracting, setIsExtracting] = useState(false);
+  // A picked .pdf waits here until the owner says whether it contains maths:
+  // the two paths read the same file in completely different ways and only
+  // they know which applies.
+  const [awaitingReadChoice, setAwaitingReadChoice] = useState<File | null>(null);
+  const [isReadingWithAI, setIsReadingWithAI] = useState(false);
   const [isStructuring, setIsStructuring] = useState(false);
   const [structuringStatus, setStructuringStatus] = useState<string | null>(null);
   const [parsed, setParsed] = useState<ParsedBank | null>(null);
@@ -138,8 +143,20 @@ export function ImportView({
       return;
     }
 
-    // docx/pdf: pull raw text out server-side, then hand it to the owner to
-    // reshape into our bank format — nothing gets parsed automatically.
+    // A PDF can be read two ways and the right one depends on the paper, so
+    // ask rather than guess. (.docx keeps going straight to text extraction:
+    // Word stores its images and structure properly, and the AI path takes
+    // PDFs only.)
+    if (fmt === "pdf") {
+      setAwaitingReadChoice(file);
+      return;
+    }
+
+    await extractAsText(file);
+  }
+
+  // The free path: text out of the file, cleaned up by regex, reviewed here.
+  async function extractAsText(file: File) {
     setIsExtracting(true);
     try {
       const supabase = createClient();
@@ -194,6 +211,53 @@ export function ImportView({
       setError(e instanceof Error ? e.message : "Extraction failed.");
     } finally {
       setIsExtracting(false);
+    }
+  }
+
+  // The AI path: Gemini is shown the PDF itself, so it can read notation that
+  // text extraction destroys — fractions, roots, nuclides. Costs quota, so
+  // it's the deliberate choice for a maths paper rather than the default.
+  async function readWithAI(file: File) {
+    setIsReadingWithAI(true);
+    setError(null);
+    try {
+      const supabase = createClient();
+      const formData = new FormData();
+      formData.append("file", file);
+      const { data, error: fnError } = await supabase.functions.invoke<{
+        subject?: string;
+        questions?: ParsedBank["questions"];
+        error?: string;
+        capacityError?: string;
+        retryAfterSec?: number;
+        pagesRead?: number;
+        callsFailed?: number;
+      }>("read-bank-pdf", { body: formData });
+      if (fnError) throw new Error(await describeFnError(fnError));
+      if (data?.error) throw new Error(data.error);
+      if (data?.capacityError) throw new Error(data.capacityError);
+      if (data?.retryAfterSec) {
+        throw new Error(
+          `AI reading is busy right now — try again in about ${data.retryAfterSec} seconds.`,
+        );
+      }
+      if (!data?.questions?.length) {
+        throw new Error("Gemini couldn't find any questions with an answer in this paper.");
+      }
+
+      const canonical = toCanonicalText(data.subject || "Untitled", data.questions);
+      setRawText(canonical);
+      setShowFixBox(true);
+      setParsed(parseTextBank(canonical));
+      if (data.callsFailed) {
+        setError(
+          `${data.callsFailed} page range${data.callsFailed === 1 ? "" : "s"} couldn't be read, so some questions may be missing — check against the paper before confirming.`,
+        );
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Reading failed.");
+    } finally {
+      setIsReadingWithAI(false);
     }
   }
 
@@ -381,6 +445,55 @@ export function ImportView({
           }}
         />
         {isExtracting && <p className="mt-3 text-sm text-zinc-500">Extracting text…</p>}
+        {isReadingWithAI && (
+          <p className="mt-3 text-sm text-zinc-500">
+            Reading the paper with AI — this takes a minute for a long paper…
+          </p>
+        )}
+
+        {/* Asked rather than guessed, because the two paths suit different
+            papers and only the owner knows which this is. Text is the default
+            for a reason: it's instant, free, and perfect on prose papers
+            (310/310 questions across the plain banks here). It is only maths
+            notation it cannot carry, and that is exactly what the AI path is
+            for — at the cost of a slice of the daily free-tier quota. */}
+        {awaitingReadChoice && !isExtracting && !isReadingWithAI && (
+          <div className="mt-3 rounded border border-zinc-300 bg-zinc-50 p-3">
+            <p className="text-sm font-medium">Does this paper contain formulas?</p>
+            <p className="mt-1 text-xs text-zinc-600">
+              Extracting text from a PDF flattens anything two-dimensional — a fraction
+              becomes “1 2π”, a root loses what it covered, ¹³₆C becomes “13 6 C”. If this
+              paper has maths, let the AI read the pages instead, where that notation is
+              still visible.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={() => {
+                  const file = awaitingReadChoice;
+                  setAwaitingReadChoice(null);
+                  void readWithAI(file);
+                }}
+                className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white"
+              >
+                Yes — read with AI
+              </button>
+              <button
+                onClick={() => {
+                  const file = awaitingReadChoice;
+                  setAwaitingReadChoice(null);
+                  void extractAsText(file);
+                }}
+                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium"
+              >
+                No — plain text (instant, free)
+              </button>
+            </div>
+            <p className="mt-2 text-xs text-zinc-500">
+              Either way you review everything before it&rsquo;s saved. Reading with AI uses
+              about one request per 4 pages of your daily allowance.
+            </p>
+          </div>
+        )}
       </div>
 
       {error && !parsed && <p className="mb-4 text-sm text-red-700">{error}</p>}

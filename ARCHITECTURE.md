@@ -314,6 +314,7 @@ browser: heavy parsing libraries, and anything needing a secret API key.
 | File | Purpose | Key details |
 |---|---|---|
 | `extract-bank-text/index.ts` | `.docx`/`.pdf` → plain text + images | Mammoth for Word, pdf.js for PDF, plus a hand-written PNG encoder. No OCR: a scanned PDF returns no text and is rejected rather than saved as garbage |
+| `read-bank-pdf/index.ts` | **Sends the PDF itself to Gemini** and gets back questions with real LaTeX maths. The only path that recovers fractions, roots and nuclides, because it reads the page rather than the flattened text | Chosen at import time when the owner says the paper has formulas; page ranges run concurrently; thinking budget capped |
 | `structure-bank-text/index.ts` | Messy text → structured questions, via Gemini | Splits long documents into chunks run concurrently, enforces three free-tier rate limits before spending any call |
 
 > **Why these can't run in the browser:** `extract-bank-text` uses parsing
