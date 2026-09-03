@@ -16,7 +16,12 @@
 // out on purpose.
 import katex from "katex";
 import "katex/contrib/mhchem";
-import { findMathSpans, stripMathSpans } from "@/lib/math-notation";
+import {
+  findMathSpans,
+  NON_VARIABLE_CHAR,
+  stripMathSpans,
+  VARIABLE_CHAR,
+} from "@/lib/math-notation";
 import type { DraftQuestion } from "@/lib/types";
 
 export interface MathWarning {
@@ -51,9 +56,18 @@ const FLATTENED_NUCLIDE = /\b\d{1,3}\s+\d{1,3}\s*[A-Z][a-z]?\b/;
 // fraction or root collapses to once its bar and radical are gone
 // ("T = 2π√(l/g)" -> "T = 2π l g"). Nothing symbolic survives to key on, so
 // this keys on the adjacency, and only where an "=" marks it as a formula.
+// Anchored to end of LINE (the m flag, and [ \t] rather than \s so the
+// anchor can't skip over a newline). The suggester is handed the whole
+// Confirm & Fix box at once, so an end-of-STRING anchor matched only the
+// final line of an entire bank — the checker flagged these options while
+// the suggester silently offered nothing for them.
 // Anchored to the end of the field: a collapsed formula ends there, while
 // set/logic notation that puts two letters together carries on afterwards.
-const FLATTENED_VARIABLES = /(?<![A-Za-zÀ-ỹ\d])[a-zA-Z]\s+[a-zA-Z](?![A-Za-zÀ-ỹ\d])(?=\s*\.?\s*$)/;
+const FLATTENED_VARIABLES = new RegExp(
+  `(?<!${NON_VARIABLE_CHAR})${VARIABLE_CHAR}\\s+${VARIABLE_CHAR}` +
+    `(?!${NON_VARIABLE_CHAR})(?=[ \\t]*\\.?[ \\t]*$)`,
+  "mu",
+);
 
 // "1 2π" — a lone digit, a space, then a coefficient of π. A real product is
 // written "2π"; a digit stranded in front of one is the wreckage of a

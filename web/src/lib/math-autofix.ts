@@ -17,7 +17,12 @@
 // That line is why this is a suggester and not a formatter: a confidently
 // wrong practice question is worse than a visibly broken one, so a machine
 // may propose a reconstruction but only a person may accept it.
-import { findMathSpans } from "@/lib/math-notation";
+import {
+  findMathSpans,
+  NON_VARIABLE_CHAR,
+  plainVariable,
+  VARIABLE_CHAR,
+} from "@/lib/math-notation";
 
 export type FixConfidence = "mechanical" | "guess";
 
@@ -65,12 +70,21 @@ const FLATTENED_NUCLIDE = /\b(\d{1,3})\s+(\d{1,3})\s*([A-Z][a-z]?)\b/g;
 // leaving no symbol at all to key on — only the adjacency of two variables
 // that no ordinary sentence would put together. Requiring an "=" somewhere in
 // the field is what keeps it from firing on prose.
+// Anchored to end of LINE (the m flag, and [ \t] rather than \s so the
+// anchor can't skip over a newline). The suggester is handed the whole
+// Confirm & Fix box at once, so an end-of-STRING anchor matched only the
+// final line of an entire bank — the checker flagged these options while
+// the suggester silently offered nothing for them.
 // Anchored to the end of the field, because that is where a collapsed
 // formula lands ("T = 2π l g.") whereas set and logic notation that happens
 // to put two letters together — "∀x ∃y P(x,y)", "Z x Z → Z" — carries on
 // afterwards. Without the anchor this fired on 16 correct discrete-maths
 // questions; with it, on none.
-const FLATTENED_VARIABLES = /(?<![A-Za-zÀ-ỹ\d])([a-zA-Z])\s+([a-zA-Z])(?![A-Za-zÀ-ỹ\d])(?=\s*\.?\s*$)/g;
+const FLATTENED_VARIABLES = new RegExp(
+  `(?<!${NON_VARIABLE_CHAR})(${VARIABLE_CHAR})\\s+(${VARIABLE_CHAR})` +
+    `(?!${NON_VARIABLE_CHAR})(?=[ \\t]*\\.?[ \\t]*$)`,
+  "gmu",
+);
 
 // A fraction whose bar was lost, in both directions — physics banks are full
 // of each: "1,78 π H" is 1,78/π henries, "+ π 4 (V)" is a phase of π/4.
@@ -216,7 +230,10 @@ export function suggestMathFixes(text: string): MathFix[] {
   // Only inside something that reads as a formula — see FLATTENED_VARIABLES.
   if (text.includes("=")) {
     for (const match of text.matchAll(FLATTENED_VARIABLES)) {
-      const [whole, over, under] = match;
+      const [whole, rawOver, rawUnder] = match;
+      const over = plainVariable(rawOver);
+      const under = plainVariable(rawUnder);
+      if (!over || !under) continue;
       add({
         confidence: "guess",
         label: "Flattened fraction",
