@@ -461,21 +461,18 @@ export function ImportView({
           </h2>
 
           {/* Amber, not red, and never blocking: these questions parsed fine,
-              they just look like extraction mangled their maths. Nothing is
-              repaired automatically — the information needed to repair it is
-              already gone by this point (see lib/math-warnings.ts) — so this
-              only narrows a proofread of every question down to a few. */}
+              their maths notation just won't render as written. Every check
+              behind this is exact (see lib/math-warnings.ts), so a mark here
+              always means a real problem. */}
           {mathWarnings.size > 0 && (
             <div className="mb-3 rounded border border-amber-300 bg-amber-50 p-3">
               <p className="text-sm font-medium text-amber-900">
-                {mathWarnings.size} question{mathWarnings.size > 1 ? "s" : ""} may have
-                damaged maths — marked ⚠ below
+                {mathWarnings.size} question{mathWarnings.size > 1 ? "s" : ""} have maths
+                that won&rsquo;t render — marked ⚠ below
               </p>
               <p className="mt-1 text-xs text-amber-800">
-                Extraction flattens anything two-dimensional (fractions, roots, nuclides)
-                and can&rsquo;t be undone automatically without guessing at what a question
-                means. Fix these in the box above, then parse again — see “Writing maths”
-                there for the patterns.
+                Fix these in the box above, then parse again — see “Writing maths” there
+                for the patterns.
               </p>
             </div>
           )}

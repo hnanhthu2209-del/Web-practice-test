@@ -25,30 +25,6 @@ export const DISPLAY_MATH = String.raw`\$\$([^$]+?)\$\$`;
  */
 export const INLINE_MATH = String.raw`\$(?![\s$])([^$\n]+?)(?<!\s)\$`;
 
-/**
- * What a single-letter variable can look like. A PDF sets maths variables in
- * italic, and encodes them from the Mathematical Alphanumeric block rather
- * than as ASCII: "T = 𝑙 g" uses U+1D459, not "l". Physics papers likewise use
- * ℓ (U+2113) for length. None of these match [a-zA-Z], which is why a whole
- * pendulum question's worth of damaged formulas went unnoticed.
- */
-export const VARIABLE_CHAR = String.raw`[a-zA-Z\u{1D400}-\u{1D7CB}\u{2100}-\u{214F}]`;
-
-/** The same set plus digits and accented letters — what must NOT sit against
- * a variable for it to count as standalone. */
-export const NON_VARIABLE_CHAR = String.raw`[A-Za-zÀ-ỹ\d\u{1D400}-\u{1D7CB}\u{2100}-\u{214F}]`;
-
-/**
- * An italic/script maths letter written back as its plain equivalent: inside
- * $…$ KaTeX italicises variables itself, and \frac{𝑙}{g} would not parse.
- * Returns null for anything that isn't a single letter after normalising, so
- * symbols that merely live in those blocks (™, №) can't be mistaken for one.
- */
-export function plainVariable(char: string): string | null {
-  const plain = char.normalize("NFKC");
-  return /^[a-zA-Z]$/.test(plain) ? plain : null;
-}
-
 export interface MathSpan {
   /** The LaTeX between the delimiters. */
   tex: string;

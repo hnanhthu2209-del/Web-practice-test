@@ -1,16 +1,14 @@
-// The "write the maths for me" panel in the import screen's Confirm & Fix box.
+// The "tidy the maths" panel in the import screen's Confirm & Fix box.
 //
-// Suggestions come from lib/math-autofix.ts in two kinds and are presented as
-// two separate groups on purpose, because they carry different risk:
+// Every suggestion here only changes spelling, never meaning — Unicode
+// exponents to <sup>, LaTeX that was never wrapped in dollars — so one button
+// applies the lot. Applying 900 of them across the banks was verified not to
+// alter a single question, answer or parse error.
 //
-//   mechanical — only the spelling changes, so these get a single "apply all"
-//     button. Applying 900 of them across a bank was verified not to alter a
-//     single question, answer or parse error.
-//   guess — the rewrite reconstructs something extraction destroyed. Each is
-//     shown beside the original text with its reasoning and applied on its
-//     own; there is deliberately no bulk button, because accepting a
-//     reconstruction is a judgement about what the question means and that
-//     belongs to the person who can check it against the source.
+// Reconstructing maths that extraction destroyed was offered here too once,
+// as a separate group needing individual confirmation. It's gone: the vision
+// path handles that by reading the page image, where the structure still
+// exists to be read rather than guessed at.
 "use client";
 
 import { useMemo, useState } from "react";
@@ -29,54 +27,35 @@ export function MathFixSuggestions({
 
   if (fixes.length === 0) return null;
 
-  const mechanical = fixes.filter((f) => f.confidence === "mechanical");
-  const guesses = fixes.filter((f) => f.confidence === "guess");
-
   return (
     <div className="mt-3 rounded border border-sky-300 bg-sky-50 p-3">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="text-sm font-medium text-sky-900 underline-offset-2 hover:underline"
-      >
-        {open ? "▾" : "▸"} Write maths for me — {fixes.length} suggestion
-        {fixes.length === 1 ? "" : "s"}
-        {guesses.length > 0 && ` (${guesses.length} needing a check)`}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="text-sm font-medium text-sky-900 underline-offset-2 hover:underline"
+        >
+          {open ? "▾" : "▸"} Tidy the maths — {fixes.length} suggestion
+          {fixes.length === 1 ? "" : "s"}
+        </button>
+        <button
+          onClick={() => onApply(applyMathFixes(text, fixes))}
+          className="rounded bg-sky-700 px-3 py-1 text-xs font-medium text-white"
+        >
+          Apply all {fixes.length}
+        </button>
+      </div>
 
       {open && (
-        <div className="mt-3 space-y-4">
-          {mechanical.length > 0 && (
-            <section>
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-sky-900">
-                  <strong>{mechanical.length} safe to apply.</strong> Only the spelling
-                  changes — nothing here alters what a question says.
-                </p>
-                <button
-                  onClick={() => onApply(applyMathFixes(text, mechanical))}
-                  className="rounded bg-sky-700 px-3 py-1 text-xs font-medium text-white"
-                >
-                  Apply all {mechanical.length}
-                </button>
-              </div>
-              <FixList fixes={mechanical.slice(0, 8)} text={text} onApply={onApply} />
-              {mechanical.length > 8 && (
-                <p className="mt-1 text-xs text-sky-800">
-                  …and {mechanical.length - 8} more of the same kind.
-                </p>
-              )}
-            </section>
-          )}
-
-          {guesses.length > 0 && (
-            <section>
-              <p className="mb-2 text-xs text-amber-900">
-                <strong>{guesses.length} rebuilt from a guess.</strong> Extraction destroyed
-                the original structure, so check each against the source paper before
-                applying — there is no “apply all” for these on purpose.
-              </p>
-              <FixList fixes={guesses} text={text} onApply={onApply} />
-            </section>
+        <div className="mt-3">
+          <p className="mb-2 text-xs text-sky-900">
+            Each of these changes only how the notation is written, never what a
+            question says.
+          </p>
+          <FixList fixes={fixes.slice(0, 10)} text={text} onApply={onApply} />
+          {fixes.length > 10 && (
+            <p className="mt-1 text-xs text-sky-800">
+              …and {fixes.length - 10} more of the same kind.
+            </p>
           )}
         </div>
       )}
