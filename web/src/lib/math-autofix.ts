@@ -54,7 +54,23 @@ const SUBSCRIPT: Record<string, string> = {
 const LATEX_COMMAND =
   /\\(?:frac|sqrt|ce|sum|int|lim|cdot|times|alpha|beta|pi|theta|lambda|omega|le|ge|ne|approx|begin)\b/g;
 
-const FLATTENED_NUCLIDE = /\b(\d{1,3})\s+(\d{1,3})\s+([A-Z][a-z]?)\b/g;
+// The gap between the atomic number and the symbol may or may not survive
+// extraction — "13 6 C" and "4 2He" are the same notation, and a paper whose
+// options are all nuclides tends to produce the joined form throughout.
+const FLATTENED_NUCLIDE = /\b(\d{1,3})\s+(\d{1,3})\s*([A-Z][a-z]?)\b/g;
+
+// Two bare single-letter variables side by side, inside something that is
+// visibly a formula. This is what a fraction or a root collapses to once its
+// bar and radical sign are gone: "T = 2π√(l/g)" extracts as "T = 2π l g",
+// leaving no symbol at all to key on — only the adjacency of two variables
+// that no ordinary sentence would put together. Requiring an "=" somewhere in
+// the field is what keeps it from firing on prose.
+// Anchored to the end of the field, because that is where a collapsed
+// formula lands ("T = 2π l g.") whereas set and logic notation that happens
+// to put two letters together — "∀x ∃y P(x,y)", "Z x Z → Z" — carries on
+// afterwards. Without the anchor this fired on 16 correct discrete-maths
+// questions; with it, on none.
+const FLATTENED_VARIABLES = /(?<![A-Za-zÀ-ỹ\d])([a-zA-Z])\s+([a-zA-Z])(?![A-Za-zÀ-ỹ\d])(?=\s*\.?\s*$)/g;
 
 // A fraction whose bar was lost, in both directions — physics banks are full
 // of each: "1,78 π H" is 1,78/π henries, "+ π 4 (V)" is a phase of π/4.
@@ -195,6 +211,25 @@ export function suggestMathFixes(text: string): MathFix[] {
       start: match.index,
       end: match.index + whole.length,
     });
+  }
+
+  // Only inside something that reads as a formula — see FLATTENED_VARIABLES.
+  if (text.includes("=")) {
+    for (const match of text.matchAll(FLATTENED_VARIABLES)) {
+      const [whole, over, under] = match;
+      add({
+        confidence: "guess",
+        label: "Flattened fraction",
+        why:
+          `"${over} ${under}" side by side is what ${over}/${under} collapses to when the ` +
+          `fraction bar is lost. Check the order against the paper — and if a √ was lost ` +
+          `too, wrap it: $\\sqrt{\\frac{${over}}{${under}}}$`,
+        from: whole,
+        to: `$\\frac{${over}}{${under}}$`,
+        start: match.index,
+        end: match.index + whole.length,
+      });
+    }
   }
 
   for (const match of text.matchAll(FLATTENED_PI_OVER_NUMBER)) {

@@ -43,7 +43,17 @@ const LOOSE_COMMAND = /\\(?:frac|sqrt|ce|sum|int|lim|cdot|times|alpha|beta|pi|th
 // "13 6 C" — two numbers then an element symbol, which is what a stacked
 // nuclide (¹³₆C) collapses into. Written correctly it would be $\ce{...}$, so
 // in plain prose this shape means the notation was flattened.
-const FLATTENED_NUCLIDE = /\b\d{1,3}\s+\d{1,3}\s+[A-Z][a-z]?\b/;
+// The space before the symbol may or may not survive extraction: "13 6 C" and
+// "4 2He" are the same notation flattened.
+const FLATTENED_NUCLIDE = /\b\d{1,3}\s+\d{1,3}\s*[A-Z][a-z]?\b/;
+
+// Two bare single-letter variables side by side inside a formula — what a
+// fraction or root collapses to once its bar and radical are gone
+// ("T = 2π√(l/g)" -> "T = 2π l g"). Nothing symbolic survives to key on, so
+// this keys on the adjacency, and only where an "=" marks it as a formula.
+// Anchored to the end of the field: a collapsed formula ends there, while
+// set/logic notation that puts two letters together carries on afterwards.
+const FLATTENED_VARIABLES = /(?<![A-Za-zÀ-ỹ\d])[a-zA-Z]\s+[a-zA-Z](?![A-Za-zÀ-ỹ\d])(?=\s*\.?\s*$)/;
 
 // "1 2π" — a lone digit, a space, then a coefficient of π. A real product is
 // written "2π"; a digit stranded in front of one is the wreckage of a
@@ -129,6 +139,12 @@ export function findMathWarnings(questions: DraftQuestion[]): MathWarning[] {
         add(
           "looks like a fraction flattened by extraction (1/(2π) becomes “1 2π”) — write $\\frac{1}{2\\pi}$",
           excerptAround(prose, FLATTENED_FRACTION),
+        );
+      }
+      if (prose.includes("=") && FLATTENED_VARIABLES.test(prose)) {
+        add(
+          "two variables side by side in a formula — a fraction bar or √ was lost in extraction (T = 2π√(l/g) becomes “T = 2π l g”)",
+          excerptAround(prose, FLATTENED_VARIABLES),
         );
       }
       if (UNSCOPED_ROOT.test(prose)) {
