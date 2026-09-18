@@ -3,40 +3,105 @@
    everything it declares under .katex, so it can't reach ordinary app text. */
 @import "katex/dist/katex.min.css";
 
+/*
+ * The "Thế Giới Của Loài Bò" look, from design-con-bo.html.
+ *
+ * It is a flat, hand-drawn style with three rules that carry nearly all of
+ * it, so matching them matters more than matching any single measurement:
+ *   1. every surface is outlined in near-black ink, 2px, never a hairline;
+ *   2. shadows are SOLID and offset — "5px 5px 0 ink" — never blurred, which
+ *      is what makes panels read as paper cut-outs rather than glass;
+ *   3. corners are generous (10-22px) and anything interactive is a full
+ *      pill.
+ * Tokens live here rather than in each component so the whole palette can be
+ * retuned in one place, and so a new screen can't quietly invent its own
+ * off-palette grey.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ink — borders, body text, and every shadow. */
+  --ink: #191512;
+  --ink-soft: #6b625a;
+  --ink-faint: #8c8378;
+
+  /* Paper — the page, raised surfaces, and hairline fills. */
+  --paper: #fffbf4;
+  --surface: #ffffff;
+  --surface-sunken: #efefea;
+  --line: #e3dcd0;
+
+  /* Accents. Pink carries the primary action and anything "wrong"; green is
+     success; yellow is the mascot's speech bubble and highlights. */
+  --pink: #f2a3a0;
+  --pink-soft: #fdebea;
+  --pink-deep: #b0555a;
+  --pink-mid: #d98a8d;
+  --green: #7f9460;
+  --green-soft: #eef2e6;
+  --green-deep: #4e5c38;
+  --yellow: #f5c04a;
+  --yellow-soft: #fdf1d8;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
-/* No --font-sans/--font-mono theme vars here on purpose: PRD §5 mandates
-   Arial (`font-family: Arial, sans-serif`) app-wide, so there is nothing for
-   Tailwind's font utilities to swap between. */
+/* Exposes the tokens to Tailwind utilities (bg-paper, text-ink-soft,
+   border-ink …) so components can use the palette without arbitrary values. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-}
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-deep: var(--pink-deep);
+  --color-pink-mid: var(--pink-mid);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-green-deep: var(--green-deep);
+  --color-yellow: var(--yellow);
+  --color-yellow-soft: var(--yellow-soft);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Two faces: Baloo 2 for display (headings, the app name, big numbers),
+     Be Vietnam Pro for everything else. Both cover Vietnamese, which is the
+     app's actual content language — the previous Arial-only rule left
+     diacritics to whatever the system happened to have. Wired up in
+     layout.tsx via next/font, which self-hosts them. */
+  --font-display: var(--font-baloo), system-ui, sans-serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* The page's paper grain. Fixed and very faint, so it reads as texture
+   rather than pattern, and pointer-events-none so it can never eat a click. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/paper-texture.jpg");
+  background-size: 480px;
+  opacity: 0.16;
+  pointer-events: none;
 }
 
 /*
- * Math notation convention (PRD §5): Arial has no glyphs for most Unicode
- * superscript/subscript letters, so exponents/indices like e^(x-1) or A^T
- * must be marked up with real <sup>/<sub> tags wrapping plain characters —
- * never Unicode superscript codepoints (x²) like the v1 prototype used.
- * Logical/set operators and roots (¬ ∧ ∨ → ∀ ∃ √) stay literal Unicode;
- * Arial covers those fine. This applies to import preview, live test,
- * results review, and Gemini-generated explanations alike.
+ * Math notation convention (PRD §5): exponents/indices are marked up with
+ * real <sup>/<sub> tags wrapping plain characters — never Unicode
+ * superscript codepoints (x²), which most fonts lack glyphs for. Logical/set
+ * operators and roots (¬ ∧ ∨ → ∀ ∃ √) stay literal Unicode. This applies to
+ * import preview, live test, results review, and Gemini-generated
+ * explanations alike.
  */
 sup,
 sub {
@@ -46,19 +111,38 @@ sub {
 /*
  * Second, opt-in notation: LaTeX between dollars ($\frac{\pi}{2}$, or $$...$$
  * for a display block), rendered by KaTeX in math-text.tsx. Added because the
- * convention above genuinely cannot express a fraction, a root's scope, or a
- * limit — those arrive from .docx/.pdf extraction already flattened into
- * nonsense ("f = 1 2π m k") and previously could not be written correctly by
- * hand afterwards either.
- *
- * This is the one sanctioned exception to PRD §5's "Arial, no exceptions":
- * KaTeX must use its own fonts to place a fraction bar or stretch a radical.
- * The exception stops at .katex — the rule below re-asserts Arial for the
- * plain text KaTeX passes through (operator names, \text{...}) so a formula
- * sits on the page next to Arial prose without an obvious seam.
+ * convention above cannot express a fraction, a root's scope, or a limit.
+ * KaTeX must use its own fonts to draw a fraction bar or stretch a radical;
+ * the rule below pulls the plain text it passes through (operator names,
+ * \text{...}) back to the app's own face so a formula sits cleanly beside
+ * ordinary prose.
  */
 .katex .mathrm,
 .katex .textrm,
 .katex .mord.text {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/*
+ * The mascot's idle motion, from the design. Everything here is decorative,
+ * so it all stops for anyone who has asked for reduced motion — see below.
+ */
+@keyframes cowBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -4,6 +4,7 @@
 "use client";
 
 import { useState } from "react";
+import { btnGhost, btnPrimary, field } from "@/components/ui/kit";
 
 export function InlineAddForm({
   placeholder,
@@ -27,7 +28,7 @@ export function InlineAddForm({
     <div className="flex flex-wrap gap-2">
       <input
         autoFocus
-        className="min-w-0 flex-1 rounded border border-zinc-300 px-2 py-1 text-sm"
+        className={`${field} min-w-0 flex-1`}
         placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value)}
@@ -36,16 +37,10 @@ export function InlineAddForm({
           else if (e.key === "Escape") onCancel();
         }}
       />
-      <button
-        onClick={submit}
-        className="rounded bg-black px-3 py-1 text-sm font-medium text-white"
-      >
+      <button onClick={submit} className={`${btnPrimary} px-4 py-1.5 text-sm`}>
         {confirmLabel}
       </button>
-      <button
-        onClick={onCancel}
-        className="rounded border border-zinc-300 px-3 py-1 text-sm"
-      >
+      <button onClick={onCancel} className={`${btnGhost} px-3.5 py-1.5 text-sm`}>
         Cancel
       </button>
     </div>

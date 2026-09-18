@@ -2,6 +2,11 @@
 // §4.2 ("simplified subject cards"): Take test, + Import bank, Delete
 // subject — bank switching/renaming/deleting lives on the setup screen
 // instead, not here.
+//
+// Styled from the subject cards in design-con-bo.html. The design also shows
+// a "last attempt" line ("Lần gần nhất: 32/50 · 64%"); there is no attempts
+// table in the schema yet, so that line is left out rather than filled with
+// something invented.
 "use client";
 
 import Link from "next/link";
@@ -9,6 +14,7 @@ import { useTransition } from "react";
 import { deleteSubject } from "@/app/actions";
 import { runAction } from "@/lib/run-action";
 import type { LibrarySubject } from "@/lib/data/library";
+import { btnDanger, btnGhost, btnPrimary, card, display } from "@/components/ui/kit";
 
 export function SubjectCard({ subject }: { subject: LibrarySubject }) {
   const [isPending, startTransition] = useTransition();
@@ -25,34 +31,26 @@ export function SubjectCard({ subject }: { subject: LibrarySubject }) {
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-zinc-200 p-4">
-      <span className="font-semibold">{subject.name}</span>
-      <span className="text-sm text-zinc-500">
+    <div className={`${card} flex flex-col gap-1 p-4`}>
+      <span className={`${display} text-lg`}>{subject.name}</span>
+      <span className="text-sm text-ink-soft">
         {subject.banks.length} bank{subject.banks.length === 1 ? "" : "s"} ·{" "}
         {questionCount} question{questionCount === 1 ? "" : "s"} total
       </span>
-      {!hasBanks && (
-        <span className="text-sm text-zinc-400">No banks imported yet.</span>
-      )}
-      <div className="mt-2 flex flex-wrap gap-2">
+      {!hasBanks && <span className="text-sm text-ink-faint">No banks imported yet.</span>}
+      <div className="mt-3 flex flex-wrap gap-2">
         {hasBanks && (
-          <Link
-            href={`/subjects/${subject.id}/setup`}
-            className="rounded bg-black px-3 py-1 text-sm font-medium text-white"
-          >
+          <Link href={`/subjects/${subject.id}/setup`} className={`${btnPrimary} px-4 py-1.5 text-sm`}>
             Take test
           </Link>
         )}
-        <Link
-          href={`/import?subject=${subject.id}`}
-          className="rounded border border-zinc-300 px-3 py-1 text-sm"
-        >
+        <Link href={`/import?subject=${subject.id}`} className={`${btnGhost} px-3.5 py-1.5 text-sm`}>
           + Import bank
         </Link>
         <button
           onClick={handleDelete}
           disabled={isPending}
-          className="rounded border border-red-300 px-3 py-1 text-sm text-red-700 disabled:opacity-50"
+          className={`${btnDanger} px-3.5 py-1.5 text-sm`}
         >
           Delete subject
         </button>
