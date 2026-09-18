@@ -28,24 +28,24 @@ export function MathCheatsheet() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-3 border-t border-zinc-200 pt-3">
+    <div className="mt-3 border-t border-line pt-3">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="text-sm font-medium text-zinc-700 underline-offset-2 hover:underline"
+        className="text-sm font-medium text-ink underline-offset-2 hover:underline"
       >
         {open ? "▾" : "▸"} Writing maths ({ENTRIES.length} patterns)
       </button>
 
       {open && (
         <div className="mt-2">
-          <p className="mb-2 text-xs text-zinc-500">
+          <p className="mb-2 text-xs text-ink-soft">
             Anything between <code>$…$</code> is rendered as maths. Everything else stays
             plain text, so only reach for this where plain text can&rsquo;t cope — a
             fraction, a root&rsquo;s scope, a nuclide. Symbols Arial already has
             (¬ ∧ ∨ → ∀ ∃ √) are fine as they are.
           </p>
           <table className="w-full text-left text-xs">
-            <thead className="text-zinc-500">
+            <thead className="text-ink-soft">
               <tr>
                 <th className="py-1 pr-3 font-medium">For</th>
                 <th className="py-1 pr-3 font-medium">Type this</th>
@@ -54,10 +54,10 @@ export function MathCheatsheet() {
             </thead>
             <tbody>
               {ENTRIES.map((entry) => (
-                <tr key={entry.what} className="border-t border-zinc-100 align-middle">
-                  <td className="py-1.5 pr-3 whitespace-nowrap text-zinc-600">{entry.what}</td>
+                <tr key={entry.what} className="border-t-2 border-line align-middle">
+                  <td className="py-1.5 pr-3 whitespace-nowrap text-ink-soft">{entry.what}</td>
                   <td className="py-1.5 pr-3">
-                    <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono">{entry.write}</code>
+                    <code className="rounded bg-surface-sunken px-1 py-0.5 font-mono">{entry.write}</code>
                   </td>
                   {/* Rendered by the same component the live test uses, so what's
                       previewed here is exactly what a test-taker will see. */}

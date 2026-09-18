@@ -77,27 +77,27 @@ function FixList({
       {fixes.map((fix) => (
         <li
           key={`${fix.start}-${fix.label}`}
-          className="rounded border border-zinc-200 bg-white p-2 text-xs"
+          className="rounded border-2 border-ink bg-white p-2 text-xs"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-medium text-zinc-700">{fix.label}</span>
-            <code className="rounded bg-zinc-100 px-1 line-through">{fix.from}</code>
-            <span className="text-zinc-400">→</span>
-            <code className="rounded bg-zinc-100 px-1">{fix.to}</code>
-            <span className="text-zinc-400">shows as</span>
+            <span className="font-medium text-ink">{fix.label}</span>
+            <code className="rounded bg-surface-sunken px-1 line-through">{fix.from}</code>
+            <span className="text-ink-faint">→</span>
+            <code className="rounded bg-surface-sunken px-1">{fix.to}</code>
+            <span className="text-ink-faint">shows as</span>
             {/* Rendered by the component the live test uses, so this preview is
                 exactly what a test-taker would see after applying. */}
-            <span className="rounded border border-zinc-200 px-1.5 py-0.5">
+            <span className="rounded border-2 border-ink px-1.5 py-0.5">
               <MathText text={fix.to} />
             </span>
             <button
               onClick={() => onApply(applyMathFixes(text, [fix]))}
-              className="ml-auto rounded border border-zinc-300 px-2 py-0.5 font-medium"
+              className="ml-auto rounded border-2 border-ink px-2 py-0.5 font-medium"
             >
               Apply
             </button>
           </div>
-          <p className="mt-1 text-zinc-500">{fix.why}</p>
+          <p className="mt-1 text-ink-soft">{fix.why}</p>
         </li>
       ))}
     </ul>

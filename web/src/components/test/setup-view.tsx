@@ -2,12 +2,18 @@
 // Bank switching and bank rename/delete live here (not on the library
 // card) per PRD §4.2/§4.3. All config is local state owned by the parent
 // TestFlow — this component is just the form for it.
+//
+// Styled from screen 1c of design-con-bo.html. Native radios and checkboxes
+// are kept rather than rebuilt as custom controls: they come with keyboard
+// and screen-reader behaviour that a div cannot be talked into, and
+// accent-color tints them to the palette for free.
 "use client";
 
 import { useTransition } from "react";
 import { deleteBank, renameBank } from "@/app/actions";
 import type { Bank } from "@/lib/types";
 import type { SetupConfig } from "@/lib/test-session";
+import { btnDanger, btnGhost, btnPrimary, card, display, field } from "@/components/ui/kit";
 
 const TIMER_PRESETS = [15, 30, 45, 60, 90];
 
@@ -74,15 +80,15 @@ export function SetupView({
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 p-6">
-      <div className="rounded-lg border border-zinc-200 p-5">
+    <main className="mx-auto w-full max-w-2xl flex-1 p-4 sm:p-6">
+      <div className={`${card} p-5 sm:p-6`}>
         <section className="mb-5">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Bank</h3>
+          <h3 className={`${display} mb-2 text-base`}>Bank</h3>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-medium">{subjectName}</span>
+            <span className={`${display} text-lg`}>{subjectName}</span>
             {banks.length > 1 ? (
               <select
-                className="rounded border border-zinc-300 px-2 py-1 text-sm"
+                className={`${field} w-auto py-1.5`}
                 value={bankId}
                 onChange={(e) => onBankChange(e.target.value)}
               >
@@ -93,22 +99,22 @@ export function SetupView({
                 ))}
               </select>
             ) : (
-              <span className="text-sm text-zinc-500">{bank.name}</span>
+              <span className="text-sm text-ink-soft">{bank.name}</span>
             )}
-            <span className="text-sm text-zinc-400">{bank.question_count} questions</span>
+            <span className="text-sm text-ink-faint">{bank.question_count} questions</span>
           </div>
           <div className="mt-2 flex gap-2">
             <button
               onClick={handleRename}
               disabled={isPending}
-              className="rounded border border-zinc-300 px-2 py-1 text-xs disabled:opacity-50"
+              className={`${btnGhost} px-3 py-1 text-xs`}
             >
               Rename bank
             </button>
             <button
               onClick={handleDelete}
               disabled={isPending}
-              className="rounded border border-red-300 px-2 py-1 text-xs text-red-700 disabled:opacity-50"
+              className={`${btnDanger} px-3 py-1 text-xs`}
             >
               Delete bank
             </button>
@@ -116,10 +122,11 @@ export function SetupView({
         </section>
 
         <section className="mb-5">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Question count</h3>
+          <h3 className={`${display} mb-2 text-base`}>Question count</h3>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="radio"
+              className="h-4 w-4 accent-[var(--pink)]"
               name="count-mode"
               checked={config.countMode === "all"}
               onChange={() => set("countMode", "all")}
@@ -129,6 +136,7 @@ export function SetupView({
           <label className="mt-1 flex items-center gap-2 text-sm">
             <input
               type="radio"
+              className="h-4 w-4 accent-[var(--pink)]"
               name="count-mode"
               checked={config.countMode === "custom"}
               onChange={() => set("countMode", "custom")}
@@ -145,16 +153,17 @@ export function SetupView({
                   Math.max(1, Math.min(bank.question_count, +e.target.value || 1)),
                 )
               }
-              className="w-16 rounded border border-zinc-300 px-2 py-0.5"
+              className="w-20 rounded-full border-2 border-ink bg-surface px-3 py-1 text-sm"
             />
           </label>
         </section>
 
         <section className="mb-5">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Shuffle</h3>
+          <h3 className={`${display} mb-2 text-base`}>Shuffle</h3>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
+              className="h-4 w-4 accent-[var(--pink)]"
               checked={config.shuffleQuestions}
               onChange={(e) => set("shuffleQuestions", e.target.checked)}
             />
@@ -163,6 +172,7 @@ export function SetupView({
           <label className="mt-1 flex items-center gap-2 text-sm">
             <input
               type="checkbox"
+              className="h-4 w-4 accent-[var(--pink)]"
               checked={config.shuffleOptions}
               onChange={(e) => set("shuffleOptions", e.target.checked)}
             />
@@ -171,9 +181,10 @@ export function SetupView({
         </section>
 
         <section className="mb-5">
-          <label className="flex items-center gap-2 text-sm font-semibold text-zinc-500">
+          <label className={`${display} flex items-center gap-2 text-base`}>
             <input
               type="checkbox"
+              className="h-4 w-4 accent-[var(--pink)]"
               checked={config.timerOn}
               onChange={(e) => set("timerOn", e.target.checked)}
             />
@@ -185,10 +196,10 @@ export function SetupView({
                 <button
                   key={m}
                   onClick={() => set("timerMinutes", m)}
-                  className={`rounded-full border px-3 py-1 text-xs ${
+                  className={`rounded-full border-2 border-ink px-3.5 py-1 text-xs font-semibold transition-colors ${
                     config.timerMinutes === m
-                      ? "border-black bg-black text-white"
-                      : "border-zinc-300"
+                      ? "bg-ink text-paper"
+                      : "bg-surface hover:bg-surface-sunken"
                   }`}
                 >
                   {m} min
@@ -200,15 +211,15 @@ export function SetupView({
                 max={300}
                 value={config.timerMinutes}
                 onChange={(e) => set("timerMinutes", Math.max(1, +e.target.value || 1))}
-                className="w-16 rounded border border-zinc-300 px-2 py-0.5 text-sm"
+                className="w-20 rounded-full border-2 border-ink bg-surface px-3 py-1 text-sm"
               />
-              <span className="text-xs text-zinc-400">minutes</span>
+              <span className="text-xs text-ink-faint">minutes</span>
             </div>
           )}
         </section>
 
         <section className="mb-5">
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Pass threshold</h3>
+          <h3 className={`${display} mb-2 text-base`}>Pass threshold</h3>
           <div className="flex items-center gap-2 text-sm">
             <input
               type="number"
@@ -218,20 +229,20 @@ export function SetupView({
               onChange={(e) =>
                 set("passThreshold", Math.max(0, Math.min(100, +e.target.value || 0)))
               }
-              className="w-16 rounded border border-zinc-300 px-2 py-0.5"
+              className="w-20 rounded-full border-2 border-ink bg-surface px-3 py-1 text-sm"
             />
             % correct to pass
           </div>
         </section>
 
         <div className="flex justify-end gap-2">
-          <button onClick={onCancel} className="rounded border border-zinc-300 px-4 py-2 text-sm">
+          <button onClick={onCancel} className={`${btnGhost} text-sm`}>
             Cancel
           </button>
           <button
             onClick={onStart}
             disabled={starting}
-            className="rounded bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className={`${btnPrimary} text-sm`}
           >
             {starting ? "Loading…" : "Start test"}
           </button>

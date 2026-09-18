@@ -3,11 +3,18 @@
 // remaining time) lives in this component's memory only — nothing is
 // written to the DB or any storage until the user submits, matching PRD
 // §4.7 ("in-progress tests are not persisted if abandoned").
+//
+// Styled from screen 1d of design-con-bo.html. The one piece worth knowing:
+// a chosen answer is marked by the full treatment — ink outline, pink fill,
+// solid shadow, pink letter badge — while unchosen rows keep a quiet grey
+// outline. Earlier attempts tinted the background alone and were genuinely
+// hard to see.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { fmtTime, type SessionQuestion } from "@/lib/test-session";
 import { MathText } from "@/components/math-text";
+import { btnDanger, btnGhost, btnPrimary, card, display, shadowMd } from "@/components/ui/kit";
 
 export function SessionView({
   bankLabel,
@@ -105,100 +112,128 @@ export function SessionView({
   const timerWarning = timeRemainingSec !== null && timeRemainingSec <= 300;
 
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 p-6">
-      <div className="mb-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-zinc-200 pb-3">
-        <div>
-          <div className="font-medium">{bankLabel}</div>
-          <div className="text-sm text-zinc-500">
-            {answeredCount} / {total} answered
+    <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
+      <div className={`${card} mb-5 overflow-hidden p-0`}>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:px-5">
+          <div className="min-w-0">
+            <div className="truncate font-semibold">{bankLabel}</div>
+            <div className="text-sm text-ink-soft">
+              {answeredCount} / {total} answered
+            </div>
           </div>
-        </div>
-        <div className="justify-self-center">
-          {timerOn && timeRemainingSec !== null && (
-            <span
-              className={`font-mono text-lg ${timerCritical ? "text-red-600" : timerWarning ? "text-amber-600" : ""}`}
-            >
-              {fmtTime(timeRemainingSec)}
-            </span>
-          )}
-        </div>
-        <button
-          onClick={handleExit}
-          className="justify-self-end rounded border border-red-300 px-3 py-1 text-sm text-red-700"
-        >
-          Exit test
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_220px]">
-        <div>
-          <div className="rounded-lg border border-zinc-200 p-5">
-            <div className="mb-2 text-xs font-medium text-zinc-400">
-              QUESTION {currentIndex + 1} OF {total}
-              {flags[q.id] && <span className="ml-2 text-amber-600">· flagged</span>}
-            </div>
-            <div className="whitespace-pre-wrap text-base">
-              <MathText text={q.text} />
-            </div>
-            {q.image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={q.image} alt="Question diagram" className="mt-3 max-w-full" />
-            )}
-            <div className="mt-4 flex flex-col gap-2">
-              {q.order.map((letter) => (
-                <button
-                  key={letter}
-                  onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
-                  className={`flex items-start gap-3 rounded border-2 px-3 py-2 text-left text-sm transition-colors ${
-                    answers[q.id] === letter
-                      ? "border-zinc-800 bg-zinc-200 text-zinc-900"
-                      : "border-zinc-200 hover:border-zinc-400"
-                  }`}
-                >
-                  <span className="font-semibold">{letter}</span>
-                  <span>
-                    <MathText text={q.options[letter]} />
-                  </span>
-                </button>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center justify-between">
-              <button
-                onClick={() => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }))}
-                className={`rounded border px-3 py-1 text-xs ${
-                  flags[q.id] ? "border-amber-400 bg-amber-50 text-amber-700" : "border-zinc-300"
+          <div className="justify-self-center">
+            {timerOn && timeRemainingSec !== null && (
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1.5 font-mono text-lg font-bold ${
+                  timerCritical
+                    ? "bg-pink text-ink"
+                    : timerWarning
+                      ? "bg-yellow-soft text-ink"
+                      : "bg-paper text-ink"
                 }`}
               >
+                <span aria-hidden>⏱</span>
+                {fmtTime(timeRemainingSec)}
+              </span>
+            )}
+          </div>
+          <button onClick={handleExit} className={`${btnDanger} justify-self-end px-3.5 py-1.5 text-sm`}>
+            Exit test
+          </button>
+        </div>
+        {/* How far through the paper you are, read at a glance. */}
+        <div className="h-2.5 border-t-2 border-ink bg-surface-sunken">
+          <div
+            className="h-full bg-green transition-[width] duration-300"
+            style={{ width: `${total ? ((currentIndex + 1) / total) * 100 : 0}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
+        <div>
+          <div className={`${card} rounded-[20px] p-5 sm:p-6`}>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-bold tracking-[0.09em] text-paper">
+                QUESTION {currentIndex + 1} OF {total}
+              </span>
+              <button
+                onClick={() => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }))}
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  flags[q.id] ? "bg-yellow text-ink" : "bg-paper text-ink hover:bg-yellow-soft"
+                }`}
+              >
+                <span aria-hidden>⚑</span>
                 {flags[q.id] ? "Flagged" : "Flag for review"}
               </button>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                  disabled={currentIndex === 0}
-                  className="rounded border border-zinc-300 px-3 py-1 text-sm disabled:opacity-40"
-                >
-                  ← Previous
-                </button>
-                <button
-                  onClick={() => setCurrentIndex((i) => Math.min(total - 1, i + 1))}
-                  disabled={currentIndex === total - 1}
-                  className="rounded border border-zinc-300 px-3 py-1 text-sm disabled:opacity-40"
-                >
-                  Next →
-                </button>
-              </div>
+            </div>
+
+            <div className={`${display} text-[22px] leading-[1.35] font-bold text-pretty whitespace-pre-wrap sm:text-[25px]`}>
+              <MathText text={q.text} />
+            </div>
+
+            {q.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={q.image}
+                alt="Question diagram"
+                className="mt-4 max-w-full rounded-[14px] border-2 border-ink"
+              />
+            )}
+
+            <div className="mt-5 flex flex-col gap-2.5">
+              {q.order.map((letter) => {
+                const chosen = answers[q.id] === letter;
+                return (
+                  <button
+                    key={letter}
+                    onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
+                    className={`flex items-center gap-3.5 rounded-[16px] border-2 px-4 py-3.5 text-left transition-all ${
+                      chosen
+                        ? `border-ink bg-pink-soft ${shadowMd}`
+                        : "border-line bg-surface hover:border-ink-faint"
+                    }`}
+                  >
+                    <span
+                      className={`grid h-8 w-8 flex-none place-items-center rounded-[10px] border-2 border-ink ${display} text-sm ${
+                        chosen ? "bg-pink" : "bg-paper"
+                      }`}
+                    >
+                      {letter}
+                    </span>
+                    <span className="text-[15px] leading-[1.45] font-medium">
+                      <MathText text={q.options[letter]} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex items-center justify-between gap-2">
+              <button
+                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                disabled={currentIndex === 0}
+                className={`${btnGhost} text-sm`}
+              >
+                ← Previous
+              </button>
+              <button
+                onClick={() => setCurrentIndex((i) => Math.min(total - 1, i + 1))}
+                disabled={currentIndex === total - 1}
+                className={`${btnGhost} text-sm`}
+              >
+                Next →
+              </button>
             </div>
           </div>
-          <button
-            onClick={handleSubmit}
-            className="mt-4 w-full rounded bg-black py-3 text-sm font-medium text-white"
-          >
+
+          <button onClick={handleSubmit} className={`${btnPrimary} mt-4 w-full py-3.5 text-base`}>
             Submit test
           </button>
         </div>
 
-        <div className="rounded-lg border border-zinc-200 p-4">
-          <div className="mb-2 text-sm font-medium">Questions</div>
+        <div className={`${card} h-fit p-4`}>
+          <div className={`${display} mb-3 text-base`}>Questions</div>
           <div className="grid grid-cols-5 gap-1.5">
             {questions.map((qq, i) => {
               const isCurrent = i === currentIndex;
@@ -208,32 +243,39 @@ export function SessionView({
                 <button
                   key={qq.id}
                   onClick={() => setCurrentIndex(i)}
-                  className={`aspect-square rounded text-xs font-medium ${
+                  aria-current={isCurrent ? "true" : undefined}
+                  className={`aspect-square rounded-[10px] border-2 border-ink text-xs font-bold transition-colors ${
                     isCurrent
-                      ? "ring-2 ring-black"
-                      : ""
-                  } ${
-                    isAnswered ? "bg-zinc-800 text-white" : "bg-zinc-100 text-zinc-600"
-                  } ${isFlagged ? "outline outline-2 outline-amber-400" : ""}`}
+                      ? "bg-pink text-ink"
+                      : isAnswered
+                        ? "bg-ink text-paper"
+                        : isFlagged
+                          ? "bg-yellow-soft text-ink"
+                          : "bg-paper text-ink-soft"
+                  }`}
                 >
                   {i + 1}
                 </button>
               );
             })}
           </div>
-          <div className="mt-3 space-y-1 text-xs text-zinc-500">
-            <div className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded bg-zinc-800" /> Answered
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded bg-zinc-100" /> Unanswered
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded bg-zinc-100 outline outline-2 outline-amber-400" /> Flagged
-            </div>
+          <div className="mt-3 space-y-1.5 text-xs text-ink-soft">
+            <Legend swatch="bg-ink" label="Answered" />
+            <Legend swatch="bg-paper" label="Unanswered" />
+            <Legend swatch="bg-yellow-soft" label="Flagged" />
+            <Legend swatch="bg-pink" label="Current" />
           </div>
         </div>
       </div>
     </main>
+  );
+}
+
+function Legend({ swatch, label }: { swatch: string; label: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className={`h-3.5 w-3.5 rounded-[5px] border-2 border-ink ${swatch}`} />
+      {label}
+    </div>
   );
 }

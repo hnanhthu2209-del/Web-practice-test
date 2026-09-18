@@ -27,6 +27,7 @@ import { MathText } from "@/components/math-text";
 import { MathCheatsheet } from "@/components/import/math-cheatsheet";
 import { MathFixSuggestions } from "@/components/import/math-fix-suggestions";
 import { findMathWarnings, groupWarningsByQuestion } from "@/lib/math-warnings";
+import { btnGhost, btnPrimary, card, display, field } from "@/components/ui/kit";
 
 interface SubjectOption {
   id: string;
@@ -380,13 +381,13 @@ export function ImportView({
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 p-6">
-      <h1 className="mb-4 text-xl font-semibold">Import a question bank</h1>
+      <h1 className={`${display} mb-4 text-2xl`}>Import a question bank</h1>
 
-      <div className="mb-4 rounded-lg border border-zinc-200 p-4">
+      <div className={`${card} mb-4 p-4`}>
         <label className="mb-1 block text-sm font-medium">Import into subject</label>
         {subjects.length > 0 ? (
           <select
-            className="w-full rounded border border-zinc-300 px-2 py-1 text-sm"
+            className={field}
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
           >
@@ -398,20 +399,20 @@ export function ImportView({
             <option value={NEW_SUBJECT}>+ New subject…</option>
           </select>
         ) : (
-          <p className="text-sm text-zinc-500">No subjects yet — this will create one.</p>
+          <p className="text-sm text-ink-soft">No subjects yet — this will create one.</p>
         )}
 
         {isNewSubject && (
           <div className="mt-3 flex gap-2">
             <input
-              className="flex-1 rounded border border-zinc-300 px-2 py-1 text-sm"
+              className={`${field} flex-1`}
               placeholder="e.g. CSI106 (leave blank to use the file's own subject)"
               value={newSubjectName}
               onChange={(e) => setNewSubjectName(e.target.value)}
             />
             {terms.length > 0 ? (
               <select
-                className="rounded border border-zinc-300 px-2 py-1 text-sm"
+                className={`${field} w-auto`}
                 value={newSubjectTermId}
                 onChange={(e) => setNewSubjectTermId(e.target.value)}
               >
@@ -430,23 +431,23 @@ export function ImportView({
         )}
       </div>
 
-      <div className="mb-4 rounded-lg border border-dashed border-zinc-300 p-6 text-center">
-        <p className="mb-2 text-sm text-zinc-600">
+      <div className="mb-4 rounded-lg border-2 border-dashed border-ink-faint p-6 text-center">
+        <p className="mb-2 text-sm text-ink-soft">
           Choose a .txt, .json, .docx, or .pdf file. .docx/.pdf need a quick review after
           upload — .txt/.json exported from this app parse immediately.
         </p>
         <input
           type="file"
           accept=".txt,.json,.docx,.pdf,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
-          className="inline-block text-sm text-zinc-600 file:mr-3 file:rounded file:border-0 file:bg-black file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white hover:file:bg-zinc-800"
+          className="inline-block text-sm text-ink-soft file:mr-3 file:rounded-full file:border-2 file:border-ink file:bg-pink file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-ink hover:file:bg-pink-mid"
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) void handleFile(file);
           }}
         />
-        {isExtracting && <p className="mt-3 text-sm text-zinc-500">Extracting text…</p>}
+        {isExtracting && <p className="mt-3 text-sm text-ink-soft">Extracting text…</p>}
         {isReadingWithAI && (
-          <p className="mt-3 text-sm text-zinc-500">
+          <p className="mt-3 text-sm text-ink-soft">
             Reading the paper with AI — this takes a minute for a long paper…
           </p>
         )}
@@ -458,9 +459,9 @@ export function ImportView({
             notation it cannot carry, and that is exactly what the AI path is
             for — at the cost of a slice of the daily free-tier quota. */}
         {awaitingReadChoice && !isExtracting && !isReadingWithAI && (
-          <div className="mt-3 rounded border border-zinc-300 bg-zinc-50 p-3">
+          <div className="mt-3 rounded border-2 border-ink bg-surface-sunken p-3">
             <p className="text-sm font-medium">Does this paper contain formulas?</p>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-ink-soft">
               Extracting text from a PDF flattens anything two-dimensional — a fraction
               becomes “1 2π”, a root loses what it covered, ¹³₆C becomes “13 6 C”. If this
               paper has maths, let the AI read the pages instead, where that notation is
@@ -473,7 +474,7 @@ export function ImportView({
                   setAwaitingReadChoice(null);
                   void readWithAI(file);
                 }}
-                className="rounded bg-black px-3 py-1.5 text-sm font-medium text-white"
+                className={`${btnPrimary} text-sm`}
               >
                 Yes — read with AI
               </button>
@@ -483,12 +484,12 @@ export function ImportView({
                   setAwaitingReadChoice(null);
                   void extractAsText(file);
                 }}
-                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium"
+                className={`${btnGhost} text-sm`}
               >
                 No — plain text (instant, free)
               </button>
             </div>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-ink-soft">
               Either way you review everything before it&rsquo;s saved. Reading with AI uses
               about one request per 4 pages of your daily allowance.
             </p>
@@ -505,8 +506,8 @@ export function ImportView({
       )}
 
       {pdfImages.length > 0 && (
-        <div className="mb-4 rounded-lg border border-zinc-200 p-4">
-          <h2 className="mb-2 font-medium">Extracted images ({pdfImages.length})</h2>
+        <div className={`${card} mb-4 p-4`}>
+          <h2 className={`${display} mb-2 text-lg`}>Extracted images ({pdfImages.length})</h2>
           <div className="flex flex-wrap gap-3">
             {pdfImages.map((uri, i) => (
               <div key={i} className="w-32 text-center">
@@ -514,7 +515,7 @@ export function ImportView({
                 <img
                   src={uri}
                   alt={`Extracted image ${i + 1}`}
-                  className="mb-1 h-24 w-32 rounded border border-zinc-200 object-contain"
+                  className="mb-1 h-24 w-32 rounded border-2 border-ink object-contain"
                 />
                 <button
                   onClick={() => {
@@ -522,7 +523,7 @@ export function ImportView({
                     setCopiedIndex(i);
                     setTimeout(() => setCopiedIndex((cur) => (cur === i ? null : cur)), 2000);
                   }}
-                  className="w-full rounded border border-zinc-300 px-2 py-1 text-xs"
+                  className="w-full rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs"
                 >
                   {copiedIndex === i ? "Copied!" : "Copy IMAGE: line"}
                 </button>
@@ -533,22 +534,22 @@ export function ImportView({
       )}
 
       {showFixBox && rawText && (
-        <div className="mb-4 rounded-lg border border-zinc-200 p-4">
-          <h2 className="mb-1 font-medium">Confirm &amp; fix</h2>
-          <p className="mb-2 text-sm text-zinc-500">
+        <div className={`${card} mb-4 p-4`}>
+          <h2 className={`${display} mb-1 text-lg`}>Confirm &amp; fix</h2>
+          <p className="mb-2 text-sm text-ink-soft">
             Text below is already in <code>Q1. question</code> / <code>A. option</code> /{" "}
             <code>ANSWER: A</code> form (auto-cleaned, or structured by Gemini if you used
             that fallback) — review it, fix anything wrong, then parse. See{" "}
             <code>BANK_FORMAT.md</code> for the exact format.
           </p>
           <textarea
-            className="h-64 w-full rounded border border-zinc-300 p-2 font-mono text-xs"
+            className="h-64 w-full rounded-[14px] border-2 border-ink bg-surface p-3 font-mono text-xs"
             value={rawText}
             onChange={(e) => setRawText(e.target.value)}
           />
           <button
             onClick={handleParse}
-            className="mt-2 rounded border border-zinc-300 px-3 py-1.5 text-sm font-medium"
+            className={`${btnGhost} mt-2 text-sm`}
           >
             Parse
           </button>
@@ -567,8 +568,8 @@ export function ImportView({
       )}
 
       {parsed && (
-        <div className="mb-4 rounded-lg border border-zinc-200 p-4">
-          <h2 className="mb-2 font-medium">
+        <div className={`${card} mb-4 p-4`}>
+          <h2 className={`${display} mb-2 text-lg`}>
             Preview — {parsed.subject} · {parsed.questions.length} question
             {parsed.questions.length === 1 ? "" : "s"}
           </h2>
@@ -618,9 +619,9 @@ export function ImportView({
 
           {parsed.questions.length > 0 && (
             <>
-              <div className="max-h-96 overflow-y-auto rounded border border-zinc-200">
+              <div className="max-h-96 overflow-y-auto rounded-[14px] border-2 border-ink">
                 <table className="w-full text-left text-sm">
-                  <thead className="sticky top-0 bg-zinc-50">
+                  <thead className="sticky top-0 bg-surface-sunken">
                     <tr>
                       <th className="p-2">#</th>
                       <th className="p-2">Question</th>
@@ -632,11 +633,11 @@ export function ImportView({
                     {parsed.questions.map((q, i) => (
                       <tr
                         key={i}
-                        className={`border-t border-zinc-100 align-top ${
+                        className={`border-t-2 border-line align-top ${
                           mathWarnings.has(i) ? "bg-amber-50" : ""
                         }`}
                       >
-                        <td className="p-2 text-zinc-500">
+                        <td className="p-2 text-ink-soft">
                           {i + 1}
                           {mathWarnings.has(i) && <span className="ml-1 text-amber-600">⚠</span>}
                         </td>
@@ -658,7 +659,7 @@ export function ImportView({
                             </p>
                           ))}
                         </td>
-                        <td className="whitespace-pre-wrap p-2 text-zinc-600">
+                        <td className="whitespace-pre-wrap p-2 text-ink-soft">
                           <MathText text={q.order.map((l) => `${l}. ${q.options[l]}`).join("\n")} />
                         </td>
                         <td className="p-2 font-medium">{q.answer}</td>
@@ -671,7 +672,7 @@ export function ImportView({
               <div className="mt-4">
                 <label className="mb-1 block text-sm font-medium">Bank name</label>
                 <input
-                  className="w-full rounded border border-zinc-300 px-2 py-1 text-sm"
+                  className={field}
                   value={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                   placeholder="e.g. FE Spring 2026, Vector Space practice…"
@@ -683,7 +684,7 @@ export function ImportView({
               <button
                 onClick={handleConfirm}
                 disabled={!canConfirm || isPending}
-                className="mt-4 rounded bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                className={`${btnPrimary} mt-4 text-sm`}
               >
                 {isPending ? "Adding…" : `Add as new bank (${parsed.questions.length} Q)`}
               </button>
