@@ -71,9 +71,22 @@
      Be Vietnam Pro for everything else. Both cover Vietnamese, which is the
      app's actual content language — the previous Arial-only rule left
      diacritics to whatever the system happened to have. Wired up in
-     layout.tsx via next/font, which self-hosts them. */
-  --font-display: var(--font-baloo), system-ui, sans-serif;
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+     layout.tsx via next/font, which self-hosts them.
+
+     The long tail after each face is not boilerplate. next/font serves only
+     the subsets we ask for (latin, latin-ext, vietnamese), so anything
+     outside them — π θ → √ ∀ ∃ ∈ ∫ ∞, and most Unicode super/subscripts —
+     has no glyph in the webfont and the browser walks this list per missing
+     character. The banks in Practice-test-collection/ contain 1377 such
+     occurrences, so where the walk ends is not a detail: unnamed, it ends at
+     the browser's last-resort face, which on Linux is often a serif and
+     reads as a different font mid-sentence. Naming Arial and the Noto/DejaVu
+     pair keeps those glyphs in a sans that matches, and restores exactly
+     what the old Arial-only rule gave them. Order is per-glyph, so this
+     cannot override the webfont for characters it does have. */
+  --font-fallback: system-ui, "Segoe UI", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
+  --font-display: var(--font-baloo), var(--font-be-vietnam), var(--font-fallback);
+  --font-sans: var(--font-be-vietnam), var(--font-fallback);
 }
 
 body {
@@ -98,10 +111,18 @@ body::before {
 /*
  * Math notation convention (PRD §5): exponents/indices are marked up with
  * real <sup>/<sub> tags wrapping plain characters — never Unicode
- * superscript codepoints (x²), which most fonts lack glyphs for. Logical/set
- * operators and roots (¬ ∧ ∨ → ∀ ∃ √) stay literal Unicode. This applies to
- * import preview, live test, results review, and Gemini-generated
- * explanations alike.
+ * superscript codepoints (x²). The reason has outlived the Arial rule that
+ * first motivated it. Of the 40 superscript and 32 subscript codepoints the
+ * importer knows, the webfont subsets cover 26 and 5; the rest fall back.
+ * That splits a single run across two faces — "²⁰²³" draws ² and ³ from the
+ * webfont (they live in Latin-1) and ⁰ from the fallback (U+2070), which is
+ * 96 runs in the current banks. <sup>/<sub> sidesteps it entirely by using
+ * ordinary characters the webfont always has.
+ *
+ * Logical/set operators and roots (¬ ∧ ∨ → ∀ ∃ √) still stay literal
+ * Unicode: they have no markup equivalent, and --font-fallback above is what
+ * keeps them legible. This applies to import preview, live test, results
+ * review, and Gemini-generated explanations alike.
  */
 sup,
 sub {

@@ -45,7 +45,7 @@ These aren't required by the parser, but keep banks consistent with the rest of 
 
 - **Correct answer always at position A** in the source file. The app reshuffles option order on every test attempt anyway, so this is purely for readability while authoring/reviewing — it does *not* affect what the test-taker sees.
 - **Math notation — Unicode first, LaTeX where Unicode can't cope.**
-  - *Default:* real Unicode operators `¬ ∧ ∨ → ∀ ∃ ⌊⌋ ⌈⌉ √`, with exponents and indices as `<sup>`/`<sub>` tags (`e<sup>x-1</sup>`, `a<sub>n</sub>`) rather than Unicode superscript codepoints (`x²`, `aₙ`) — Arial has no glyphs for most of those and they render as tofu.
+  - *Default:* real Unicode operators `¬ ∧ ∨ → ∀ ∃ ⌊⌋ ⌈⌉ √`, with exponents and indices as `<sup>`/`<sub>` tags (`e<sup>x-1</sup>`, `a<sub>n</sub>`) rather than Unicode superscript codepoints (`x²`, `aₙ`) — the page font only has glyphs for some of those, so a run like `²⁰²³` ends up drawn in two different fonts. The `<sup>` form uses ordinary characters, which always match the surrounding text.
   - *Where that isn't enough:* wrap LaTeX in dollars and it is rendered with KaTeX — `$\frac{\pi}{2}$` inline, `$$...$$` for a display block. Use it for anything with two-dimensional structure that plain text genuinely cannot express: fractions, a root's scope, limits, integrals, matrices, e.g. `$f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}$`.
   - Prefer the plain form for simple things — `x + 1` needs no dollars, and `$x + 1$` only makes the source harder to read.
   - A `$` in ordinary prose is safe: an expression must have no space just inside either dollar, so `costs $5 and $10` is left alone. Write `\$` if you need a literal dollar right next to text.

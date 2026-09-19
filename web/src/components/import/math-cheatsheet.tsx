@@ -41,7 +41,7 @@ export function MathCheatsheet() {
           <p className="mb-2 text-xs text-ink-soft">
             Anything between <code>$…$</code> is rendered as maths. Everything else stays
             plain text, so only reach for this where plain text can&rsquo;t cope — a
-            fraction, a root&rsquo;s scope, a nuclide. Symbols Arial already has
+            fraction, a root&rsquo;s scope, a nuclide. Plain symbols
             (¬ ∧ ∨ → ∀ ∃ √) are fine as they are.
           </p>
           <table className="w-full text-left text-xs">

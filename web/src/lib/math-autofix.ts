@@ -127,7 +127,7 @@ export function suggestMathFixes(text: string): MathFix[] {
     for (const run of scriptRuns(text, map)) {
       add({
         label: `Unicode ${kind}`,
-        why: `Arial has no glyph for these characters, so they show as boxes — <${tag}> renders the same ${kind} in Arial`,
+        why: `the page font has no glyph for some of these, so a run like "x²⁰" splits across two fonts — <${tag}> gets the same ${kind} from ordinary characters`,
         from: text.slice(run.start, run.end),
         to: `<${tag}>${run.plain}</${tag}>`,
         start: run.start,

@@ -25,8 +25,9 @@ export interface MathWarning {
 }
 
 // Deliberately NOT checked here: Unicode superscript/subscript glyphs (Aᵀ,
-// eˣ⁻¹, aₙ). PRD §5 is right that Arial lacks those glyphs, and the banks in
-// Practice-test-collection/ hold 264 of them — but that is a pre-existing
+// eˣ⁻¹, aₙ). PRD §5 is right that they render imperfectly — the webfont
+// subsets cover only some of them — and the banks in
+// Practice-test-collection/ hold 924 runs of them, but that is a pre-existing
 // style question across the whole library, not damage done by this import.
 // Reporting it here would flag a quarter of every bank and bury the findings
 // below, which is exactly how a warning column gets ignored. It belongs in a

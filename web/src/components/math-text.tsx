@@ -21,10 +21,11 @@
 //
 // On the two rules this deliberately bends, both worth knowing before
 // extending it:
-//   - PRD §5 mandates Arial with "no exceptions". KaTeX must use its own
-//     fonts to place a fraction bar or stretch a radical, so maths spans are
-//     not Arial. The exception is confined to .katex spans by KaTeX's own
-//     stylesheet; all surrounding text is untouched.
+//   - PRD §5 sets one face for the whole app. KaTeX must use its own fonts
+//     to place a fraction bar or stretch a radical, so maths spans are not
+//     in it. The exception is confined to .katex spans by KaTeX's own
+//     stylesheet; all surrounding text is untouched, and globals.css pulls
+//     the plain words KaTeX passes through back to the app's face.
 //   - BANK_FORMAT.md previously said Unicode "not LaTeX". Both are now
 //     accepted, LaTeX being opt-in per expression.
 import type { ReactNode } from "react";
