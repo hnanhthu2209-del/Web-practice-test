@@ -363,9 +363,27 @@ Deno.serve(async (req) => {
     }
 
     // Page ranges are a prompt instruction, not a hard guarantee, so a
-    // question sitting across a boundary can come back from two calls. Keyed
-    // on the opening of the stem, which is stable enough to catch a repeat
-    // without merging two genuinely similar questions.
+    // question sitting across a boundary can come back from two calls.
+    //
+    // The key is the whole question — stem, answer and every option — and not
+    // an opening slice of the stem, which is what this used to use. Papers
+    // repeat their lead-ins: "What would the following Python code print
+    // out?" is 47 characters before anything distinguishing starts, and two
+    // such questions in Practice-test-collection/ are identical for 60. A
+    // prefix key silently deletes the second one.
+    //
+    // The two failure directions are not equal. Too loose a key leaves a
+    // visible duplicate that the owner deletes in the review step; too tight
+    // a one removes a question nobody knows was there. Collapsing whitespace
+    // still absorbs the formatting jitter between two readings of one page,
+    // which is the only difference a genuine repeat should have.
+    const dedupeKey = (q: GeminiQuestion) =>
+      [q.question, q.correctLetter, ...q.options.map((o) => `${o.letter}${o.text}`)]
+        .join("\u0000")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
     const seen = new Set<string>();
     const questions = succeeded
       .flatMap((s) => (Array.isArray(s.questions) ? s.questions : []))
@@ -373,7 +391,7 @@ Deno.serve(async (req) => {
       .filter((q): q is GeminiQuestion => q !== null)
       .filter((q) => q.options.length >= 2 && q.options.some((o) => o.letter === q.correctLetter))
       .filter((q) => {
-        const key = q.question.trim().slice(0, 60).toLowerCase();
+        const key = dedupeKey(q);
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
