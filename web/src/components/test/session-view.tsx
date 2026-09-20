@@ -168,7 +168,13 @@ export function SessionView({
               </button>
             </div>
 
-            <div className={`${display} text-[22px] leading-[1.35] font-bold text-pretty whitespace-pre-wrap sm:text-[25px]`}>
+            {/* Plain Arial, regular weight. The design sets question text in
+                heavy Baloo, which looks right on an artboard holding one
+                question and wrong on the fortieth of a real paper: a rounded
+                display face at 25px bold is shouting, and bold carries no
+                meaning when every question has it. Size alone gives it the
+                hierarchy it needs. */}
+            <div className="text-[20px] leading-[1.45] text-pretty whitespace-pre-wrap sm:text-[22px]">
               <MathText text={q.text} />
             </div>
 

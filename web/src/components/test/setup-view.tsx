@@ -13,7 +13,7 @@ import { useTransition } from "react";
 import { deleteBank, renameBank } from "@/app/actions";
 import type { Bank } from "@/lib/types";
 import type { SetupConfig } from "@/lib/test-session";
-import { btnDanger, btnGhost, btnPrimary, card, display, field } from "@/components/ui/kit";
+import { btnDanger, btnGhost, btnPrimary, card, display, selectField } from "@/components/ui/kit";
 
 const TIMER_PRESETS = [15, 30, 45, 60, 90];
 
@@ -88,7 +88,7 @@ export function SetupView({
             <span className={`${display} text-lg`}>{subjectName}</span>
             {banks.length > 1 ? (
               <select
-                className={`${field} w-auto py-1.5`}
+                className={`${selectField} w-auto py-1.5`}
                 value={bankId}
                 onChange={(e) => onBankChange(e.target.value)}
               >

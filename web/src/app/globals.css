@@ -67,45 +67,119 @@
   --color-yellow: var(--yellow);
   --color-yellow-soft: var(--yellow-soft);
 
-  /* Two faces: Baloo 2 for display (headings, the app name, big numbers),
-     Be Vietnam Pro for everything else. Both cover Vietnamese, which is the
-     app's actual content language — the previous Arial-only rule left
-     diacritics to whatever the system happened to have. Wired up in
-     layout.tsx via next/font, which self-hosts them.
+  /* Baloo 2 carries the display voice and nothing else — the app name, the
+     headings, the big numbers. Everything you actually read is Arial.
+     Baloo is a rounded, heavy face: a delight on a six-word heading and
+     tiring over a 50-question paper, which is most of what this app is.
 
-     The long tail after each face is not boilerplate. next/font serves only
-     the subsets we ask for (latin, latin-ext, vietnamese), so anything
-     outside them — π θ → √ ∀ ∃ ∈ ∫ ∞, and most Unicode super/subscripts —
-     has no glyph in the webfont and the browser walks this list per missing
-     character. The banks in Practice-test-collection/ contain 1377 such
-     occurrences, so where the walk ends is not a detail: unnamed, it ends at
-     the browser's last-resort face, which on Linux is often a serif and
-     reads as a different font mid-sentence. Naming Arial and the Noto/DejaVu
-     pair keeps those glyphs in a sans that matches, and restores exactly
-     what the old Arial-only rule gave them. Order is per-glyph, so this
-     cannot override the webfont for characters it does have. */
+     Arial also happens to fix a problem the webfont had. next/font serves
+     only the subsets we ask for, so π θ → √ ∀ ∃ ∈ ∫ ∞ and most Unicode
+     super/subscripts had no glyph in Be Vietnam Pro and fell through to
+     whatever the browser reached for — 1377 such occurrences across the
+     banks in Practice-test-collection/. Arial draws all of them itself, and
+     covers Vietnamese, so body text is now one face.
+
+     "Liberation Sans" is named because Linux has no Arial; it is the
+     metric-compatible substitute, and fontconfig usually aliases Arial to it
+     anyway. The tail after Baloo is for the display face only, which is
+     subsetted and does need somewhere to fall. */
   --font-fallback: system-ui, "Segoe UI", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
-  --font-display: var(--font-baloo), var(--font-be-vietnam), var(--font-fallback);
-  --font-sans: var(--font-be-vietnam), var(--font-fallback);
+  --font-sans: Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: var(--font-baloo), var(--font-sans);
 }
 
 body {
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
 }
 
-/* The page's paper grain. Fixed and very faint, so it reads as texture
-   rather than pattern, and pointer-events-none so it can never eat a click. */
-body::before {
-  content: "";
+/* The cream-and-grain field, now used by the login page alone.
+   It was on <body>, which put texture behind every screen in the app — nice
+   once, then a permanent faint pattern underneath question text you are
+   trying to read for an hour. Login is where it earns its place: there is
+   little on that page, and the texture is what makes the card read as paper.
+   Everywhere else the page is plain white and the ink outlines carry the
+   look on their own.
+
+   Rendered as an element rather than a body pseudo-element so only the page
+   that wants it pays for it. The grain lives on ::after so its opacity does
+   not also wash out the cream underneath. */
+.paper-field {
   position: fixed;
   inset: 0;
   z-index: -1;
+  background-color: var(--paper);
+  pointer-events: none;
+}
+
+.paper-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: url("/paper-texture.jpg");
   background-size: 480px;
   opacity: 0.16;
-  pointer-events: none;
+}
+
+/*
+ * A <select> drawn to match the rest of the design.
+ *
+ * `field` is a full pill, and a native select puts its arrow hard against
+ * the right edge — which on a pill is the middle of a curve, so the arrow
+ * and the outline collide. appearance:none drops the platform arrow and the
+ * chevron below is drawn 1rem in from the edge, where the pill is still
+ * straight. It is an inline SVG rather than a glyph so it keeps its weight
+ * next to the 2px outlines.
+ */
+.select-field {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23191512' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
+}
+
+/*
+ * A scrollbar that stays inside a rounded box.
+ *
+ * The platform scrollbar is drawn at the very edge of the element, with
+ * square ends and (on Windows) stepper buttons, so in a 14px-radius box it
+ * sits on top of the corner and pokes out of the outline. This replaces it
+ * with a thin ink thumb inset from the edge, which the border-radius can
+ * clip cleanly. Firefox gets the same effect via scrollbar-width/color,
+ * which is all it supports.
+ */
+.pretty-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-faint) transparent;
+}
+
+.pretty-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.pretty-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pretty-scroll::-webkit-scrollbar-thumb {
+  background-clip: content-box;
+  background-color: var(--ink-faint);
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.pretty-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-soft);
+}
+
+/* Chrome draws a little square where two scrollbars would meet; it has no
+   radius and shows in the corner of a rounded box. */
+.pretty-scroll::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 /*

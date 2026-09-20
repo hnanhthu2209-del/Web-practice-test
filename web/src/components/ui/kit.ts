@@ -51,6 +51,13 @@ export const field =
   "w-full rounded-full border-2 border-ink bg-surface px-4 py-2 text-sm " +
   "placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-pink";
 
-/** The display face, for headings and anything numeric the eye should land
- *  on first. Body text stays in the sans face and needs no class. */
+/** A <select> in the same pill shape. The extra class is in globals.css
+ *  because it needs an inline-SVG arrow: a native select draws its own at
+ *  the right edge, which on a pill lands in the middle of the curve. */
+export const selectField = `${field} select-field`;
+
+/** The display face, for headings and the app name. Deliberately narrow in
+ *  scope — it is a heavy rounded face, right for a few words and tiring for
+ *  a paragraph, so anything that is read rather than glanced at stays in the
+ *  body face (Arial) and needs no class. */
 export const display = "font-[family-name:var(--font-display)] font-extrabold";

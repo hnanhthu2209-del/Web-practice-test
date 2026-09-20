@@ -7,6 +7,12 @@
 // card with a speech bubble overlapping it, and a soft radial wash lifts the
 // middle of the page out of the paper texture so the card has somewhere to
 // sit.
+//
+// This is the only page that paints .paper-field. The cream and grain used
+// to sit on <body> and so appeared behind every screen; it is kept here,
+// where the page is nearly empty and the texture is what makes the card read
+// as paper, and dropped everywhere else, where it was faint pattern behind
+// text people are reading for an hour.
 "use client";
 
 import Image from "next/image";
@@ -26,6 +32,9 @@ export default function LoginPage() {
 
   return (
     <main className="relative flex flex-1 items-center justify-center p-6">
+      {/* The cream-and-grain field, painted only on this page. */}
+      <div aria-hidden className="paper-field" />
+
       {/* Fades the page texture out behind the card, so the outline reads
           cleanly against it. Decorative only, hence aria-hidden. */}
       <div

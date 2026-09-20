@@ -24,10 +24,9 @@ import {
 import { confirmImport } from "@/app/import/actions";
 import { createClient } from "@/lib/supabase/client";
 import { MathText } from "@/components/math-text";
-import { MathCheatsheet } from "@/components/import/math-cheatsheet";
 import { MathFixSuggestions } from "@/components/import/math-fix-suggestions";
 import { findMathWarnings, groupWarningsByQuestion } from "@/lib/math-warnings";
-import { btnGhost, btnPrimary, card, display, field } from "@/components/ui/kit";
+import { btnGhost, btnPrimary, card, display, field, selectField } from "@/components/ui/kit";
 
 interface SubjectOption {
   id: string;
@@ -387,7 +386,7 @@ export function ImportView({
         <label className="mb-1 block text-sm font-medium">Import into subject</label>
         {subjects.length > 0 ? (
           <select
-            className={field}
+            className={selectField}
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
           >
@@ -412,7 +411,7 @@ export function ImportView({
             />
             {terms.length > 0 ? (
               <select
-                className={`${field} w-auto`}
+                className={`${selectField} w-auto`}
                 value={newSubjectTermId}
                 onChange={(e) => setNewSubjectTermId(e.target.value)}
               >
@@ -467,7 +466,7 @@ export function ImportView({
               paper has maths, let the AI read the pages instead, where that notation is
               still visible.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
               <button
                 onClick={() => {
                   const file = awaitingReadChoice;
@@ -542,11 +541,18 @@ export function ImportView({
             that fallback) — review it, fix anything wrong, then parse. See{" "}
             <code>BANK_FORMAT.md</code> for the exact format.
           </p>
-          <textarea
-            className="h-64 w-full rounded-[14px] border-2 border-ink bg-surface p-3 font-mono text-xs"
-            value={rawText}
-            onChange={(e) => setRawText(e.target.value)}
-          />
+          {/* The outline and the radius live on the wrapper, not the
+              textarea, so overflow-hidden clips the scrollbar to the rounded
+              corners instead of letting it sit on top of them. The textarea
+              itself is borderless and transparent, and resize is off because
+              the drag grip is drawn in that same corner. */}
+          <div className="overflow-hidden rounded-[14px] border-2 border-ink bg-surface">
+            <textarea
+              className="pretty-scroll block h-64 w-full resize-none bg-transparent p-3 font-mono text-xs focus:outline-none"
+              value={rawText}
+              onChange={(e) => setRawText(e.target.value)}
+            />
+          </div>
           <button
             onClick={handleParse}
             className={`${btnGhost} mt-2 text-sm`}
@@ -563,7 +569,6 @@ export function ImportView({
               if (parsed) setParsed(parseTextBank(next));
             }}
           />
-          <MathCheatsheet />
         </div>
       )}
 

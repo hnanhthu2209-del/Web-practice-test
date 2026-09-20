@@ -222,7 +222,7 @@ data, and renders. Interactivity is delegated to `components/`.
 | File | URL | Purpose |
 |---|---|---|
 | `proxy.ts` *(in `src/`)* | — | Runs on every request: refreshes the session, redirects signed-out users to `/login`. Named `proxy` because Next.js 16 renamed `middleware` |
-| `layout.tsx` | all | The HTML shell wrapping every page; renders `SiteHeader`. Loads and self-hosts Baloo 2 + Be Vietnam Pro via `next/font` |
+| `layout.tsx` | all | The HTML shell wrapping every page; renders `SiteHeader`. Loads and self-hosts Baloo 2 (display only) via `next/font`; body text is Arial |
 | `globals.css` | all | Design tokens, the font stack and its fallback chain, the `<sup>/<sub>` and KaTeX rules, mascot animation |
 | `page.tsx` | `/` | The library. Calls `getLibrary()`, renders `LibraryView` |
 | `login/page.tsx` | `/login` | The only page reachable when signed out. Starts Google OAuth |
