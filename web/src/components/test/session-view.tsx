@@ -168,13 +168,15 @@ export function SessionView({
               </button>
             </div>
 
-            {/* Plain Arial, regular weight. The design sets question text in
-                heavy Baloo, which looks right on an artboard holding one
-                question and wrong on the fortieth of a real paper: a rounded
-                display face at 25px bold is shouting, and bold carries no
-                meaning when every question has it. Size alone gives it the
-                hierarchy it needs. */}
-            <div className="text-[20px] leading-[1.45] text-pretty whitespace-pre-wrap sm:text-[22px]">
+            {/* Plain Arial, regular weight, only a little larger than the
+                options. The design sets question text in heavy Baloo at
+                25px, which looks right on an artboard holding one question
+                and wrong on the fortieth of a real paper: a rounded display
+                face that size is shouting, and bold carries no meaning when
+                every question has it. What marks the stem out is its
+                position and the "QUESTION n OF m" chip above it, not its
+                size, so the size only has to be enough to lead the eye. */}
+            <div className="text-[17px] leading-[1.5] text-pretty whitespace-pre-wrap sm:text-[18px]">
               <MathText text={q.text} />
             </div>
 
