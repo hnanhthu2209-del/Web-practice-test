@@ -112,19 +112,19 @@ export function SessionView({
   const timerWarning = timeRemainingSec !== null && timeRemainingSec <= 300;
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
-      <div className={`${card} mb-5 overflow-hidden p-0`}>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:px-5">
+    <main className="mx-auto w-full max-w-5xl flex-1 p-3 sm:p-5">
+      <div className={`${card} mb-4 overflow-hidden p-0`}>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2.5">
           <div className="min-w-0">
-            <div className="truncate font-semibold">{bankLabel}</div>
-            <div className="text-sm text-ink-soft">
+            <div className="truncate text-[15px] font-semibold">{bankLabel}</div>
+            <div className="text-xs text-ink-soft">
               {answeredCount} / {total} answered
             </div>
           </div>
           <div className="justify-self-center">
             {timerOn && timeRemainingSec !== null && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1.5 font-mono text-lg font-bold ${
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 font-mono text-base font-bold ${
                   timerCritical
                     ? "bg-pink text-ink"
                     : timerWarning
@@ -137,12 +137,12 @@ export function SessionView({
               </span>
             )}
           </div>
-          <button onClick={handleExit} className={`${btnDanger} justify-self-end px-3.5 py-1.5 text-sm`}>
+          <button onClick={handleExit} className={`${btnDanger} justify-self-end px-3 py-1 text-xs`}>
             Exit test
           </button>
         </div>
         {/* How far through the paper you are, read at a glance. */}
-        <div className="h-2.5 border-t-2 border-ink bg-surface-sunken">
+        <div className="h-2 border-t-2 border-ink bg-surface-sunken">
           <div
             className="h-full bg-green transition-[width] duration-300"
             style={{ width: `${total ? ((currentIndex + 1) / total) * 100 : 0}%` }}
@@ -150,16 +150,16 @@ export function SessionView({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_232px]">
         <div>
-          <div className={`${card} rounded-[20px] p-5 sm:p-6`}>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-bold tracking-[0.09em] text-paper">
+          <div className={`${card} rounded-[16px] p-4 sm:p-5`}>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-ink px-3 py-1 text-[10px] font-bold tracking-[0.09em] text-paper">
                 QUESTION {currentIndex + 1} OF {total}
               </span>
               <button
                 onClick={() => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }))}
-                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 text-[11px] font-semibold transition-colors ${
                   flags[q.id] ? "bg-yellow text-ink" : "bg-paper text-ink hover:bg-yellow-soft"
                 }`}
               >
@@ -189,21 +189,21 @@ export function SessionView({
               />
             )}
 
-            <div className="mt-5 flex flex-col gap-2.5">
+            <div className="mt-4 flex flex-col gap-2">
               {q.order.map((letter) => {
                 const chosen = answers[q.id] === letter;
                 return (
                   <button
                     key={letter}
                     onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
-                    className={`flex items-center gap-3.5 rounded-[16px] border-2 px-4 py-3.5 text-left transition-all ${
+                    className={`flex items-center gap-3 rounded-[12px] border-2 px-3.5 py-2.5 text-left transition-all ${
                       chosen
                         ? `border-ink bg-pink-soft ${shadowMd}`
                         : "border-line bg-surface hover:border-ink-faint"
                     }`}
                   >
                     <span
-                      className={`grid h-8 w-8 flex-none place-items-center rounded-[10px] border-2 border-ink ${display} text-sm ${
+                      className={`grid h-7 w-7 flex-none place-items-center rounded-[8px] border-2 border-ink ${display} text-xs ${
                         chosen ? "bg-pink" : "bg-paper"
                       }`}
                     >
@@ -217,32 +217,32 @@ export function SessionView({
               })}
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-2">
+            <div className="mt-4 flex items-center justify-between gap-2">
               <button
                 onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                 disabled={currentIndex === 0}
-                className={`${btnGhost} text-sm`}
+                className={`${btnGhost} px-3 py-1.5 text-xs`}
               >
                 ← Previous
               </button>
               <button
                 onClick={() => setCurrentIndex((i) => Math.min(total - 1, i + 1))}
                 disabled={currentIndex === total - 1}
-                className={`${btnGhost} text-sm`}
+                className={`${btnGhost} px-3 py-1.5 text-xs`}
               >
                 Next →
               </button>
             </div>
           </div>
 
-          <button onClick={handleSubmit} className={`${btnPrimary} mt-4 w-full py-3.5 text-base`}>
+          <button onClick={handleSubmit} className={`${btnPrimary} mt-3 w-full py-2.5 text-sm`}>
             Submit test
           </button>
         </div>
 
-        <div className={`${card} h-fit p-4`}>
-          <div className={`${display} mb-3 text-base`}>Questions</div>
-          <div className="grid grid-cols-5 gap-1.5">
+        <div className={`${card} h-fit p-3`}>
+          <div className={`${display} mb-2 text-sm`}>Questions</div>
+          <div className="grid grid-cols-5 gap-1">
             {questions.map((qq, i) => {
               const isCurrent = i === currentIndex;
               const isAnswered = !!answers[qq.id];
@@ -252,7 +252,7 @@ export function SessionView({
                   key={qq.id}
                   onClick={() => setCurrentIndex(i)}
                   aria-current={isCurrent ? "true" : undefined}
-                  className={`aspect-square rounded-[10px] border-2 border-ink text-xs font-bold transition-colors ${
+                  className={`aspect-square rounded-[8px] border-2 border-ink text-[11px] font-bold transition-colors ${
                     isCurrent
                       ? "bg-pink text-ink"
                       : isAnswered
@@ -267,7 +267,7 @@ export function SessionView({
               );
             })}
           </div>
-          <div className="mt-3 space-y-1.5 text-xs text-ink-soft">
+          <div className="mt-2.5 space-y-1 text-[11px] text-ink-soft">
             <Legend swatch="bg-ink" label="Answered" />
             <Legend swatch="bg-paper" label="Unanswered" />
             <Legend swatch="bg-yellow-soft" label="Flagged" />
@@ -282,7 +282,7 @@ export function SessionView({
 function Legend({ swatch, label }: { swatch: string; label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className={`h-3.5 w-3.5 rounded-[5px] border-2 border-ink ${swatch}`} />
+      <span className={`h-3 w-3 rounded-[4px] border-2 border-ink ${swatch}`} />
       {label}
     </div>
   );
