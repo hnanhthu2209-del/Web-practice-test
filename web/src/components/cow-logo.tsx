@@ -8,38 +8,49 @@
 // between the eyes and the eye whites would both have been punched through
 // by a plain "delete every white pixel".
 //
-// The mark carries the design's solid offset shadow, but as a `drop-shadow`
-// filter rather than the `box-shadow` the rest of the app uses. That is the
-// whole point here: box-shadow would trace the image's rectangle and hang a
-// black step off empty transparent corners, while drop-shadow follows the
-// alpha channel, so the shadow is cow-shaped — under the muzzle, behind the
-// ears, along the horns.
+// The mark sits on an outlined disc carrying the design's solid offset
+// shadow. Because the element is a full circle, `box-shadow` follows that
+// radius and the shadow is a circle too — the same treatment every card and
+// button in the app gets, just round.
+//
+// The disc is doing real work and not only decoration. An earlier version
+// hung the shadow off the cow's own silhouette with a `drop-shadow` filter,
+// and a disc behind the bare artwork reads as a black blob rather than a
+// shadow, because the cow's ears are black and merge straight into it. The
+// pale disc is what separates the two.
 //
 // Decorative by default. The header puts the app's name in text right beside
 // it, so announcing "cow" as well would just be noise for a screen reader;
 // pass a title only where the mark stands alone.
 import Image from "next/image";
+import { shadowSm } from "@/components/ui/kit";
 
-/** Width-to-height of the artwork, so callers only ever pass a width. */
+/** Width-to-height of the artwork, so callers only ever pass a diameter. */
 const ASPECT = 512 / 412;
 
+/** How much of the disc's width the cow spans.
+ *
+ *  Not a round number because the cow is wide and eared: at 1.0 the circle
+ *  clips both ear tips, and much below this it floats in the middle with a
+ *  ring of dead space. Checked by rendering, not guessed. */
+const COW_FILL = 0.86;
+
 export function CowLogo({ size = 42, title }: { size?: number; title?: string }) {
-  // Scaled from the width rather than fixed, so the mark still looks like
-  // itself if it is ever used bigger than the header. At the header's 38px
-  // this is 2px: 1px disappears and 3px is as thick as the cow's own
-  // outlines, which turns the face muddy. Checked by rendering at size.
-  const offset = Math.max(1, Math.round(size / 19));
+  const cowWidth = Math.round(size * COW_FILL);
 
   return (
-    <Image
-      src="/cow-logo.png"
-      alt={title ?? ""}
-      width={size}
-      height={Math.round(size / ASPECT)}
-      // In the header of every page, so it should not arrive a beat late.
-      priority
-      className="block flex-none"
-      style={{ filter: `drop-shadow(${offset}px ${offset}px 0 var(--ink))` }}
-    />
+    <span
+      className={`grid flex-none place-items-center overflow-hidden rounded-full border-2 border-ink bg-surface-sunken ${shadowSm}`}
+      style={{ width: size, height: size }}
+    >
+      <Image
+        src="/cow-logo.png"
+        alt={title ?? ""}
+        width={cowWidth}
+        height={Math.round(cowWidth / ASPECT)}
+        // In the header of every page, so it should not arrive a beat late.
+        priority
+      />
+    </span>
   );
 }
