@@ -8,28 +8,41 @@
 // between the eyes and the eye whites would both have been punched through
 // by a plain "delete every white pixel".
 //
-// The file keeps its natural 1.243:1 proportions rather than being squared
-// off, so `size` sets the width and the height follows; squaring it padded
-// the cow with transparent bands and made it render smaller than asked for.
+// The mark sits in an outlined circle, the same frame the mascot gets on
+// login, the greeting card and the results screen, so the two cows in the
+// app read as the same kind of object.
 //
 // Decorative by default. The header puts the app's name in text right beside
 // it, so announcing "cow" as well would just be noise for a screen reader;
 // pass a title only where the mark stands alone.
 import Image from "next/image";
 
-/** Width-to-height of the artwork, so callers only ever pass a width. */
+/** Width-to-height of the artwork, so callers only ever pass a diameter. */
 const ASPECT = 512 / 412;
 
+/** How much of the circle's width the cow spans.
+ *
+ *  Not a round number because the cow is wide and eared: at 1.0 the circle
+ *  clips both ear tips, and much below this it floats in the middle with a
+ *  ring of dead space. Checked by rendering, not guessed. */
+const COW_FILL = 0.86;
+
 export function CowLogo({ size = 42, title }: { size?: number; title?: string }) {
+  const cowWidth = Math.round(size * COW_FILL);
+
   return (
-    <Image
-      src="/cow-logo.png"
-      alt={title ?? ""}
-      width={size}
-      height={Math.round(size / ASPECT)}
-      // In the header of every page, so it should not arrive a beat late.
-      priority
-      className="block flex-none"
-    />
+    <span
+      className="grid flex-none place-items-center overflow-hidden rounded-full border-2 border-ink bg-surface-sunken"
+      style={{ width: size, height: size }}
+    >
+      <Image
+        src="/cow-logo.png"
+        alt={title ?? ""}
+        width={cowWidth}
+        height={Math.round(cowWidth / ASPECT)}
+        // In the header of every page, so it should not arrive a beat late.
+        priority
+      />
+    </span>
   );
 }

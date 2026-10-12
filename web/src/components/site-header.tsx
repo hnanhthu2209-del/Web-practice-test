@@ -28,7 +28,7 @@ export async function SiteHeader() {
   return (
     <header className="flex h-[68px] items-center justify-between border-b-2 border-ink bg-surface px-4 sm:px-7">
       <Link href="/" className="flex items-center gap-2.5">
-        <CowLogo size={38} />
+        <CowLogo size={42} />
         <span className={`${display} text-xl font-bold`}>Thế Giới Của Loài Bò</span>
       </Link>
 
