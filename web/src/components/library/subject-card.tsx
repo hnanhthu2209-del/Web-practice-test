@@ -34,8 +34,7 @@ export function SubjectCard({ subject }: { subject: LibrarySubject }) {
     <div className={`${card} flex flex-col gap-1 p-4`}>
       <span className={`${display} text-lg`}>{subject.name}</span>
       <span className="text-sm text-ink-soft">
-        {subject.banks.length} bank{subject.banks.length === 1 ? "" : "s"} ·{" "}
-        {questionCount} question{questionCount === 1 ? "" : "s"} total
+        {subject.banks.length} bank{subject.banks.length === 1 ? "" : "s"}
       </span>
       {!hasBanks && <span className="text-sm text-ink-faint">No banks imported yet.</span>}
       <div className="mt-3 flex flex-wrap gap-2">
