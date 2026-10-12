@@ -101,11 +101,6 @@ function TermSection({ term, allowDelete }: { term: LibraryTerm; allowDelete: bo
     <section className="mb-8">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className={`${display} text-lg`}>{term.name}</h2>
-        {term.subjects.length > 0 && (
-          <span className="text-sm text-ink-soft">
-            {term.subjects.length} subject{term.subjects.length === 1 ? "" : "s"}
-          </span>
-        )}
         {canDeleteTerm && (
           <button
             onClick={() => startTransition(() => runAction(() => deleteTerm(term.id)))}
