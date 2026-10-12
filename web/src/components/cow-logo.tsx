@@ -1,41 +1,35 @@
-// The app's cow mark, lifted from design-con-bo.html's header.
+// The app's cow mark, shown in the header beside the app name.
 //
-// Kept as inline SVG rather than a file in public/: it is tiny, it needs to
-// pick up the ink colour, and inlining means it paints with the first render
-// instead of arriving a request later — which matters for a mark that sits
-// in the header of every page.
+// This was an inline SVG traced from design-con-bo.html. It is now the
+// artwork in public/cow-logo.png, cut out of the source picture: the white
+// background was flood-filled away from the border and only the largest
+// connected object kept, which drops the loose lettering that was sitting
+// around the cow while preserving the whites *inside* it — the face patch
+// between the eyes and the eye whites would both have been punched through
+// by a plain "delete every white pixel".
+//
+// The file keeps its natural 1.243:1 proportions rather than being squared
+// off, so `size` sets the width and the height follows; squaring it padded
+// the cow with transparent bands and made it render smaller than asked for.
 //
 // Decorative by default. The header puts the app's name in text right beside
 // it, so announcing "cow" as well would just be noise for a screen reader;
 // pass a title only where the mark stands alone.
+import Image from "next/image";
+
+/** Width-to-height of the artwork, so callers only ever pass a width. */
+const ASPECT = 512 / 412;
+
 export function CowLogo({ size = 42, title }: { size?: number; title?: string }) {
   return (
-    <svg
+    <Image
+      src="/cow-logo.png"
+      alt={title ?? ""}
       width={size}
-      height={(size / 42) * 36}
-      viewBox="0 0 42 36"
-      fill="none"
-      role={title ? "img" : "presentation"}
-      aria-hidden={title ? undefined : true}
+      height={Math.round(size / ASPECT)}
+      // In the header of every page, so it should not arrive a beat late.
+      priority
       className="block flex-none"
-    >
-      {title && <title>{title}</title>}
-      {/* ears */}
-      <ellipse cx="6.5" cy="13" rx="5" ry="6.5" transform="rotate(-18 6.5 13)" fill="var(--ink)" />
-      <ellipse cx="35.5" cy="13" rx="5" ry="6.5" transform="rotate(18 35.5 13)" fill="var(--ink)" />
-      {/* face */}
-      <path
-        d="M7 13.5C7 7.7 13 4 21 4s14 3.7 14 9.5v3.3C35 25 28.7 31 21 31S7 25 7 16.8z"
-        fill="#fff"
-        stroke="var(--ink)"
-        strokeWidth="2.2"
-      />
-      <circle cx="15.4" cy="15.6" r="1.9" fill="var(--ink)" />
-      <circle cx="26.6" cy="15.6" r="1.9" fill="var(--ink)" />
-      {/* muzzle */}
-      <ellipse cx="21" cy="24.2" rx="8" ry="5.4" fill="#F7C9C4" stroke="var(--ink)" strokeWidth="2.2" />
-      <ellipse cx="17.9" cy="23.6" rx="1.2" ry="1.6" fill="var(--ink)" />
-      <ellipse cx="24.1" cy="23.6" rx="1.2" ry="1.6" fill="var(--ink)" />
-    </svg>
+    />
   );
 }
