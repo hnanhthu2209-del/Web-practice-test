@@ -4,8 +4,11 @@
 // UI state (which inline form is open) that a Server Component can't hold.
 //
 // Styled from screen 1b of design-con-bo.html: a greeting card with the
-// mascot and three counts across the top, then each term as a section of
-// subject cards.
+// mascot, then each term as a section of subject cards. The design's three
+// counts (SUBJECTS / BANKS / QUESTIONS) sat beside the greeting and were
+// removed — they were a dashboard statistic on a page whose job is to get
+// you into a bank, and the numbers never told you anything you would act
+// on.
 "use client";
 
 import Image from "next/image";
@@ -13,7 +16,7 @@ import { useState, useTransition } from "react";
 import { addSubject, addTerm, deleteTerm } from "@/app/actions";
 import { runAction } from "@/lib/run-action";
 import type { LibraryTerm } from "@/lib/data/library";
-import { btnGhost, card, display, shadowSm } from "@/components/ui/kit";
+import { btnGhost, card, display } from "@/components/ui/kit";
 import { InlineAddForm } from "./inline-add-form";
 import { SubjectCard } from "./subject-card";
 
@@ -27,10 +30,6 @@ export function LibraryView({
   const [addingTerm, setAddingTerm] = useState(false);
   const [, startTransition] = useTransition();
   const isEmpty = terms.every((t) => t.subjects.length === 0);
-
-  const subjects = terms.flatMap((t) => t.subjects);
-  const banks = subjects.flatMap((s) => s.banks);
-  const questionCount = banks.reduce((sum, b) => sum + b.question_count, 0);
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
@@ -52,11 +51,6 @@ export function LibraryView({
           <p className="text-sm text-ink-soft">
             Hôm nay ôn môn nào? Chọn một môn để bắt đầu.
           </p>
-        </div>
-        <div className="flex gap-2.5">
-          <Stat value={subjects.length} label="SUBJECTS" tone="bg-pink-soft" />
-          <Stat value={banks.length} label="BANKS" tone="bg-green-soft" />
-          <Stat value={questionCount} label="QUESTIONS" tone="bg-yellow-soft" />
         </div>
       </div>
 
@@ -95,17 +89,6 @@ export function LibraryView({
         )}
       </div>
     </main>
-  );
-}
-
-function Stat({ value, label, tone }: { value: number; label: string; tone: string }) {
-  return (
-    <div
-      className={`${tone} ${shadowSm} min-w-[74px] rounded-[14px] border-2 border-ink px-3 py-2 text-center`}
-    >
-      <div className={`${display} text-lg leading-none`}>{value}</div>
-      <div className="mt-1 text-[10px] font-medium tracking-wide text-ink-soft">{label}</div>
-    </div>
   );
 }
 
