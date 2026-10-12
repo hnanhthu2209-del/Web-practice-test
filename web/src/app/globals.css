@@ -24,6 +24,7 @@
   --ink-faint: #8c8378;
 
   /* Paper — the page, raised surfaces, and hairline fills. */
+  --page: #fdf8e6;
   --paper: #fffbf4;
   --surface: #ffffff;
   --surface-sunken: #efefea;
@@ -41,7 +42,7 @@
   --yellow: #f5c04a;
   --yellow-soft: #fdf1d8;
 
-  --background: var(--paper);
+  --background: var(--page);
   --foreground: var(--ink);
 }
 
@@ -53,6 +54,7 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
+  --color-page: var(--page);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-surface-sunken: var(--surface-sunken);
@@ -88,8 +90,16 @@
   --font-display: var(--font-baloo), var(--font-sans);
 }
 
+/* The page is a light yellow, with cards staying pure white on top of it —
+   that contrast is what separates a panel from the page now that the paper
+   texture is gone from everything but login.
+
+   --page is deliberately a step lighter than --yellow-soft (#fdf1d8), which
+   is the flagged/highlight fill. If the two were the same, a flagged
+   question or the FLAGGED stat card would vanish into the background; as it
+   is they all sit inside white cards and still read clearly. */
 body {
-  background: var(--surface);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
 }
