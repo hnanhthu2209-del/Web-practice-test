@@ -8,10 +8,9 @@
 // between the eyes and the eye whites would both have been punched through
 // by a plain "delete every white pixel".
 //
-// The mark sits on an outlined disc carrying the design's solid offset
-// shadow. Because the element is a full circle, `box-shadow` follows that
-// radius and the shadow is a circle too — the same treatment every card and
-// button in the app gets, just round.
+// The mark sits on an outlined disc carrying a solid offset shadow. Because
+// the element is a full circle, `box-shadow` follows that radius and the
+// shadow is a circle too.
 //
 // The disc is doing real work and not only decoration. An earlier version
 // hung the shadow off the cow's own silhouette with a `drop-shadow` filter,
@@ -19,11 +18,19 @@
 // shadow, because the cow's ears are black and merge straight into it. The
 // pale disc is what separates the two.
 //
+// Two deliberate departures from the design system here, both asked for:
+//   - a 1px ring, where rule 1 of the look is a 2px outline "never a
+//     hairline". 1px is as thin as this can honestly go: at 0.5px the
+//     browser has no whole pixel to put it in and renders a soft grey
+//     smudge rather than a line, which reads as a rendering fault.
+//   - a 2px shadow rather than the kit's shadowSm (3px), because 3px looms
+//     over a 1px ring. The two weights have to move together; if the ring
+//     ever goes back to 2px, this should go back to shadowSm with it.
+//
 // Decorative by default. The header puts the app's name in text right beside
 // it, so announcing "cow" as well would just be noise for a screen reader;
 // pass a title only where the mark stands alone.
 import Image from "next/image";
-import { shadowSm } from "@/components/ui/kit";
 
 /** Width-to-height of the artwork, so callers only ever pass a diameter. */
 const ASPECT = 512 / 412;
@@ -40,7 +47,7 @@ export function CowLogo({ size = 42, title }: { size?: number; title?: string })
 
   return (
     <span
-      className={`grid flex-none place-items-center overflow-hidden rounded-full border-2 border-ink bg-surface-sunken ${shadowSm}`}
+      className="grid flex-none place-items-center overflow-hidden rounded-full border border-ink bg-surface-sunken shadow-[2px_2px_0_var(--ink)]"
       style={{ width: size, height: size }}
     >
       <Image
