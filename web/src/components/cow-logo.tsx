@@ -26,12 +26,17 @@ import Image from "next/image";
 const ASPECT = 512 / 412;
 
 export function CowLogo({ size = 42, title }: { size?: number; title?: string }) {
-  // 1px at the header's size, scaling up only if the mark is ever used
-  // bigger. 1px is as thin as this goes: a fractional stroke has no whole
-  // pixel to sit in and the browser renders a grey smudge rather than a
-  // line. At 2px it starts closing the gaps between the horns and ears,
-  // which is what makes the silhouette legible this small.
-  const stroke = Math.max(1, Math.round(size / 42));
+  // 0.5px at the header's size, scaling with the mark so it stays in
+  // proportion if used bigger.
+  //
+  // Half a pixel is a real instruction, not a rounding error, but what it
+  // buys depends on the screen: on a 2x display it is one crisp device
+  // pixel, while on a 1x one the browser has no whole pixel to fill and
+  // anti-aliases it to a soft grey edge — thinner-looking, slightly less
+  // crisp. That is the trade at this weight. Rendering the steps showed
+  // 1px as a definite contour, 0.5px as the thinnest that still reads as a
+  // line, and 0.25px as essentially nothing.
+  const stroke = size / 76;
   const outline = [
     `drop-shadow(${stroke}px 0 0 var(--ink))`,
     `drop-shadow(-${stroke}px 0 0 var(--ink))`,
